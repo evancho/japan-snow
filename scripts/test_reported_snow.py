@@ -37,10 +37,15 @@ def get(url: str, timeout: int = 60) -> str:
 
 
 def wayback(url: str, ts: str = "20260211") -> str | None:
-    api = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="") + f"&timestamp={ts}"
-    j = json.loads(get(api))
-    snap = j.get("archived_snapshots", {}).get("closest")
-    return snap["url"] if snap and snap["timestamp"][:8] < "20260401" else None
+    # 某些站該日無快照（availability 回空），退而試相鄰幾日
+    tried = [ts, "20260212", "20260210", "20260213", "20260214"]
+    for t in dict.fromkeys(tried):
+        api = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="") + f"&timestamp={t}"
+        j = json.loads(get(api))
+        snap = j.get("archived_snapshots", {}).get("closest")
+        if snap and snap["timestamp"][:8] < "20260401":
+            return snap["url"]
+    return None
 
 
 FAILS: list[str] = []
