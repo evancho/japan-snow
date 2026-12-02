@@ -16,9 +16,14 @@ from reported_snow import (  # noqa: E402
     MULTI_PAGES,
     STATUS_PAGES,
     _parse_hakubavalley,
+    _parse_hirafu,
+    _parse_iizuna,
     _parse_ishiuchi,
+    _parse_kokusai,
+    _parse_nekoma,
     _parse_nozawa,
     _parse_prince,
+    _parse_snow_label,
     _parse_togakushi,
     _parse_tsugaike,
     _parse_zao,
@@ -41,10 +46,27 @@ def wayback(url: str, ts: str = "20260211") -> str | None:
     tried = [ts, "20260212", "20260210", "20260213", "20260214"]
     for t in dict.fromkeys(tried):
         api = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="") + f"&timestamp={t}"
-        j = json.loads(get(api))
+        try:
+            j = json.loads(get_retry(api))
+        except Exception:
+            j = {}
         snap = j.get("archived_snapshots", {}).get("closest")
         if snap and snap["timestamp"][:8] < "20260401":
             return snap["url"]
+        time.sleep(4)  # availability 被打爆時會回空，拉開間隔再問
+    # availability 一直被限流時改查 CDX（skill 記錄的備援）
+    cdx = (
+        "http://web.archive.org/cdx/search/cdx?url="
+        + urllib.parse.quote(url, safe="")
+        + f"&from={ts}&to=20260310&limit=5&output=json&filter=statuscode:200"
+    )
+    try:
+        rows = json.loads(get_retry(cdx))
+        for row in rows[1:]:
+            if row[1][:8] < "20260401":
+                return f"http://web.archive.org/web/{row[1]}/{row[2]}"
+    except Exception:
+        pass
     return None
 
 
@@ -80,6 +102,13 @@ def main() -> int:
         "zao-onsen-ski-resort": (_parse_zao, lambda v: v and 25 <= v[0] <= 40),  # 12/1 官網 30cm
         "tsugaike-kogen": (_parse_tsugaike, lambda v: v and 90 <= v[0] <= 110),  # 12/3 山頂 96cm
         "togakushi-ski-area": (_parse_togakushi, lambda v: v and 40 <= v[0] <= 70),  # 12/3 50cm
+        "sapporo-kokusai-skiing-resort": (_parse_kokusai, lambda v: v and 60 <= v[0] <= 120),  # 12/3 官網 85cm
+        "niseko-hirafu": (_parse_hirafu, lambda v: v and v[0] >= 80 and v[1] and v[1] >= 10),  # 12/2 105/20
+        "hoshino-resorts-nekoma-mountain": (_parse_nekoma, lambda v: v and 30 <= v[0] <= 120),  # 12/2 58cm
+        "washigatake-ski-area": (_parse_snow_label, lambda v: v and 30 <= v[0] <= 150),  # 12/2 70cm
+        "grandeco-snow-resort": (_parse_snow_label, lambda v: v and 40 <= v[0] <= 150),  # 12/2 65cm
+        "the-cupid-of-romance": (_parse_snow_label, lambda v: v and 20 <= v[0] <= 100),  # 12/3 35cm
+        "iizuna-higashi-kogen-resort": (_parse_iizuna, lambda v: v and 30 <= v[0] <= 100),  # 12/3 50cm
     }
     for rid, (parser, ok) in live_expect.items():
         try:
@@ -121,6 +150,8 @@ def main() -> int:
          _parse_zao, lambda v: v and v[0] >= 150),  # 2/12 快照 175cm
         ("ishiuchi wb", "https://ishiuchi.or.jp/winter/ski/lift-course/",
          _parse_ishiuchi, lambda v: v and v[0] >= 200),  # 2 月快照 270cm
+        ("hakkoda wb", "https://www.hakkouda-p.com/cn21/pg110.html",
+         _parse_ishiuchi, lambda v: v and v[0] >= 200),  # 2/19 快照 410cm（全形數字）
     ]
     for name, url, parser, ok in wb_cases:
         wu = wayback(url)
@@ -133,18 +164,26 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             check(name, False, f"FAIL {exc}")
 
-    # 志賀協會 2 月快照：18 場都要有值
-    wu = wayback("https://www.shigakogen.gr.jp/lift_information/")
-    if wu:
-        parsed = fetch_multi({wu: get_retry(wu)})
-        check(
-            "shiga wb multi",
-            len(parsed) == len(MULTI_PAGES["https://www.shigakogen.gr.jp/lift_information/"])
-            and all(v[0] >= 100 for v in parsed.values()),
-            f"{len(parsed)} resorts",
-        )
-    else:
-        check("shiga wb multi", False, "no snapshot")
+    # 志賀協會 2 月快照：18 場都要有值（closest 可能漂到開季前快照，逐日試到有值）
+    parsed = {}
+    snap_used = None
+    for t in ["20260211", "20260212", "20260213", "20260214", "20260215"]:
+        wu = wayback("https://www.shigakogen.gr.jp/lift_information/", t)
+        if not wu:
+            continue
+        try:
+            parsed = fetch_multi({wu: get_retry(wu)})
+        except Exception:
+            continue
+        if parsed:
+            snap_used = wu
+            break
+    check(
+        "shiga wb multi",
+        len(parsed) == len(MULTI_PAGES["https://www.shigakogen.gr.jp/lift_information/"])
+        and all(v[0] >= 100 for v in parsed.values()),
+        f"{len(parsed)} resorts via {snap_used}",
+    )
 
     # --- 3) 標籤遺失 → None ---
     junk = "<html><body><p>今日は良い天気です</p></body></html>"

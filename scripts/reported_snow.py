@@ -11,6 +11,7 @@ which keeps the existing AMeDAS/Open-Meteo fallback.
 from __future__ import annotations
 
 import re
+import unicodedata
 from html import unescape
 
 STATUS_PAGES = {
@@ -21,6 +22,7 @@ STATUS_PAGES = {
     "shizukuishi-ski-resort": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
     "kiroro-resort": "https://www.kiroro.co.jp/ja/dashboard/",
     "sapporo-teine": "https://sapporo-teine.com/snow/lang/en/trailstatus",
+    "sapporo-kokusai-skiing-resort": "https://sapporo-kokusai.jp/",
     "rusutsu-resort-ski-area": "https://rusutsu.com/lift-and-trail-status/",
     "asahidake": "https://asahidake.hokkaido.jp/ja/",
     "kamui-ski-links": "https://www.kamui-skilinks.com/today/",
@@ -42,6 +44,36 @@ STATUS_PAGES = {
     "kandatsu-kogen-ski-resort": "https://www.kandatsu.com/",
     "mt-t": "https://tanigawadake-joch.com/mt-t/conditions/",
     "ishiuchi-maruyama-ski-resort": "https://ishiuchi.or.jp/winter/ski/lift-course/",
+    # 2026-12-03 全站掃描第二批（官網有即時雪深欄位；內容停在舊季的站不加；
+    # appi/marunuma/tangram 數值靠 JS 注入、靜態抓不稳，暫不加）
+    "sapporo-kokusai-skiing-resort": "https://sapporo-kokusai.jp/",
+    "blue-resort-norikura": "https://www.brnorikura.jp/",
+    "grandeco-snow-resort": "https://grandecoresort.co.jp/snow/course/",
+    "gransnow-okuibuki": "https://www.okuibuki.co.jp/",
+    "hodaigi-ski-resort": "https://hodaigi.jp/gelande-guide/",
+    "hoshino-resorts-nekoma-mountain": "https://www.nekoma.co.jp/",
+    "iizuna-higashi-kogen-resort": "https://iizunaresort.com/",
+    "kamui-misaka-ski": "http://misaka.kamuisp.com/",
+    "meiho-ski-resort": "https://www.meihoski.co.jp/",
+    "okutadami-maruyama-ski-resort": "http://okutadami.co.jp/ski/",
+    "prince-hotels-and-resorts-karuizawa": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
+    "tambara-ski-park": "https://www.tambara.co.jp/winter/",
+    "the-cupid-of-romance": "https://kijimadaira-ski.com/",
+    "washigatake-ski-area": "https://ski.washigatake.jp/condition/",
+    "white-world-oze-iwakura": "https://www.oze-iwakura.co.jp/ski/slopeguide",
+    "sky-valley-ski-area": "https://skyvalley.jp/",
+    "winghills-shiratori-resort": "https://winghills.net/",
+    "kusatsu-onsen-ski-resort": "https://www.932-onsen.com/winter/index",
+    "hyper-bowl-tohachi": "https://tohachi.jp/",
+    "snow-park-oze-tokura": "https://ozetokura.co.jp/snowpark/",
+    "aizu-kogen-takahata": "https://www.takahata-ski.net/",
+    "fujiten-snow-resort": "https://www.fujiten.net/slopeguide/condition",
+    "madarao-kogen-mountain-resort": "https://www.madarao.jp/ski/course/",
+    "shirakaba-resort-ikenotaira-snow-park": "https://www.shirakabaresort.jp/snowpark/",
+    "kuju-forest-park": "https://www.kujyuski.co.jp/",
+    "kisofukushima-ski-resort": "https://kisofukushima-ski.com/",
+    "niseko-hirafu": "https://www.grand-hirafu.jp/snow/",
+    "hakkoda-kokusai-ski-area": "https://www.hakkouda-p.com/cn21/pg110.html",
 }
 
 # 一張官網頁涵蓋多個雪場（志賀高原協會：18 個スキー場同頁）
@@ -158,6 +190,8 @@ def _text_layer(html: str) -> str:
     text = re.sub(r"<!--[\s\S]*?-->", " ", html)
     text = unescape(text)
     text = re.sub(r"<[^>]+>", " ", text)
+    # NFKC：全形數字/單位（八甲田「積雪 ４1０ｃｍ」、坦格拉姆「５ ℃」）轉半形
+    text = unicodedata.normalize("NFKC", text)
     return re.sub(r"\s+", " ", text)
 
 
@@ -238,10 +272,62 @@ def _parse_ishiuchi(html: str):
     return (int(m.group(1)), None)
 
 
+def _parse_kokusai(html: str):
+    # 札幌國際 2026-11 後新版：數字在標籤「前」——「85 cm SNOW ACCUMULATION 山頂積雪」。
+    text = _text_layer(html)
+    m = re.search(r"(\d{1,4})\s*cm\s+SNOW ACCUMULATION\s*(?:山頂積雪|積雪深)", text)
+    if not m:
+        return None
+    return (int(m.group(1)), None)
+
+
+def _parse_snow_label(html: str):
+    # 全站掃描第二批共用：文字層「積雪(量|:|：)? Ncm」第一個帶數字的欄位。
+    # 多數場是 TODAY'S CONDITION 區塊；news 文（如 11/20 積雪20cm）在前時
+    # 可能誤抓，上線時逐場人工對過輸出與頁面（2026-12-03）。
+    text = _text_layer(html)
+    m = re.search(r"積雪[^0-9<]{0,14}(\d{1,4})\s*cm", text)
+    if not m:
+        return None
+    return (int(m.group(1)), None)
+
+
+def _parse_nekoma(html: str):
+    # 星野貓魔新版：「積雪（山頂） 積雪（山麓） 58cm」數字在兩標籤之後。
+    text = _text_layer(html)
+    m = re.search(r"積雪\s*[（(]山麓[)）]\s*(\d{1,4})\s*cm", text)
+    if not m:
+        return None
+    return (int(m.group(1)), None)
+
+
+def _parse_hirafu(html: str):
+    # グラン・ヒラフ官網 grand-hirafu.jp（grandhirfu.com 域名已死）：
+    # 「積雪合計 山頂 105cm 山麓 20cm」。
+    text = _text_layer(html)
+    summit = re.search(r"山頂\s*(\d{1,4})\s*cm", text)
+    base = re.search(r"山麓\s*(\d{1,4})\s*cm", text)
+    if not summit and not base:
+        return None
+    return (
+        int(summit.group(1)) if summit else None,
+        int(base.group(1)) if base else None,
+    )
+
+
+def _parse_iizuna(html: str):
+    # いいづな雪深值放在 JS 常數：snowDepth: "50cm"
+    m = re.search(r'snowDepth:\s*"(\d{1,4})cm"', html)
+    if not m:
+        return None
+    return (int(m.group(1)), None)
+
+
 PARSERS = {
     "tomamu-ski-resort": _parse_tomamu,
     "kiroro-resort": _parse_kiroro,
     "sapporo-teine": _parse_teine,
+    "sapporo-kokusai-skiing-resort": _parse_kokusai,
     "rusutsu-resort-ski-area": _parse_rusutsu,
     "asahidake": _parse_asahidake,
     "kamui-ski-links": _parse_kamui,
@@ -266,6 +352,33 @@ PARSERS = {
     "kandatsu-kogen-ski-resort": _parse_ishiuchi,
     "mt-t": _parse_ishiuchi,
     "ishiuchi-maruyama-ski-resort": _parse_ishiuchi,
+    "blue-resort-norikura": _parse_snow_label,
+    "grandeco-snow-resort": _parse_snow_label,
+    "gransnow-okuibuki": _parse_snow_label,
+    "hodaigi-ski-resort": _parse_snow_label,
+    "hoshino-resorts-nekoma-mountain": _parse_nekoma,
+    "iizuna-higashi-kogen-resort": _parse_iizuna,
+    "kamui-misaka-ski": _parse_snow_label,
+    "meiho-ski-resort": _parse_snow_label,
+    "okutadami-maruyama-ski-resort": _parse_snow_label,
+    "prince-hotels-and-resorts-karuizawa": _parse_prince,
+    "tambara-ski-park": _parse_snow_label,
+    "the-cupid-of-romance": _parse_snow_label,
+    "washigatake-ski-area": _parse_snow_label,
+    "white-world-oze-iwakura": _parse_snow_label,
+    "sky-valley-ski-area": _parse_snow_label,
+    "winghills-shiratori-resort": _parse_snow_label,
+    "kusatsu-onsen-ski-resort": _parse_snow_label,
+    "hyper-bowl-tohachi": _parse_snow_label,
+    "snow-park-oze-tokura": _parse_snow_label,
+    "aizu-kogen-takahata": _parse_snow_label,
+    "fujiten-snow-resort": _parse_snow_label,
+    "madarao-kogen-mountain-resort": _parse_snow_label,
+    "shirakaba-resort-ikenotaira-snow-park": _parse_snow_label,
+    "kuju-forest-park": _parse_snow_label,
+    "kisofukushima-ski-resort": _parse_snow_label,
+    "niseko-hirafu": _parse_hirafu,
+    "hakkoda-kokusai-ski-area": _parse_ishiuchi,
 }
 
 
@@ -276,7 +389,7 @@ def parse_shiga_multi(html: str) -> dict[str, tuple]:
     text = _text_layer(html)
     for area, rid in area_map.items():
         m = re.search(
-            re.escape(area) + r"[^積]{0,120}?気温[^℃]{0,12}℃\s*積雪\s*(\d{1,4})\s*cm",
+            re.escape(area) + r"[^積]{0,120}?気温[^\u2103°]{0,12}[\u2103°]C?\s*積雪\s*(\d{1,4})\s*cm",
             text,
         )
         if m:
