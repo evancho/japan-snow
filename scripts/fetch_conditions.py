@@ -291,7 +291,7 @@ def main() -> None:
     # publishes its own slope measurement it beats valley AMeDAS/model values.
     reported_ok = 0
     try:
-        from reported_snow import STATUS_PAGES, fetch_reported
+        from reported_snow import STATUS_PAGES, MULTI_PAGES, fetch_reported, fetch_multi
 
         raw_pages = {}
         for rid, page_url in STATUS_PAGES.items():
@@ -299,7 +299,16 @@ def main() -> None:
                 raw_pages[rid] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
             except Exception as exc:  # noqa: BLE001
                 print(f"reported fetch failed {rid}: {exc}", flush=True)
-        for rid, (summit, base) in fetch_reported(raw_pages).items():
+        raw_multi = {}
+        for page_url in MULTI_PAGES:
+            try:
+                raw_multi[page_url] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
+            except Exception as exc:  # noqa: BLE001
+                print(f"reported multi fetch failed {page_url}: {exc}", flush=True)
+        merged = dict(fetch_reported(raw_pages))
+        for rid, value in fetch_multi(raw_multi).items():
+            merged.setdefault(rid, value)  # 滑雪場自身頁優先於協會總頁
+        for rid, (summit, base) in merged.items():
             item = by_id.get(rid)
             if not item:
                 continue
