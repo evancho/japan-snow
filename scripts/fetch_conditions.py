@@ -10,6 +10,7 @@ are often much warmer than the slope.
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 import time
@@ -33,7 +34,10 @@ def get_bytes(url: str, timeout: int = 90) -> bytes:
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as res:
-                return res.read()
+                body = res.read()
+                if body[:2] == b"\x1f\x8b":  # 某些日本站不分 Accept-Encoding 直接 gzip
+                    body = gzip.decompress(body)
+                return body
         except Exception as exc:  # noqa: BLE001
             last = exc
             time.sleep(1.5 * (attempt + 1))
@@ -291,10 +295,10 @@ def main() -> None:
     # publishes its own slope measurement it beats valley AMeDAS/model values.
     reported_ok = 0
     try:
-        from reported_snow import STATUS_PAGES, MULTI_PAGES, fetch_reported, fetch_multi
+        from reported_snow import API_PAGES, MULTI_PAGES, STATUS_PAGES, fetch_multi, fetch_reported
 
         raw_pages = {}
-        for rid, page_url in STATUS_PAGES.items():
+        for rid, page_url in list(STATUS_PAGES.items()) + list(API_PAGES.items()):
             try:
                 raw_pages[rid] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
             except Exception as exc:  # noqa: BLE001
