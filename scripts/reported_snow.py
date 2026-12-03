@@ -10,8 +10,11 @@ which keeps the existing AMeDAS/Open-Meteo fallback.
 
 from __future__ import annotations
 
+import gzip
+import json
 import re
 import unicodedata
+from datetime import datetime, timezone
 from html import unescape
 
 STATUS_PAGES = {
@@ -76,6 +79,14 @@ STATUS_PAGES = {
     "hakkoda-kokusai-ski-area": "https://www.hakkouda-p.com/cn21/pg110.html",
 }
 
+# JSON API 來源（niseko.ne.jp 二世谷聯合官網背後的 yukiyama web-api；
+# EvanHome 連 api.yukiyama.biz 會 NXDOMAIN，但 web-api.yukiyama.biz 連得通）
+API_PAGES = {
+    "niseko-annupuri": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=393",
+    "niseko-village": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=394",
+    "niseko-hanazono": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=379",
+}
+
 # 一張官網頁涵蓋多個雪場（志賀高原協會：18 個スキー場同頁）
 MULTI_PAGES = {
     "https://www.shigakogen.gr.jp/lift_information/": {
@@ -112,6 +123,51 @@ def _zero_none(pair):
     s = None if s in (0, None) else s
     b = None if b in (0, None) else b
     return (s, b) if (s is not None or b is not None) else None
+
+
+_YUKIYAMA_MAX_AGE_DAYS = 75
+
+
+def _parse_yukiyama(body: str):
+    """二世谷聯合官網（niseko.ne.jp）背後的 yukiyama JSON API。
+
+    entries 的 name 可能是 山頂/山麓、TOP/BASE 或 Peak/Base；updateDate 超過
+    _YUKIYAMA_MAX_AGE_DAYS 天視為停在舊季，回 None（錯值比留空更可信）。
+    """
+    data = json.loads(body)
+    rows = data.get("results") if isinstance(data, dict) else data
+    if not isinstance(rows, list):
+        return None
+    summit = base = None
+    newest = ""
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        upd = str(row.get("updateDate") or "")
+        if upd > newest:
+            newest = upd
+        acc = row.get("snow_accumulation")
+        if acc is None:
+            continue
+        try:
+            value = int(acc)
+        except (TypeError, ValueError):
+            continue
+        name = str(row.get("name", "")).lower()
+        if summit is None and ("山頂" in name or "top" in name or "peak" in name):
+            summit = value
+        elif base is None and ("山麓" in name or "base" in name):
+            base = value
+    if newest[:4].isdigit():
+        try:
+            upd_dt = datetime.strptime(newest[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+        if (datetime.now(timezone.utc) - upd_dt).days > _YUKIYAMA_MAX_AGE_DAYS:
+            return None
+    if summit is None and base is None:
+        return None
+    return (summit, base)
 
 
 def _parse_tomamu(html: str):
@@ -379,6 +435,9 @@ PARSERS = {
     "kisofukushima-ski-resort": _parse_snow_label,
     "niseko-hirafu": _parse_hirafu,
     "hakkoda-kokusai-ski-area": _parse_ishiuchi,
+    "niseko-annupuri": _parse_yukiyama,
+    "niseko-village": _parse_yukiyama,
+    "niseko-hanazono": _parse_yukiyama,
 }
 
 
@@ -430,14 +489,17 @@ if __name__ == "__main__":
     import urllib.request
 
     ua = {"User-Agent": "Mozilla/5.0 japan-snow/1.0"}
-    ids = sys.argv[1:] or list(STATUS_PAGES)
+    ids = sys.argv[1:] or (list(STATUS_PAGES) + list(API_PAGES))
     raw = {}
     for rid in ids:
-        url = STATUS_PAGES.get(rid)
+        url = STATUS_PAGES.get(rid) or API_PAGES.get(rid)
         if not url:
             continue
         try:
-            raw[rid] = urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=60).read().decode("utf-8", "ignore")
+            body = urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=60).read()
+            if body[:2] == b"\x1f\x8b":
+                body = gzip.decompress(body)
+            raw[rid] = body.decode("utf-8", "ignore")
         except Exception as exc:
             print(f"{rid}: FETCH FAIL {exc}")
     for rid, (summit, base) in sorted(fetch_reported(raw).items()):
