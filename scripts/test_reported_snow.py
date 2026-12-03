@@ -4,15 +4,18 @@
 場景涵蓋：模板實值（live 12 月初 + 2 月 Wayback 快照）、標籤遺失、
 數字缺空（開季前空白區塊）、全 0（未開業）應回 None 走回退層。
 """
+import gzip
 import json
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from reported_snow import (  # noqa: E402
+    API_PAGES,
     MULTI_PAGES,
     STATUS_PAGES,
     _parse_hakubavalley,
@@ -26,6 +29,7 @@ from reported_snow import (  # noqa: E402
     _parse_snow_label,
     _parse_togakushi,
     _parse_tsugaike,
+    _parse_yukiyama,
     _parse_zao,
     _zero_none,
     fetch_multi,
@@ -38,7 +42,10 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 def get(url: str, timeout: int = 60) -> str:
     req = urllib.request.Request(url, headers=UA)
-    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "ignore")
+    body = urllib.request.urlopen(req, timeout=timeout).read()
+    if body[:2] == b"\x1f\x8b":  # yukiyama API 直接回 gzip
+        body = gzip.decompress(body)
+    return body.decode("utf-8", "ignore")
 
 
 def wayback(url: str, ts: str = "20260211") -> str | None:
@@ -99,7 +106,7 @@ def main() -> int:
     live_expect = {
         "hakuba-happo-one": (_parse_hakubavalley, lambda v: v and 30 <= v[0] <= 300),
         "nozawa-onsen": (_parse_nozawa, lambda v: v and 40 <= v[0] <= 60),   # 12/2 官網 やまびこ 45cm
-        "zao-onsen-ski-resort": (_parse_zao, lambda v: v and 25 <= v[0] <= 40),  # 12/1 官網 30cm
+        "zao-onsen-ski-resort": (_parse_zao, lambda v: v and 5 <= v[0] <= 60),  # 12/1 30cm→12/3 官網更新為 10cm
         "tsugaike-kogen": (_parse_tsugaike, lambda v: v and 90 <= v[0] <= 110),  # 12/3 山頂 96cm
         "togakushi-ski-area": (_parse_togakushi, lambda v: v and 40 <= v[0] <= 70),  # 12/3 50cm
         "sapporo-kokusai-skiing-resort": (_parse_kokusai, lambda v: v and 60 <= v[0] <= 120),  # 12/3 官網 85cm
@@ -109,10 +116,14 @@ def main() -> int:
         "grandeco-snow-resort": (_parse_snow_label, lambda v: v and 40 <= v[0] <= 150),  # 12/2 65cm
         "the-cupid-of-romance": (_parse_snow_label, lambda v: v and 20 <= v[0] <= 100),  # 12/3 35cm
         "iizuna-higashi-kogen-resort": (_parse_iizuna, lambda v: v and 30 <= v[0] <= 100),  # 12/3 50cm
+        "niseko-annupuri": (_parse_yukiyama, lambda v: v and 20 <= v[0] <= 150),  # 12/3 API 山頂30/山麓20
+        "niseko-hanazono": (_parse_yukiyama, lambda v: v and 30 <= v[0] <= 200),  # 12/3 API Peak42/Base20
+        "niseko-village": (_parse_yukiyama, lambda v: v and v[1] and 10 <= v[1] <= 150),  # 12/3 山麓20（山頂 0→None）
     }
     for rid, (parser, ok) in live_expect.items():
         try:
-            v = _zero_none(parser(get(STATUS_PAGES[rid])))
+            url = STATUS_PAGES.get(rid) or API_PAGES[rid]
+            v = _zero_none(parser(get(url)))
             check(f"live {rid}", bool(ok(v)), str(v))
         except Exception as exc:  # noqa: BLE001
             check(f"live {rid}", False, f"FETCH/PARSE FAIL {exc}")
@@ -199,6 +210,26 @@ def main() -> int:
     for rid, frag in zeroish.items():
         v = _zero_none(PARSERS_GET(rid)(frag))
         check(f"zero→None {rid}", v is None, str(v))
+
+    # --- 5) yukiyama JSON API 結構四情境（fixtures 離線）---
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%dT12:00:00.000000Z")
+    yuk_new = json.dumps({"results": [
+        {"name": "山頂", "snow_accumulation": 90, "updateDate": today},
+        {"name": "山麓", "snow_accumulation": 30, "updateDate": today},
+    ]}, ensure_ascii=False)
+    yuk_old = json.dumps({"results": [
+        {"name": "TOP", "snow_accumulation": 110, "updateDate": today},
+        {"name": "BASE", "snow_accumulation": 40, "updateDate": today},
+    ]})
+    yuk_empty = json.dumps({"results": []})
+    yuk_stale = json.dumps({"results": [
+        {"name": "山頂", "snow_accumulation": 250,
+         "updateDate": (datetime.now(timezone.utc) - timedelta(days=100)).strftime("%Y-%m-%dT03:00:00.000000Z")},
+    ]})
+    check("yukiyama live-format", _zero_none(_parse_yukiyama(yuk_new)) == (90, 30))
+    check("yukiyama en-labels", _zero_none(_parse_yukiyama(yuk_old)) == (110, 40))
+    check("yukiyama empty→None", _zero_none(_parse_yukiyama(yuk_empty)) is None)
+    check("yukiyama stale→None", _parse_yukiyama(yuk_stale) is None)
 
     print("\nFAILS:", FAILS or "none")
     return 1 if FAILS else 0
