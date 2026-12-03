@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """測試 reported_snow 解析器（改解析器必跑）。
 
-場景涵蓋：模板實值（live 12 月初 + 2 月 Wayback 快照）、標籤遺失、
+場景涵蓋：模板實值（live 只驗抓到值＋量級下限，不鎖當日數字，融雪不會讓測試假紅；
+季中實值用 2 月 Wayback 快照）、標籤遺失、
 數字缺空（開季前空白區塊）、全 0（未開業）應回 None 走回退層。
 """
 import gzip
@@ -104,21 +105,21 @@ def main() -> int:
 
     # --- 1) live 模板實值（2026-12-03 早季，多數已有開季值）---
     live_expect = {
-        "hakuba-happo-one": (_parse_hakubavalley, lambda v: v and 30 <= v[0] <= 300),
-        "nozawa-onsen": (_parse_nozawa, lambda v: v and 40 <= v[0] <= 60),   # 12/2 官網 やまびこ 45cm
-        "zao-onsen-ski-resort": (_parse_zao, lambda v: v and 5 <= v[0] <= 60),  # 12/1 30cm→12/3 官網更新為 10cm
-        "tsugaike-kogen": (_parse_tsugaike, lambda v: v and 90 <= v[0] <= 110),  # 12/3 山頂 96cm
-        "togakushi-ski-area": (_parse_togakushi, lambda v: v and 40 <= v[0] <= 70),  # 12/3 50cm
-        "sapporo-kokusai-skiing-resort": (_parse_kokusai, lambda v: v and 60 <= v[0] <= 120),  # 12/3 官網 85cm
-        "niseko-hirafu": (_parse_hirafu, lambda v: v and v[0] >= 80 and v[1] and v[1] >= 10),  # 12/2 105/20
-        "hoshino-resorts-nekoma-mountain": (_parse_nekoma, lambda v: v and 30 <= v[0] <= 120),  # 12/2 58cm
-        "washigatake-ski-area": (_parse_snow_label, lambda v: v and 30 <= v[0] <= 150),  # 12/2 70cm
-        "grandeco-snow-resort": (_parse_snow_label, lambda v: v and 40 <= v[0] <= 150),  # 12/2 65cm
-        "the-cupid-of-romance": (_parse_snow_label, lambda v: v and 20 <= v[0] <= 100),  # 12/3 35cm
-        "iizuna-higashi-kogen-resort": (_parse_iizuna, lambda v: v and 30 <= v[0] <= 100),  # 12/3 50cm
-        "niseko-annupuri": (_parse_yukiyama, lambda v: v and 20 <= v[0] <= 150),  # 12/3 API 山頂30/山麓20
-        "niseko-hanazono": (_parse_yukiyama, lambda v: v and 30 <= v[0] <= 200),  # 12/3 API Peak42/Base20
-        "niseko-village": (_parse_yukiyama, lambda v: v and v[1] and 10 <= v[1] <= 150),  # 12/3 山麓20（山頂 0→None）
+        "hakuba-happo-one": (_parse_hakubavalley, lambda v: v and v[0] >= 10),
+        "nozawa-onsen": (_parse_nozawa, lambda v: v and v[0] >= 10),  # 12/3 官網 35cm：只驗有值，別鎖當日數字
+        "zao-onsen-ski-resort": (_parse_zao, lambda v: v and v[0] >= 5),
+        "tsugaike-kogen": (_parse_tsugaike, lambda v: v and v[0] >= 50),  # 12/3 山頂 96cm
+        "togakushi-ski-area": (_parse_togakushi, lambda v: v and v[0] >= 10),
+        "sapporo-kokusai-skiing-resort": (_parse_kokusai, lambda v: v and v[0] >= 30),  # 12/3 官網 85cm
+        "niseko-hirafu": (_parse_hirafu, lambda v: v and v[0] >= 30 and v[1] and v[1] >= 5),  # 12/3 110/20
+        "hoshino-resorts-nekoma-mountain": (_parse_nekoma, lambda v: v and v[0] >= 10),
+        "washigatake-ski-area": (_parse_snow_label, lambda v: v and v[0] >= 10),
+        "grandeco-snow-resort": (_parse_snow_label, lambda v: v and v[0] >= 10),
+        "the-cupid-of-romance": (_parse_snow_label, lambda v: v and v[0] >= 10),
+        "iizuna-higashi-kogen-resort": (_parse_iizuna, lambda v: v and v[0] >= 10),
+        "niseko-annupuri": (_parse_yukiyama, lambda v: v and v[0] >= 10),  # 12/3 API 山頂30/山麓20
+        "niseko-hanazono": (_parse_yukiyama, lambda v: v and v[0] >= 10),
+        "niseko-village": (_parse_yukiyama, lambda v: v and v[1] and v[1] >= 5),  # 12/3 山麓20（山頂 0→None）
     }
     for rid, (parser, ok) in live_expect.items():
         try:
