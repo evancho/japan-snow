@@ -1,4 +1,4 @@
-const APP_VERSION = "1.1.7";
+const APP_VERSION = "1.1.8";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -670,6 +670,8 @@ function renderChrome() {
   const counts = new Map();
   for (const resort of resorts) counts.set(resort.pref, (counts.get(resort.pref) || 0) + 1);
   const prefs = [...counts.keys()].sort((a, b) => {
+    const byCount = (counts.get(b) || 0) - (counts.get(a) || 0);
+    if (byCount !== 0) return byCount;
     const ia = PREF_ORDER.indexOf(a);
     const ib = PREF_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, "zh-Hant");
