@@ -25,6 +25,9 @@ STATUS_PAGES = {
     "shizukuishi-ski-resort": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
     "kiroro-resort": "https://www.kiroro.co.jp/ja/dashboard/",
     "sapporo-teine": "https://sapporo-teine.com/snow/lang/en/trailstatus",
+    # 2026-12-16 纜車運行數（fetch_lifts）新增兩場
+    "snowcruse-onze": "https://onze.jp/",
+    "otaru-tenguyama-ski-area": "https://tenguyama.ckk.chuo-bus.co.jp/",
     "sapporo-kokusai-skiing-resort": "https://sapporo-kokusai.jp/",
     "rusutsu-resort-ski-area": "https://rusutsu.com/lift-and-trail-status/",
     "asahidake": "https://asahidake.hokkaido.jp/ja/",
@@ -393,6 +396,77 @@ def _parse_iizuna(html: str):
     if not m:
         return None
     return (int(m.group(1)), None)
+
+
+# ---- 纜車運行數（2026-12-16）：各回傳 (open, total)；解析官方運行狀態頁 ----
+def _lifts_kiroro(html: str):
+    m = re.search(r"<strong><span>(\d+)</span>/(\d+)</strong>\s*Lift\s+Open", html)
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2)))
+
+
+def _lifts_tomamu(html: str):
+    states = re.findall(r'class="lift-name [^"]*\b(is-[a-z]+)', html)
+    if not states:
+        return None
+    return (states.count("is-running"), len(states))
+
+
+def _lifts_teine(html: str):
+    # 只抓有 icon 的 LIFT STATUS 項目（list-label__title--has-icon）；雪道項目是
+    # 無 icon 的 plain title、不會誤抓。再排除 Snow Escalater（電扶梯），與雪場
+    # 公布「9 本纜車」口徑一致。改版若失去 icon class → 返回 None、前端退回靜態數。
+    items = re.findall(
+        r'<p class="list-label__title list-label__title--has-icon[^"]*"[^>]*>([^<]+)</p>[\s\S]{0,250}?<p class="list-label__status ([a-z]+)">',
+        html,
+    )
+    items = [(n, s) for n, s in items if not re.search(r"escalat", n, re.I)]
+    if not items:
+        return None
+    return (sum(1 for _, s in items if s == "open"), len(items))
+
+
+def _lifts_onze(html: str):
+    # 首頁「リフト運行状況」區塊：每條 <li><p>名稱</p><div>標記</div>；×＝未運行（開園前）。
+    marks = re.findall(r"<li>\s*<p>[^<]*リフト[^<]*</p>\s*<div>([^<]*)</div>", html)
+    if not marks:
+        return None
+    closed = sum(1 for m in marks if "×" in m or "✕" in m)
+    return (len(marks) - closed, len(marks))
+
+
+def _lifts_tenguyama(html: str):
+    text = _text_layer(html)
+    m = re.search(r"ロープウエ[イイ]\s*(運行中|運休|停止)", text)
+    if not m:
+        return None
+    return (1 if m.group(1) == "運行中" else 0, 1)
+
+
+LIFT_PARSERS = {
+    "kiroro-resort": _lifts_kiroro,
+    "tomamu-ski-resort": _lifts_tomamu,
+    "sapporo-teine": _lifts_teine,
+    "snowcruse-onze": _lifts_onze,
+    "otaru-tenguyama-ski-area": _lifts_tenguyama,
+}
+
+
+def fetch_lifts(html_by_id: dict) -> dict:
+    """{rid: {"open": n, "total": m}}；缺頁或解析失敗不回傳鍵（前端退回靜態纜車數）。"""
+    out = {}
+    for rid, html in html_by_id.items():
+        parser = LIFT_PARSERS.get(rid)
+        if not parser:
+            continue
+        try:
+            pair = parser(html)
+        except Exception:
+            pair = None
+        if pair and pair[1] > 0:
+            out[rid] = {"open": pair[0], "total": pair[1]}
+    return out
 
 
 PARSERS = {

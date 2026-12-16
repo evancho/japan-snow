@@ -69,6 +69,14 @@ for rid, row in cond_rows.items():
             errors.append(f"{rid} out of range temp={temp} depth={depth}")
     if row.get("depth_kind") not in ("obs", "est", "resort"):
         errors.append(f"{rid} bad depth_kind")
+    lv = row.get("lifts")
+    if lv is not None and not (
+        isinstance(lv, dict)
+        and isinstance(lv.get("open"), int)
+        and isinstance(lv.get("total"), int)
+        and 0 <= lv["open"] <= lv["total"]
+    ):
+        errors.append(f"{rid} bad lifts {lv}")
 if numeric < len(resorts) * 0.9:
     errors.append(f"only {numeric} resorts have depth and temperature")
 
