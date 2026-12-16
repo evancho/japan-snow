@@ -452,9 +452,60 @@ LIFT_PARSERS = {
     "otaru-tenguyama-ski-area": _lifts_tenguyama,
 }
 
+# JSON 端點（2026-12-16 第二批）：ルスツ與二世谷聯合四場都有結構化 API，
+# 比渲染頁穩——browser 只用來找端點，正式鏈路直接吃 JSON。
+LIFT_SOURCES = {
+    "rusutsu-resort-ski-area": "https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php",
+    "niseko-annupuri": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?lang=ja&facilityType=lift&skiareaId=393",
+    "niseko-village": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?lang=ja&facilityType=lift&skiareaId=394",
+    "niseko-hanazono": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?lang=ja&facilityType=lift&skiareaId=379",
+    "niseko-hirafu": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?lang=ja&facilityType=lift&skiareaId=390",
+}
 
-def fetch_lifts(html_by_id: dict) -> dict:
-    """{rid: {"open": n, "total": m}}；缺頁或解析失敗不回傳鍵（前端退回靜態纜車數）。"""
+_RUSUTSU_OPEN = ("運転中", "減速運転")  # 減速運転＝仍運轉、計入運行數
+_YUKIYAMA_OPEN = ("OPERATING", "SLOWED")  # STANDBY/SUSPENDED/CLS 不計
+
+
+def _lifts_rusutsu_json(body: str):
+    d = json.loads(body)
+    lifts = d.get("lift") if isinstance(d, dict) else None
+    if not isinstance(lifts, list) or not lifts:
+        return None
+    open_n = sum(
+        1
+        for l in lifts
+        if isinstance(l, dict) and str(l.get("stat", "")) in _RUSUTSU_OPEN
+    )
+    return (open_n, len(lifts))
+
+
+def _lifts_yukiyama_json(body: str):
+    d = json.loads(body)
+    rows = d.get("results") if isinstance(d, dict) else d
+    if not isinstance(rows, list) or not rows:
+        return None
+    open_n = sum(
+        1
+        for r in rows
+        if isinstance(r, dict) and str(r.get("status", "")) in _YUKIYAMA_OPEN
+    )
+    return (open_n, len(rows))
+
+
+LIFT_JSON_PARSERS = {
+    "rusutsu-resort-ski-area": _lifts_rusutsu_json,
+    "niseko-annupuri": _lifts_yukiyama_json,
+    "niseko-village": _lifts_yukiyama_json,
+    "niseko-hanazono": _lifts_yukiyama_json,
+    "niseko-hirafu": _lifts_yukiyama_json,
+}
+
+
+def fetch_lifts(html_by_id: dict, json_by_id: dict | None = None) -> dict:
+    """{rid: {"open": n, "total": m}}；缺頁或解析失敗不回傳鍵（前端退回靜態纜車數）。
+
+    html_by_id＝STATUS_PAGES 的靜態頁；json_by_id＝LIFT_SOURCES 的 JSON 端點。
+    """
     out = {}
     for rid, html in html_by_id.items():
         parser = LIFT_PARSERS.get(rid)
@@ -462,6 +513,16 @@ def fetch_lifts(html_by_id: dict) -> dict:
             continue
         try:
             pair = parser(html)
+        except Exception:
+            pair = None
+        if pair and pair[1] > 0:
+            out[rid] = {"open": pair[0], "total": pair[1]}
+    for rid, body in (json_by_id or {}).items():
+        parser = LIFT_JSON_PARSERS.get(rid)
+        if not parser:
+            continue
+        try:
+            pair = parser(body)
         except Exception:
             pair = None
         if pair and pair[1] > 0:

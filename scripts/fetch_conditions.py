@@ -333,7 +333,7 @@ def main() -> None:
     # publishes its own slope measurement it beats valley AMeDAS/model values.
     reported_ok = 0
     try:
-        from reported_snow import API_PAGES, MULTI_PAGES, STATUS_PAGES, fetch_lifts, fetch_multi, fetch_reported
+        from reported_snow import API_PAGES, LIFT_SOURCES, MULTI_PAGES, STATUS_PAGES, fetch_lifts, fetch_multi, fetch_reported
         prev_by_id: dict = {}
         prev_updated = None
         try:
@@ -355,6 +355,12 @@ def main() -> None:
                 raw_multi[page_url] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
             except Exception as exc:  # noqa: BLE001
                 print(f"reported multi fetch failed {page_url}: {exc}", flush=True)
+        lift_pages = {}
+        for rid, page_url in LIFT_SOURCES.items():
+            try:
+                lift_pages[rid] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
+            except Exception as exc:  # noqa: BLE001
+                print(f"lift fetch failed {rid}: {exc}", flush=True)
         merged = dict(fetch_reported(raw_pages))
         for rid, value in fetch_multi(raw_multi).items():
             merged.setdefault(rid, value)  # 滑雪場自身頁優先於協會總頁
@@ -379,7 +385,7 @@ def main() -> None:
                 f"carried over last resort depth for {carried} resorts (official fetch failed)",
                 flush=True,
             )
-        lifts = fetch_lifts(raw_pages)
+        lifts = fetch_lifts(raw_pages, lift_pages)
         for rid, lv in lifts.items():
             item = by_id.get(rid)
             if item:
