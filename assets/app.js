@@ -1,4 +1,4 @@
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -881,8 +881,44 @@ function bindVersion() {
   checkForUpdate();
 }
 
+const THEME_KEY = "jsnow-theme";
+
+function currentTheme() {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === "light" || t === "dark" ? t : "auto";
+  } catch {
+    return "auto";
+  }
+}
+
+function applyTheme(t) {
+  const root = document.documentElement;
+  if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+  else root.removeAttribute("data-theme");
+  for (const btn of document.querySelectorAll("[data-theme-set]")) {
+    const on = btn.getAttribute("data-theme-set") === t;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+
+function initTheme() {
+  applyTheme(currentTheme());
+  for (const btn of document.querySelectorAll("[data-theme-set]")) {
+    btn.addEventListener("click", () => {
+      const value = btn.getAttribute("data-theme-set");
+      try {
+        localStorage.setItem(THEME_KEY, value);
+      } catch {}
+      applyTheme(value);
+    });
+  }
+}
+
 async function main() {
   readHash();
+  initTheme();
   bindVersion();
   try {
     const [resortRes, condRes] = await Promise.all([
