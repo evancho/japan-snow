@@ -333,7 +333,7 @@ def main() -> None:
     # publishes its own slope measurement it beats valley AMeDAS/model values.
     reported_ok = 0
     try:
-        from reported_snow import API_PAGES, MULTI_PAGES, STATUS_PAGES, fetch_multi, fetch_reported
+        from reported_snow import API_PAGES, MULTI_PAGES, STATUS_PAGES, fetch_lifts, fetch_multi, fetch_reported
         prev_by_id: dict = {}
         prev_updated = None
         try:
@@ -379,6 +379,13 @@ def main() -> None:
                 f"carried over last resort depth for {carried} resorts (official fetch failed)",
                 flush=True,
             )
+        lifts = fetch_lifts(raw_pages)
+        for rid, lv in lifts.items():
+            item = by_id.get(rid)
+            if item:
+                item["lifts"] = lv
+        if lifts:
+            print(f"lift status applied to {len(lifts)} resorts", flush=True)
     except Exception as exc:  # noqa: BLE001
         print(f"reported snow step skipped: {exc}", flush=True)
     print(f"resort-reported depth applied to {reported_ok} resorts", flush=True)

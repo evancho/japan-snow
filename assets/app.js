@@ -1,4 +1,4 @@
-const APP_VERSION = "1.1.8";
+const APP_VERSION = "1.1.9";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -250,14 +250,18 @@ function bySort(a, b) {
 function yenText(value) {
   return "¥" + Number(value).toLocaleString("zh-Hant");
 }
-function sizeLine(resort) {
+function sizeLine(resort, row) {
   const size = resort.size;
-  if (!size || size.piste_km == null) return "未知";
-  const km = Number.isInteger(size.piste_km) ? String(size.piste_km) : String(size.piste_km);
-  const bits = [`${km} km`];
-  if (size.courses) bits.push(`${size.courses} 條`);
-  if (size.lifts) bits.push(`纜車 ${size.lifts}`);
-  return bits.join(" · ");
+  const lv = row && row.lifts;
+  const bits = [];
+  if (size && size.piste_km != null) {
+    const km = Number.isInteger(size.piste_km) ? String(size.piste_km) : String(size.piste_km);
+    bits.push(`${km} km`);
+    if (size.courses) bits.push(`${size.courses} 條`);
+  }
+  if (lv && lv.total) bits.push(`纜車 ${lv.open}/${lv.total} 運行`);
+  else if (size && size.lifts) bits.push(`纜車 ${size.lifts}`);
+  return bits.length ? bits.join(" · ") : "未知";
 }
 function priceLine(resort) {
   const ticket = resort.ticket;
@@ -308,7 +312,7 @@ function card(resort) {
     extra.textContent = extraBits.join(" · ");
     link.append(extra);
   }
-  if (showField("size")) link.append(metaLine("雪道", sizeLine(resort)));
+  if (showField("size")) link.append(metaLine("雪道", sizeLine(resort, row)));
   if (showField("price")) link.append(metaLine("一日券", priceLine(resort)));
   article.append(link, fav);
   return article;
@@ -506,10 +510,11 @@ function renderDetail() {
 function factsBox(resort) {
   const box = document.createElement("div");
   box.className = "obs-box";
+  const row = cond[resort.id] || {};
   const h2 = document.createElement("h2");
   h2.textContent = "雪道與一日券";
   const size = document.createElement("p");
-  size.textContent = `雪道規模：${sizeLine(resort)}`;
+  size.textContent = `雪道規模：${sizeLine(resort, row)}`;
   const sizeNote = document.createElement("p");
   sizeNote.className = "extra";
   sizeNote.textContent = resort.size
