@@ -5671,7 +5671,8 @@
    },
    "links": {
     "ticket": "https://www.kiroro.co.jp/ja/lift_price/",
-    "status": "https://www.kiroro.co.jp/ja/dashboard/"
+    "status": "https://www.kiroro.co.jp/ja/dashboard/",
+    "webcam": "https://www.kiroro.co.jp/ja/livecamera/"
    }
   },
   {
@@ -8276,6 +8277,9 @@
    "roma": "nisekomoiwasukirizoto moiwamoiwa",
    "osm": "relation/8385446",
    "web": "https://niseko-moiwa.jp/",
+   "links": {
+    "webcam": "https://niseko-moiwa.jp/ja/"
+   },
    "amedas": {
     "id": "16206",
     "ja": "蘭越",
@@ -8342,7 +8346,8 @@
    },
    "links": {
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
-    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/"
+    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
+    "webcam": "https://www.niseko.ne.jp/ja/livecamera/"
    }
   },
   {
@@ -9232,6 +9237,9 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 2,
     "lifts": 3
+   },
+   "links": {
+    "webcam": "https://tenguyama.ckk.chuo-bus.co.jp/"
    }
   },
   {
@@ -9611,7 +9619,8 @@
    },
    "links": {
     "ticket": "https://rusutsu.com/winter-lift-tickets/",
-    "status": "https://rusutsu.com/lift-and-trail-status/"
+    "status": "https://rusutsu.com/lift-and-trail-status/",
+    "webcam": "https://rusutsu.com/live-mountain-cams/"
    }
   },
   {
@@ -9967,7 +9976,8 @@
    },
    "links": {
     "ticket": "https://www.sapporo-kokusai.jp/price/",
-    "status": "https://www.sapporo-kokusai.jp/slopes/"
+    "status": "https://www.sapporo-kokusai.jp/slopes/",
+    "webcam": "https://www.sapporo-kokusai.jp/live.php"
    }
   },
   {
@@ -10036,7 +10046,8 @@
    },
    "links": {
     "ticket": "https://sapporo-teine.com/snow/lang/en/tickets/",
-    "status": "https://sapporo-teine.com/snow/lang/en/trailstatus"
+    "status": "https://sapporo-teine.com/snow/lang/en/trailstatus",
+    "webcam": "https://sapporo-teine.com/snow/gelande-report"
    },
    "ticket": {
     "jpy": 9800,
@@ -14404,7 +14415,8 @@
    },
    "links": {
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
-    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/"
+    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
+    "webcam": "https://www.grand-hirafu.jp/livecam/"
    }
   },
   {
@@ -14442,7 +14454,8 @@
    },
    "links": {
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
-    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/"
+    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
+    "webcam": "https://hanazononiseko.com/ja/winter/resort/live-camera"
    }
   },
   {
@@ -14480,7 +14493,8 @@
    },
    "links": {
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
-    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/"
+    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
+    "webcam": "https://www.niseko-village.com/ja/nisekovillage/webcam/"
    }
   },
   {
@@ -14518,7 +14532,8 @@
    },
    "links": {
     "ticket": "https://annupuri.info/lift-tickets/",
-    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/"
+    "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
+    "webcam": "https://www.niseko.ne.jp/ja/livecamera/"
    }
   }
  ]

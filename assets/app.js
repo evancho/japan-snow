@@ -1,4 +1,4 @@
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "1.4.0";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -480,6 +480,7 @@ function renderDetail() {
   share.addEventListener("click", () => shareResort(resort));
   actions.append(fav, share);
   const links = resort.links || {};
+  if (links.webcam) actions.append(extLink(links.webcam, "即時影像"));
   if (links.status) actions.append(extLink(links.status, "纜車即時運行狀態"));
   if (links.ticket) actions.append(extLink(links.ticket, "纜車票價"));
   if (resort.web) {
