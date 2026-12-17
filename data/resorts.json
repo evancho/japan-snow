@@ -668,7 +668,8 @@
    },
    "links": {
     "ticket": "https://www.appi.co.jp/snow-mountain-resort/ticket/",
-    "status": "https://www.appi.co.jp/snow-mountain-resort/info/"
+    "status": "https://www.appi.co.jp/snow-mountain-resort/info/",
+    "webcam": "https://www.appi.co.jp/live-camera/"
    }
   },
   {
@@ -846,7 +847,8 @@
    },
    "links": {
     "ticket": "https://asahidake.hokkaido.jp/ja/#SCHEDULE",
-    "status": "https://asahidake.hokkaido.jp/ja/"
+    "status": "https://asahidake.hokkaido.jp/ja/",
+    "webcam": "https://asahidake.hokkaido.jp/ja/live_camera"
    }
   },
   {
@@ -1150,7 +1152,8 @@
    },
    "links": {
     "ticket": "https://www.biwako-valley.com/w_season/hours_fare_winter/",
-    "status": "https://www.biwako-valley.com/#top-today-s"
+    "status": "https://www.biwako-valley.com/#top-today-s",
+    "webcam": "https://www.biwako-valley.com/w_season/livecamera"
    }
   },
   {
@@ -2087,6 +2090,9 @@
    "roma": "fujimi panoramarizoto",
    "osm": "way/953872291",
    "web": "https://www.fujimipanorama.com/",
+   "links": {
+    "webcam": "https://www.fujimipanorama.com/snow/livecamera/"
+   },
    "amedas": {
     "id": "48491",
     "ja": "諏訪",
@@ -2403,7 +2409,8 @@
    },
    "links": {
     "ticket": "https://gala.co.jp/winter/hours-pricing/",
-    "status": "https://gala.co.jp/winter/gelande/"
+    "status": "https://gala.co.jp/winter/gelande/",
+    "webcam": "https://gala.co.jp/livecam/"
    }
   },
   {
@@ -2603,7 +2610,8 @@
    "osm": "way/1463893353",
    "web": "https://www.gozaisho.co.jp/ski/",
    "links": {
-    "ticket": "https://www.gozaisho.co.jp/price/"
+    "ticket": "https://www.gozaisho.co.jp/price/",
+    "webcam": "https://www.gozaisho.co.jp/livecamera/"
    }
   },
   {
@@ -2729,6 +2737,9 @@
    "roma": "guransuno okuibuki",
    "osm": "way/1201643329",
    "web": "https://www.okuibuki.co.jp/",
+   "links": {
+    "webcam": "https://www.okuibuki.co.jp/live_camera/"
+   },
    "amedas": {
     "id": "60102",
     "ja": "米原",
@@ -2913,7 +2924,8 @@
     "lifts": 9
    },
    "links": {
-    "ticket": "https://www.hachi-hachikita.co.jp/ticket/"
+    "ticket": "https://www.hachi-hachikita.co.jp/ticket/",
+    "webcam": "https://www.hachi-hachikita.co.jp/livecamera/"
    }
   },
   {
@@ -3324,7 +3336,8 @@
    },
    "links": {
     "ticket": "https://www.hakubagoryu.jp/ski/pricing/lift-tickets/",
-    "status": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/"
+    "status": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
+    "webcam": "https://www.hakubagoryu.jp/live-camera/"
    }
   },
   {
@@ -4042,7 +4055,8 @@
    },
    "links": {
     "ticket": "https://hodaigi.jp/lift-price/",
-    "status": "https://hodaigi.jp/gelande-guide/"
+    "status": "https://hodaigi.jp/gelande-guide/",
+    "webcam": "https://hodaigi.jp/live-camera/"
    }
   },
   {
@@ -4121,7 +4135,8 @@
     "lifts": 5
    },
    "links": {
-    "ticket": "https://hounoki-daira.com/price/"
+    "ticket": "https://hounoki-daira.com/price/",
+    "webcam": "https://hounoki-daira.com/livecam/"
    }
   },
   {
@@ -4237,6 +4252,9 @@
    "roma": "haipabouru",
    "osm": "way/952183491",
    "web": "https://tohachi.jp/",
+   "links": {
+    "webcam": "https://tohachi.jp/live"
+   },
    "amedas": {
     "id": "63071",
     "ja": "兎和野高原",
@@ -4292,6 +4310,9 @@
    "roma": "iizunarizotosuki",
    "osm": "way/936983829",
    "web": "https://iizunaresort.com/",
+   "links": {
+    "webcam": "https://iizunaresort.com/live.php"
+   },
    "amedas": {
     "id": "48061",
     "ja": "信濃町",
@@ -4341,6 +4362,9 @@
    "roma": "noarupenburikkusuki",
    "osm": "way/937086873",
    "web": "https://alpenblick-resort.com/ski",
+   "links": {
+    "webcam": "https://alpenblick-resort.com/livecam"
+   },
    "amedas": {
     "id": "48061",
     "ja": "信濃町",
@@ -4450,7 +4474,8 @@
    },
    "links": {
     "ticket": "https://www.inawashiro-ski.com/lift/",
-    "status": "https://www.inawashiro-ski.com/information/"
+    "status": "https://www.inawashiro-ski.com/information/",
+    "webcam": "https://www.inawashiro-ski.com/livecamera/"
    }
   },
   {
@@ -4613,7 +4638,8 @@
    },
    "links": {
     "ticket": "https://ishiuchi.or.jp/winter/price/",
-    "status": "https://www.ishiuchi.or.jp/winter/ski/lift-course/"
+    "status": "https://www.ishiuchi.or.jp/winter/ski/lift-course/",
+    "webcam": "https://ishiuchi.or.jp/livecamera/"
    }
   },
   {
@@ -5336,7 +5362,8 @@
    },
    "links": {
     "ticket": "https://www.kandatsu.com/price/",
-    "status": "https://www.kandatsu.com/today/"
+    "status": "https://www.kandatsu.com/today/",
+    "webcam": "http://www.kandatsu.com/live/"
    },
    "ticket": {
     "jpy": 6800,
@@ -5486,7 +5513,8 @@
     "lifts": 4
    },
    "links": {
-    "ticket": "https://k-hotaka.jp/ogna/price/"
+    "ticket": "https://k-hotaka.jp/ogna/price/",
+    "webcam": "https://k-hotaka.jp/ogna/camera/"
    }
   },
   {
@@ -6508,7 +6536,8 @@
    },
    "links": {
     "ticket": "https://www.madarao.jp/ski/price",
-    "status": "https://www.madarao.jp/ski/course/"
+    "status": "https://www.madarao.jp/ski/course/",
+    "webcam": "https://www.madarao.jp/live-camera"
    }
   },
   {
@@ -8421,6 +8450,9 @@
    "roma": "norun norunnorn",
    "osm": "way/389722521",
    "web": "http://www.norn.co.jp/",
+   "links": {
+    "webcam": "http://www.norn.co.jp/livecamera/"
+   },
    "amedas": {
     "id": "42091",
     "ja": "みなかみ",
@@ -9128,6 +9160,9 @@
    "roma": "suki",
    "osm": "way/1188627524",
    "web": "https://osaski.co.jp/",
+   "links": {
+    "webcam": "https://osaski.co.jp/livecamera_load/"
+   },
    "amedas": {
     "id": "67136",
     "ja": "八幡",
@@ -9849,7 +9884,8 @@
     "lifts": 3
    },
    "links": {
-    "ticket": "https://sanlaiva.com/price"
+    "ticket": "https://sanlaiva.com/price",
+    "webcam": "https://sanlaiva.com/live-camera"
    }
   },
   {
@@ -11253,7 +11289,8 @@
     "lifts": 2
    },
    "links": {
-    "ticket": "https://www.shirakabaresort.jp/ticket/"
+    "ticket": "https://www.shirakabaresort.jp/ticket/",
+    "webcam": "https://www.shirakabaresort.jp/ikenotaira-hotel/livecamera/"
    }
   },
   {
@@ -11950,6 +11987,9 @@
    "roma": "painbikupinebeak painbikusuki",
    "osm": "way/1257259815",
    "web": "https://pinebeak.jp/",
+   "links": {
+    "webcam": "https://pinebeak.jp/livecamera/"
+   },
    "amedas": {
     "id": "48216",
     "ja": "菅平",
@@ -12046,7 +12086,8 @@
     "lifts": 5
    },
    "links": {
-    "ticket": "https://www.sunmeadows.co.jp/winter/ticket/lift/"
+    "ticket": "https://www.sunmeadows.co.jp/winter/ticket/lift/",
+    "webcam": "https://www.sunmeadows.co.jp/livecamera/"
    }
   },
   {
@@ -12429,7 +12470,8 @@
     "lifts": 6
    },
    "links": {
-    "ticket": "https://www.tambara.co.jp/winter/ticket/buy/"
+    "ticket": "https://www.tambara.co.jp/winter/ticket/buy/",
+    "webcam": "https://www.tambara.co.jp/livecamera/"
    }
   },
   {
@@ -12489,6 +12531,9 @@
    "roma": "suki",
    "osm": "way/1202441174",
    "web": "https://www.tateshina-tokyu.com/ski/",
+   "links": {
+    "webcam": "https://www.tateshina-tokyu.com/livecamera/"
+   },
    "amedas": {
     "id": "48491",
     "ja": "諏訪",
@@ -12513,6 +12558,9 @@
    "roma": "suki tateyama",
    "osm": "way/1220494270",
    "web": "https://www.tateyama36.co.jp/",
+   "links": {
+    "webcam": "https://www.tateyama36.co.jp/live/"
+   },
    "amedas": {
     "id": "55267",
     "ja": "猪谷",
@@ -12813,6 +12861,9 @@
    "roma": "togakushi suki",
    "osm": "way/936983347",
    "web": "https://www.togakusi.com/",
+   "links": {
+    "webcam": "https://www.togakusi.com/ski/livecamera/"
+   },
    "amedas": {
     "id": "48061",
     "ja": "信濃町",
@@ -13033,7 +13084,8 @@
    },
    "links": {
     "ticket": "https://www.tsugaike.gr.jp/snow/price",
-    "status": "https://www.tsugaike.gr.jp/snow/gelande"
+    "status": "https://www.tsugaike.gr.jp/snow/gelande",
+    "webcam": "https://www.tsugaike.gr.jp/livecamera"
    }
   },
   {
@@ -13143,6 +13195,9 @@
    "roma": "kannabekannabe appukannabe",
    "osm": "way/1087495295",
    "web": "https://www.kannabe.co.jp/",
+   "links": {
+    "webcam": "https://kannabe.co.jp/live_camera"
+   },
    "amedas": {
     "id": "63071",
     "ja": "兎和野高原",
@@ -14200,7 +14255,8 @@
    },
    "links": {
     "ticket": "https://www.yuzawakogen.com/winter/tickets/",
-    "status": "https://www.yuzawakogen.com/operation/"
+    "status": "https://www.yuzawakogen.com/operation/",
+    "webcam": "https://www.yuzawakogen.com/live_camera/"
    }
   },
   {
