@@ -109,6 +109,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 6,
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "無料駐車場1,000台完備；1月の土日祝・11月1日は第一駐車場有料1,000円"
+     }
+    ],
+    "source": [
+     "http://www.adatara-resort.com/green/access/index.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -164,6 +177,20 @@
    },
    "links": {
     "ticket": "https://daikura.net/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "西那須野塩原IC",
+      "name": "自用車",
+      "schedule": "64km・約80分",
+      "note": "ホテル駐車場あり、一般は下段駐車場利用"
+     }
+    ],
+    "source": [
+     "https://daikura.net/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -196,6 +223,19 @@
    },
    "links": {
     "ticket": "https://www.takahata-ski.net/lift/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "浅草・北千住",
+      "name": "東武特急リバティ",
+      "note": "リバティ運行によりアクセス快適（官網文案）；路面凍結に注意；道の駅inawashiroいちご園・山口温泉きらら289近隣"
+     }
+    ],
+    "source": [
+     "https://www.takahata-ski.net/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -232,6 +272,19 @@
    },
    "links": {
     "ticket": "https://www.takatsue.jp/lift-ticket/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "スキーセンター／北日光会津アストリアロッジ",
+      "name": "駐車場",
+      "note": "バス利用者は这两個駐車場；障がいのある方専用駐車場あり"
+     }
+    ],
+    "source": [
+     "https://www.takatsue.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -263,6 +316,20 @@
    },
    "links": {
     "ticket": "https://www.nango-ski.com/lift/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京・浅草駅",
+      "name": "電車＋車",
+      "schedule": "会津鬼怒川線→会津田島駅より車40分",
+      "note": "駐車料金全日24時間無料"
+     }
+    ],
+    "source": [
+     "https://www.nango-ski.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -529,6 +596,19 @@
     "zh": "柳ケ瀨",
     "dist": 4.9,
     "ele": 220
+   },
+   "access": {
+    "items": [
+     {
+      "from": "ウッディパル余呉",
+      "name": "駐車場",
+      "note": "無料50台（予約不要・普通車・大型対応）；送迎案内あり（約12分—詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://woodypal.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -558,6 +638,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 1,
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東北自動車道 盛岡IC",
+      "name": "自用車",
+      "note": "盛岡ICからの所要は官網；電車・バス利用專區あり"
+     }
+    ],
+    "source": [
+     "https://qkamura.or.jp/iwate/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -587,6 +680,35 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 2,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東北自動車道 盛岡IC",
+      "name": "自用車",
+      "schedule": "阿仁スキー場まで約2時間15分"
+     },
+     {
+      "from": "秋田駅",
+      "name": "自用車",
+      "schedule": "約2時間"
+     },
+     {
+      "from": "大館能代空港",
+      "name": "自用車",
+      "schedule": "約60分",
+      "note": "羽田→大館能代（ANA）約1時間10分"
+     },
+     {
+      "from": "東京",
+      "name": "電車",
+      "schedule": "秋田新幹線約3時間→角館→秋田内陸線約1時間30分→阿仁合"
+     }
+    ],
+    "source": [
+     "http://www.aniski.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -695,6 +817,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 21,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京",
+      "name": "自用車",
+      "schedule": "合計約8時間30分",
+      "note": "首都高・東北道；盛岡ICから約2時間30分、 仙台宮城ICから約4時間30分、仙台北IC・秋田北IC等別ルートあり（詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://aomorispring.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -1187,6 +1323,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大阪／神戶",
+      "name": "自用車",
+      "schedule": "約130分",
+      "note": "中国自動車道『山崎インター』→国道29號鳥取方向約60分；土日祝駐車場料金見官網"
+     }
+    ],
+    "source": [
+     "https://banshu-tokura.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -1331,6 +1481,19 @@
     "ticket": "https://www.biwako-valley.com/w_season/hours_fare_winter/",
     "status": "https://www.biwako-valley.com/#top-today-s",
     "webcam": "https://www.biwako-valley.com/w_season/livecamera"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR京都駅",
+      "name": "電車＋バス",
+      "schedule": "湖西線乗り換えなし→JR志賀駅下車、路線バスで10分"
+     }
+    ],
+    "source": [
+     "https://www.biwako-valley.com/all_season/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2121,6 +2284,19 @@
    "links": {
     "ticket": "https://www.dynaland.co.jp/charge/",
     "status": "https://www.dynaland.co.jp/condition/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "無料シャトルバス",
+      "note": "免費接駁巴士（Web予約・時刻は官網）"
+     }
+    ],
+    "source": [
+     "https://www.dynaland.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2399,6 +2575,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 1,
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "スクール",
+      "note": "無料送迎スクールバス＋昼食＋スクール＋リフト1日券セットあり"
+     }
+    ],
+    "source": [
+     "http://www.bandai-bandai.jp/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2608,6 +2797,19 @@
    "links": {
     "ticket": "https://www.fujiten.net/charges/",
     "status": "https://www.fujiten.net/slopeguide/condition/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "道路状況・アクセスMAP",
+      "note": "道路状況与アクセス地圖見官網"
+     }
+    ],
+    "source": [
+     "https://www.fujiten.net/access/#link01"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2636,6 +2838,25 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "関越自動車道 水上IC",
+      "name": "自用車",
+      "schedule": "約30分",
+      "note": "国道293号線経由「湯ノ小屋」方面へ約20km；都心から約2時間"
+     },
+     {
+      "from": "JR上越線 水上駅",
+      "name": "自用車",
+      "schedule": "車約30分"
+     }
+    ],
+    "source": [
+     "https://fujiwaraski.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2664,6 +2885,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "名古屋・大阪",
+      "name": "日帰りバス",
+      "note": "リフト券付日帰りバス・宿泊予約あり（詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://fukuiizumi.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2970,6 +3204,19 @@
    "links": {
     "ticket": "https://www.getokogen.com/winter/02service/index.html",
     "status": "https://www.getokogen.com/winter/01trail/operation.cgi"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "シャトルバス",
+      "note": "冬季シャトルバス運行；サテライト駐車場；新幹線利用案内あり"
+     }
+    ],
+    "source": [
+     "https://www.getokogen.com/winter/05access/index.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3099,6 +3346,19 @@
    "links": {
     "ticket": "https://www.gozaisho.co.jp/price/",
     "webcam": "https://www.gozaisho.co.jp/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "菰野IC",
+      "name": "自用車",
+      "schedule": "約10分"
+     }
+    ],
+    "source": [
+     "https://www.gozaisho.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3175,6 +3435,19 @@
    "links": {
     "ticket": "https://grandecoresort.co.jp/snow/",
     "status": "https://grandecoresort.co.jp/snow/course/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "猪苗代駅",
+      "name": "無料バス",
+      "note": "JR郡山駅には有料バス；電車・バス利用專區あり"
+     }
+    ],
+    "source": [
+     "https://grandecoresort.co.jp/hotel/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3241,6 +3514,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 11,
     "lifts": 9
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "シャトルバス",
+      "note": "シャトルバス・直行バスツアー運行（Web予約あり）"
+     }
+    ],
+    "source": [
+     "https://www.okuibuki.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3373,6 +3659,25 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 1
+   },
+   "access": {
+    "items": [
+     {
+      "from": "ひるがの高原SmartIC",
+      "name": "自用車",
+      "schedule": "約5分",
+      "note": "ETC專用；東海北陸道ひるがの高原SA Smart ICより約5分"
+     },
+     {
+      "from": "名古屋・大阪",
+      "name": "自用車",
+      "note": "名神高速・一宮JCTから東海北陸自動車道へ"
+     }
+    ],
+    "source": [
+     "http://www.gujyokogen-hotel.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3457,6 +3762,19 @@
    "links": {
     "ticket": "https://www.hachi-hachikita.co.jp/ticket/",
     "webcam": "https://www.hachi-hachikita.co.jp/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "關西",
+      "name": "ハチスキーバスツアー",
+      "note": "巴士套裝行程；自用車・電車アクセス見官網"
+     }
+    ],
+    "source": [
+     "https://www.hachi-hachikita.co.jp/hachi/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3492,6 +3810,19 @@
    },
    "links": {
     "ticket": "https://www.hachi-hachikita.co.jp/ticket/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "關西",
+      "name": "ハチスキーバスツアー",
+      "note": "巴士套裝行程；自用車・電車アクセス見官網"
+     }
+    ],
+    "source": [
+     "https://www.hachi-hachikita.co.jp/hachi/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3523,6 +3854,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "シャトルバス",
+      "note": "シャトルバス運行（時刻表は官網）"
+     }
+    ],
+    "source": [
+     "https://www.hachimantai.co.jp/winter/shuttle-bus/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3555,6 +3899,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "アクセス",
+      "note": "飛行機・バスでのアクセス案内あり（詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://www.hachimantai.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3765,6 +4122,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 6,
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "自用車",
+      "schedule": "約70分",
+      "note": "電車・バス・ゴンドラ乗り継ぎも可；国道161号線；バスツアー・宿泊あり（出發地別詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://www.hakodateyama.com/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4386,6 +4757,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 5,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "飛騨高山IC",
+      "name": "自用車",
+      "schedule": "24km（34分）",
+      "note": "飛騨清見IC 26km（35分）；駐車場無料"
+     }
+    ],
+    "source": [
+     "https://hidakawai.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4415,6 +4800,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 5,
     "lifts": 7
+   },
+   "access": {
+    "items": [
+     {
+      "from": "高山IC",
+      "name": "自用車",
+      "schedule": "約30分"
+     }
+    ],
+    "source": [
+     "https://hida-nagareha.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4443,6 +4841,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "高山市内",
+      "name": "周遊バス",
+      "note": "市内アクセス・周遊バス・平湯バスターミナル情報 official 高山市観光サイト"
+     }
+    ],
+    "source": [
+     "https://www.hidatakayama.or.jp/access/index.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4670,6 +5081,20 @@
    },
    "links": {
     "ticket": "https://www.hirayunomori.com/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "松本IC",
+      "name": "自用車",
+      "schedule": "約60分",
+      "note": "中央道松本IC→R158→安房トンネル経由→平湯温泉；リフト券（1日/半日）は当日温泉無料券として利用可"
+     }
+    ],
+    "source": [
+     "https://www.hirayunomori.com/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4705,6 +5130,19 @@
    },
    "links": {
     "ticket": "https://www.hiruganokogen.com/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "バス",
+      "note": "高速バス・タカススノーシャトルバス・直行ツアーバス利用可（詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://www.hiruganokogen.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4778,6 +5216,20 @@
     "ticket": "https://hodaigi.jp/lift-price/",
     "status": "https://hodaigi.jp/gelande-guide/",
     "webcam": "https://hodaigi.jp/live-camera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "関越自動車道 水上IC",
+      "name": "自用車",
+      "schedule": "19km約30分",
+      "note": "宝川温泉・湯ノ小屋方面；冬季は4輪スタッドレス必須＋チェーン携行（スタック渋滞多発）；積雪・悪天時は直進が安全；西線はダム回りより6km短縮だが坂がきつい"
+     }
+    ],
+    "source": [
+     "https://hodaigi.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4858,6 +5310,20 @@
    "links": {
     "ticket": "https://hounoki-daira.com/price/",
     "webcam": "https://hounoki-daira.com/livecam/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東海北陸自動車道",
+      "name": "自用車",
+      "schedule": "清見IC→高山方面→国道158号、約2時間40分",
+      "note": "名神→北陸道→東海北陸道→清見IC→国道158号ルートも官網掲載"
+     }
+    ],
+    "source": [
+     "https://hounoki-daira.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4904,6 +5370,19 @@
    },
    "links": {
     "ticket": "https://www.nekoma.co.jp/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "アクセス",
+      "note": "車・電車・バスのアクセス情報あり（新幹線・電車乗り継ぎ詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://www.nekoma.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4958,6 +5437,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 4,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "包車",
+      "name": "マイクロバス",
+      "fare": "1,500／2,000／3,000円",
+      "note": "適用距離見官網；アクセスマップ公開"
+     }
+    ],
+    "source": [
+     "https://www.hyounosen.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4989,6 +5482,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大阪",
+      "name": "自用車",
+      "schedule": "約2時間",
+      "note": "中国道「吉川IC」→舞鶴若狭「春日IC」→北近畿豊岡道「八鹿氷ノ山IC」→R9→関神社前左轉（縣道4.7km）→出合右轉（縣道4.0km）約120分；山陽道「姫路東IC」→播但連絡道「和田山IC」→同線約120分"
+     }
+    ],
+    "source": [
+     "https://tohachi.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5150,6 +5657,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 3,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大阪",
+      "name": "自用車",
+      "schedule": "140分",
+      "note": "住所：福井県南条郡南越前町板取85-36"
+     }
+    ],
+    "source": [
+     "http://imajyo365.jp/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5215,6 +5736,19 @@
     "ticket": "https://www.inawashiro-ski.com/lift/",
     "status": "https://www.inawashiro-ski.com/information/",
     "webcam": "https://www.inawashiro-ski.com/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "無料シャトルバス",
+      "note": "無料シャトルバス時刻表公開；ツアーバス案内あり；英会話＆スキー/スノボレッスン無料送迎"
+     }
+    ],
+    "source": [
+     "https://www.inawashiro-ski.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5261,6 +5795,26 @@
     "zh": "砺波",
     "dist": 16.6,
     "ele": 69
+   },
+   "access": {
+    "items": [
+     {
+      "from": "福光スマートIC",
+      "name": "自用車",
+      "schedule": "約15分",
+      "note": "富山IC→北陸道金沢方面→小矢部砺波JCT→東海北陸道→福光Smart IC 42.9km（50分）；森本→国道304号 26.7km（40分）"
+     },
+     {
+      "from": "富山駅",
+      "name": "電車＋タクシー",
+      "schedule": "1時間（43.5km）",
+      "note": "あいの風とやま鉄道→高岡駅→JR城端線→福光駅→タクシー"
+     }
+    ],
+    "source": [
+     "https://iox-arosa.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5433,6 +5987,32 @@
    },
    "links": {
     "ticket": "https://www.ishizuchi.com/ski/price"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "松山市内",
+      "name": "自用車",
+      "schedule": "約1時間30分",
+      "note": "伊予小松IC下車"
+     },
+     {
+      "from": "高松市内",
+      "name": "自用車",
+      "schedule": "約2時間",
+      "note": "伊予西条IC下車"
+     },
+     {
+      "from": "高知市内",
+      "name": "自用車",
+      "schedule": "約2時間30分",
+      "note": "伊予西条IC下車；石鎚登山ロープウェイ山麓下谷駅"
+     }
+    ],
+    "source": [
+     "https://www.ishizuchi.com/access/?season=winter"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5539,6 +6119,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "最寄空港・JR駅・高速IC",
+      "name": "アクセス",
+      "note": "岩木山百沢スキー場（弘前市）への最寄空港・JR駅・高速ICからアクセス 소개あり；アクセスマップ公開"
+     }
+    ],
+    "source": [
+     "https://www.hyakuzawa-ski.com/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5642,6 +6235,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 6
+   },
+   "access": {
+    "items": [
+     {
+      "from": "盛岡IC",
+      "name": "自用車",
+      "schedule": "約35分",
+      "note": "小学6年生以下リフト全日無料；盛岡雫石エリア唯一のゴンドラ運行"
+     }
+    ],
+    "source": [
+     "https://iwatekogen.jp/#access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5671,6 +6278,25 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 6,
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "仙台市中心部",
+      "name": "自用車",
+      "schedule": "約50分"
+     },
+     {
+      "from": "泉中央駅②のりば",
+      "name": "路線バス",
+      "schedule": "「泉岳自然ふれあい館」行き約40分",
+      "note": "路線バス時刻表見官網；普通車1台500円／バス1台1,500円"
+     }
+    ],
+    "source": [
+     "https://www.izumigatake.net/5acc.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -6068,6 +6694,20 @@
    },
    "links": {
     "ticket": "https://misaka.kamuisp.com/price/sp/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "八王子IC",
+      "name": "自用車",
+      "schedule": "80分",
+      "note": "首都圏から80分、一番近い屋外スキー場（官網文案）"
+     }
+    ],
+    "source": [
+     "https://misaka.kamuisp.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -6412,6 +7052,30 @@
    "links": {
     "ticket": "https://k-hotaka.jp/ogna/price/",
     "webcam": "https://k-hotaka.jp/ogna/camera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR上越線 沼田駅",
+      "name": "電車＋タクシー",
+      "schedule": "上野から特急約2時間＋タクシー60分"
+     },
+     {
+      "from": "関越自動車道 沼田IC",
+      "name": "自用車",
+      "schedule": "約28km・平常時45分",
+      "note": "東京から約2時間；アクセス道は路面凍結・積雪あり、スタッドレスタイヤ必須"
+     },
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "土日祝は午前6時オープン（金曜夕方～日曜朝は施錠）"
+     }
+    ],
+    "source": [
+     "https://k-hotaka.jp/ogna/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -6482,6 +7146,19 @@
    "links": {
     "ticket": "https://www.kawaba.co.jp/lift-prices/",
     "status": "https://www.kawaba.co.jp/gelande/#lift"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "情報",
+      "note": "コースコンディション＆アクセス情報・リフト運行時間官網更新；リフト券5,900円／3,500円"
+     }
+    ],
+    "source": [
+     "https://www.kawaba.co.jp/topics/475/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7018,6 +7695,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "飯南町",
+      "name": "自用車",
+      "note": "どこから行ってもバツグンのアクセス（官網文案）；道の駅とんばら併設"
+     }
+    ],
+    "source": [
+     "https://ski.kotobiki.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7065,6 +7755,19 @@
    },
    "links": {
     "ticket": "https://www.kujyuski.co.jp/price"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "九州各地",
+      "name": "自用車",
+      "note": "九州各地から抜群のアクセス；オンラインリフト券予約有；人工雪"
+     }
+    ],
+    "source": [
+     "https://www.kujyuski.co.jp/facility/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7099,6 +7802,19 @@
    },
    "links": {
     "ticket": "https://kumax.co.jp/page/price.html"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "松山IC",
+      "name": "自用車",
+      "note": "路線バス利用專區あり；シーズン中は道路上積雪・凍結の恐れ、チェーン規制情報要注意"
+     }
+    ],
+    "source": [
+     "https://kumax.co.jp/page/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7349,6 +8065,19 @@
    },
    "links": {
     "ticket": "https://kutsuki-snowpark.com/price"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "国道161号線",
+      "name": "自用車",
+      "note": "安曇川町青柳北交差点から朽木方面へ；国道161号→朽木スキー場向かう県道295号線は冬期間通行止め"
+     }
+    ],
+    "source": [
+     "https://kutsuki-snowpark.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7389,6 +8118,19 @@
    },
    "links": {
     "ticket": "https://kuzuryu-skiland.com/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "700台分・駐車料金一切なし・24時間開放（駐車場内トイレなし、24時間トイレは車1分）；道路状況は「みち情報ネットふくい」10分ごと更新"
+     }
+    ],
+    "source": [
+     "https://kuzuryu-skiland.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7498,6 +8240,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 7,
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "猪苗代駅",
+      "name": "無料送迎バス",
+      "note": "高速バスで猪苗代駅まで、駅より無料送迎；電話予約0242-66-2233"
+     }
+    ],
+    "source": [
+     "https://www.listel-inawashiro.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7750,6 +8505,20 @@
    "links": {
     "ticket": "https://www.marunuma.jp/winter/ticket/",
     "status": "https://www.marunuma.jp/winter/status/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "関越自動車道 沼田IC",
+      "name": "自用車",
+      "schedule": "約50分",
+      "note": "国道alongでアクセス安心（官網文案）；高原の駅（冬季）あり"
+     }
+    ],
+    "source": [
+     "https://www.marunuma.jp/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7915,6 +8684,20 @@
    },
    "links": {
     "ticket": "https://www.megahira.co.jp/ski/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "中国自動車道 吉和IC",
+      "name": "自用車",
+      "schedule": "たったの3分",
+      "note": "広島ICから45分、岡山ICから160分、福岡ICから180分（官網所列）"
+     }
+    ],
+    "source": [
+     "https://www.megahira.co.jp/ski/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7951,6 +8734,20 @@
    },
    "links": {
     "ticket": "https://www.meihoski.co.jp/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "一宮",
+      "name": "自用車",
+      "schedule": "約1時間15分",
+      "note": "米原から約2時間；名古屋・関西から楽々アクセス（官網文案）"
+     }
+    ],
+    "source": [
+     "https://www.meihoski.co.jp/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8353,6 +9150,19 @@
    },
    "links": {
     "ticket": "https://eboshi.co.jp/winter/ticket_web/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "アクセスマップ",
+      "note": "車・バスいずれも利用可；多彩なアクセス手段、詳細は官網アクセスマップ"
+     }
+    ],
+    "source": [
+     "https://eboshi.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8414,6 +9224,20 @@
    },
    "links": {
     "ticket": "https://www.nposki.com/lift/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR白石蔵王駅",
+      "name": "無料送迎バス",
+      "schedule": "所要約50分；【行き】8:50→JR白石駅9:00→城下広場→スキー場9:40；【帰り】スキー場15:30→城下広場→JR白石駅16:20→JR白石蔵王駅16:30",
+      "note": "要予約；運行期間：土日祝・年末年始（12/28～1/5）、3月的火水金"
+     }
+    ],
+    "source": [
+     "https://www.nposki.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8443,6 +9267,25 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 9,
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "仙台駅",
+      "name": "一般道",
+      "schedule": "約1時間",
+      "note": "仙台方面→286號→縣道47號線"
+     },
+     {
+      "from": "仙台宮城IC",
+      "name": "有料道路",
+      "schedule": "約50分"
+     }
+    ],
+    "source": [
+     "https://www.zao-sumikawa.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8477,6 +9320,20 @@
    },
    "links": {
     "ticket": "https://www.mizuhohighland.com/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "広島JCT",
+      "name": "自用車",
+      "schedule": "リフト前まで55分",
+      "note": "浜田JCTより45分；駐車場マップ・最新交通情報は官網"
+     }
+    ],
+    "source": [
+     "https://www.mizuhohighland.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8534,6 +9391,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "高山観光",
+      "name": "自用車",
+      "schedule": "約20分",
+      "note": "24時間無料駐車場（平日・休日・祝日問わず）；無料休憩スペース・キッズコーナー"
+     }
+    ],
+    "source": [
+     "https://montdeus.jp/#cont06"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8595,6 +9466,20 @@
     "zh": "長瀧",
     "dist": 12.8,
     "ele": 430
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR岐阜駅",
+      "name": "電車",
+      "schedule": "長良川鉄道美濃太田駅→大和・徳永駅（約1時間30分）",
+      "note": "徳永駅から母袋温泉への公共交通機関なし"
+     }
+    ],
+    "source": [
+     "https://www.outdoor-in-motai.com/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B-%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8706,6 +9591,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "青森駅",
+      "name": "路線バス",
+      "schedule": "約50分",
+      "note": "JR東北バスで青森駅まで（約35分、700円／小人350円）乘車後接駁；主要ポイントからマイカー・タクシーで30分以内、レンタカー/タクシー14.5km約22分、マイカー8.7km約15分"
+     }
+    ],
+    "source": [
+     "http://www.moyahills.jp/acces/pg155.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8746,6 +9645,24 @@
    "links": {
     "ticket": "https://tanigawadake-joch.com/mt-t/#ticket",
     "status": "https://tanigawadake-joch.com/mt-t/conditions/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新幹線・電車",
+      "name": "公共交通",
+      "note": "利用專區あり（詳細は官網）"
+     },
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "ウィンターシーズン：1～5F無料、6F 1,000円；グリーンシーズン1～5F 500円、6F 800円；9/19～11/3は1～5F 1,000円、6F 1,200円"
+     }
+    ],
+    "source": [
+     "https://tanigawadake-joch.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9335,6 +10252,26 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東北自動車道 二本松IC",
+      "name": "自用車",
+      "schedule": "約20分",
+      "note": "IC出口的第一個紅綠燈左折"
+     },
+     {
+      "from": "二本松駅",
+      "name": "福島交通バス",
+      "schedule": "約35分",
+      "note": "塩沢温泉行きでスキー場前下車；団体予約0243-24-2336（東北サファリパーク）"
+     }
+    ],
+    "source": [
+     "http://tohoku-safaripark.co.jp/ski/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9887,6 +10824,26 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "吹田IC",
+      "name": "自用車",
+      "schedule": "約113km",
+      "note": "名神高速・湖西道路経由"
+     },
+     {
+      "from": "京都東IC",
+      "name": "自用車",
+      "schedule": "約77km",
+      "note": "西大津バイパス・湖西道路・志賀バイパス経由"
+     }
+    ],
+    "source": [
+     "https://ohana-shiga.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9983,6 +10940,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 6,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR八鹿駅",
+      "name": "バス",
+      "schedule": "約60分",
+      "note": "山陰本線八鹿駅下車（特急・急行停車）"
+     }
+    ],
+    "source": [
+     "https://www.ojiro.or.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10207,6 +11178,20 @@
     "zh": "橫手",
     "dist": 17.3,
     "ele": 59
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大仙市中心市街地",
+      "name": "自用車",
+      "schedule": "約15分",
+      "note": "1枚バーン規模、初心者向け；リフト券1,400～2,700円（区分は官網）"
+     }
+    ],
+    "source": [
+     "https://familyski.omagari-sc.com/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10356,6 +11341,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR小松駅",
+      "name": "自用車",
+      "schedule": "車25分"
+     }
+    ],
+    "source": [
+     "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10462,6 +11460,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "戸河内IC",
+      "name": "自用車",
+      "note": "国道191号・県道40号経由；広島・島根両方面から車でのアクセス可；ライブカメラ・ツアーバス案内あり"
+     }
+    ],
+    "source": [
+     "https://osaski.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10530,6 +11541,19 @@
    "links": {
     "ticket": "https://osorakan.co.jp/winter/lift-ticket/",
     "status": "https://osorakan.co.jp/winter/lift-status-map/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "無料送迎バス",
+      "note": "免費送迎巴士；日帰りバスツアー（サンコウトラベル）あり；道路状況ライブカメラ"
+     }
+    ],
+    "source": [
+     "https://www.osorakan.co.jp/winter/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10717,6 +11741,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 7
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "無料シャトルバス",
+      "note": "無料シャトルバス（予約制）；リフト運行情報は官網"
+     }
+    ],
+    "source": [
+     "https://palcallresort.com/about-shuttle-bus/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10976,6 +12013,20 @@
    },
    "links": {
     "ticket": "https://www.rokkosan.com/ski/fee/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "神戶",
+      "name": "自用車",
+      "schedule": "約35分",
+      "note": "大阪市内約60分；駐車場550台、1日制、六甲山上施設停め直し可、現金のみ；路面状況は朝8時30分頃更新"
+     }
+    ],
+    "source": [
+     "https://www.rokkosan.com/ski/ski_access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -11391,6 +12442,30 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 3,
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR磐越西線 喜多方駅",
+      "name": "電車＋タクシー",
+      "note": "最寄駅；駅とスキー場は約15km、タクシー利用必須"
+     },
+     {
+      "from": "磐越自動車道 会津若松IC",
+      "name": "自用車",
+      "schedule": "約40分",
+      "note": "東北中央道 米沢中央ICからも約40分；熱塩温泉街から約10分"
+     },
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "第1（150台）・第2（250台）、全日無料"
+     }
+    ],
+    "source": [
+     "https://sites.google.com/view/sannokura-area/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13372,6 +14447,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大阪",
+      "name": "自用車",
+      "schedule": "約2時間",
+      "note": "中国道「吉川IC」→舞鶴若狭「春日IC」→北近畿豊岡道「八鹿氷ノ山IC」→R9 20km（120分）；山陽道「姫路東IC」→播但連絡道「和田山IC」→同（120分）；京都縦貫道「京丹波わちIC」→舞鶴若狭「綾部IC」→「春日IC」→R9（150分）"
+     }
+    ],
+    "source": [
+     "https://skyvalley.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13417,6 +14506,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 7,
     "lifts": 6
+   },
+   "access": {
+    "items": [
+     {
+      "from": "最寄IC",
+      "name": "自用車",
+      "note": "最寄インターから30km超と決して近くはない（官網文案）；駐車場全日無料；強風に強いリフト運行"
+     }
+    ],
+    "source": [
+     "https://ozetokura.co.jp/snowpark/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13458,6 +14560,19 @@
    "links": {
     "ticket": "https://www.yeti-resort.com/service/",
     "status": "https://www.yeti-resort.com/guide/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "直行バス",
+      "note": "直行ライナーバス・電車＆路線バス・バス購入案内あり（富士山2合目、詳細は官網）"
+     }
+    ],
+    "source": [
+     "https://www.yeti-resort.com/access/linerbus.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13672,6 +14787,19 @@
     "zh": "三戶",
     "dist": 16.3,
     "ele": 60
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東北自動車道 十和田IC",
+      "name": "自用車",
+      "schedule": "国道104号田子方面へ車で50分"
+     }
+    ],
+    "source": [
+     "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13707,6 +14835,25 @@
    },
    "links": {
     "status": "https://www.springvalley.co.jp/winter/gelande/lift"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "仙台駅",
+      "name": "直行バス",
+      "schedule": "予約制、open～3/28運行（12/29～1/3運休）",
+      "note": "予約は12/26分より受付；仙台市営路線バスも運行（泉中央駅～スプリングバレー仙台泉）"
+     },
+     {
+      "from": "仙台市街",
+      "name": "自用車",
+      "schedule": "約40分"
+     }
+    ],
+    "source": [
+     "https://www.springvalley.co.jp/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13972,6 +15119,20 @@
    "links": {
     "ticket": "https://www.sunmeadows.co.jp/winter/ticket/lift/",
     "webcam": "https://www.sunmeadows.co.jp/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "都心",
+      "name": "自用車",
+      "schedule": "約120分",
+      "note": "中央自動車道 長坂IC"
+     }
+    ],
+    "source": [
+     "https://www.sunmeadows.co.jp/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14048,6 +15209,19 @@
    },
    "links": {
     "ticket": "https://tadamikousya.sakura.ne.jp/ikoiforest/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "予約",
+      "note": "予約は3月1日より電話受付；コテージ16,000円・東バンガロー6,000円；施設・交通案内は官網"
+     }
+    ],
+    "source": [
+     "https://tadamikousya.sakura.ne.jp/ikoiforest/about_access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14076,6 +15250,19 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "施設",
+      "note": "Belt-conveyor式サンキッド免費利用；アクセスマップあり"
+     }
+    ],
+    "source": [
+     "http://www.theboon.net/opas/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14157,6 +15344,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 4,
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "敷地周邊",
+      "name": "注意事項",
+      "note": "除雪作業中、道路上駐車固避（妨げとなる）；アクセス情報見官網"
+     }
+    ],
+    "source": [
+     "https://www.bokujyo.com/winter/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14188,6 +15388,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京・練馬IC",
+      "name": "自用車",
+      "schedule": "約2時間半",
+      "note": "軽井沢から約1時間；道路交通情報あり"
+     }
+    ],
+    "source": [
+     "https://asama2000.com/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14251,6 +15465,19 @@
    "links": {
     "ticket": "https://www.takasu.gr.jp/charge/",
     "status": "https://www.takasu.gr.jp/condition/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "無料シャトルバス",
+      "note": "免費接駁巴士（Web予約・時刻は官網）"
+     }
+    ],
+    "source": [
+     "https://www.takasu.gr.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14447,7 +15674,7 @@
      {
       "from": "電車・路線バス",
       "name": "公共交通",
-      "note": "官網有「電車・路線バスでのアクセス」专区（新潟方面等），詳見官網"
+      "note": "官網有「電車・路線バスでのアクセス」專區（新潟方面等），詳見官網"
      }
     ],
     "source": [
@@ -14536,6 +15763,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 8
+   },
+   "access": {
+    "items": [
+     {
+      "from": "立山駅",
+      "name": "バス",
+      "schedule": "立山駅前→らいちょうバレースキー場前→粟巣野スキー場→極楽坂スキー場→立山駅",
+      "note": "バスの運行情報は官網"
+     }
+    ],
+    "source": [
+     "https://www.tateyama36.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14597,6 +15838,25 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 13,
     "lifts": 6
+   },
+   "access": {
+    "items": [
+     {
+      "from": "秋田自動車道 協和IC",
+      "name": "自用車",
+      "schedule": "R46経由約1時間30分"
+     },
+     {
+      "from": "田沢湖駅（秋田新幹線）",
+      "name": "定期バス",
+      "schedule": "約30分",
+      "note": "駅前より約20分表記も——詳細は官網"
+     }
+    ],
+    "source": [
+     "https://www.tazawako-ski.com/acc/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14683,6 +15943,24 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 5,
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "米沢駅",
+      "name": "バス",
+      "note": "米沢駅よりバス利用可（時刻は官網）"
+     },
+     {
+      "from": "ロープウェイ山麓駅「湯元駅」",
+      "name": "駐車場",
+      "note": "約300台、駐車料金無料、終日開放"
+     }
+    ],
+    "source": [
+     "https://www.tengendai.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15035,6 +16313,20 @@
    },
    "links": {
     "ticket": "https://ski.yumeno-taira.com/fee/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "高岡駅周邊",
+      "name": "自用車",
+      "schedule": "約14～17分（2ルート）",
+      "note": "詳細は官網アクセスルート"
+     }
+    ],
+    "source": [
+     "https://ski.yumeno-taira.com/access/index.php"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15168,6 +16460,26 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 10,
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "仙台駅",
+      "name": "東北新幹線＋車",
+      "schedule": "仙台→古川駅約15分",
+      "note": "東京駅→古川駅約2時間"
+     },
+     {
+      "from": "仙台東宮城IC",
+      "name": "自用車",
+      "schedule": "古川ICまで約35分（43km）",
+      "note": "浦和料金所→古川IC約4時間45分（375km）"
+     }
+    ],
+    "source": [
+     "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/sangyokeizaibu/kankokoryuuka/3836.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15264,6 +16576,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "日高神鍋高原IC",
+      "name": "自用車",
+      "schedule": "11km／15分",
+      "note": "IC出口左轉即達"
+     }
+    ],
+    "source": [
+     "https://kannabe.co.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15313,6 +16639,19 @@
     "zh": "砺波",
     "dist": 10.1,
     "ele": 69
+   },
+   "access": {
+    "items": [
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "無料駐車場1,800台（第1・第2）；除雪作業に配慮のこと"
+     }
+    ],
+    "source": [
+     "https://ushidake.com/ski/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15344,6 +16683,19 @@
    },
    "links": {
     "ticket": "https://www.saioto.co.jp/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "アクセス",
+      "note": "アクセスマップ・駐車場案内・レンタ料金・バスツアー・最新道路交通情報 see 官網"
+     }
+    ],
+    "source": [
+     "https://www.saioto.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15406,6 +16758,38 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大阪",
+      "name": "自用車",
+      "schedule": "約3時間",
+      "note": "中国自動車道山崎IC・国道29号経由；京都から3時間30分"
+     },
+     {
+      "from": "大阪",
+      "name": "特急バス",
+      "schedule": "約3時間",
+      "note": "日交特急バス毎日運行"
+     },
+     {
+      "from": "大阪",
+      "name": "電車＋バス",
+      "schedule": "約3時間30分",
+      "note": "スーパーはくと号で若桜方面乗車後バス20分"
+     },
+     {
+      "from": "岡山",
+      "name": "自用車／電車＋バス",
+      "schedule": "約3時間",
+      "note": "岡山から1時間（鳥取）；スーパーいなば利用時バス20分"
+     }
+    ],
+    "source": [
+     "http://www.hyounosen.co.jp/contents/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15514,6 +16898,19 @@
    "links": {
     "ticket": "https://ski.washigatake.jp/charge/",
     "status": "https://ski.washigatake.jp/condition/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "關西・名古屋",
+      "name": "自用車",
+      "note": "好アクセス（官網文案）；ツアースバス利用可；道路情報サイト LINK"
+     }
+    ],
+    "source": [
+     "https://ski.washigatake.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15705,6 +17102,20 @@
    "links": {
     "ticket": "https://www.oze-iwakura.co.jp/ski/price/",
     "status": "https://www.oze-iwakura.co.jp/ski/slopeguide/today/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "バスタ新宿",
+      "name": "高速バス「かたしなスノーエクスプレス号」",
+      "schedule": "運行区間：バスタ新宿⇔道の駅尾瀬かたしな",
+      "note": "運行日：2025-12-20～2026-03-22"
+     }
+    ],
+    "source": [
+     "https://www.oze-iwakura.co.jp/ski/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15737,6 +17148,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 13,
     "lifts": 5
+   },
+   "access": {
+    "items": [
+     {
+      "from": "官方",
+      "name": "日帰りバスツアー",
+      "note": "日歸巴士Tour與アクセス・駐車場情報見官網"
+     }
+    ],
+    "source": [
+     "https://whitepia.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15789,6 +17213,20 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "白鳥IC・高鷲IC",
+      "name": "自用車",
+      "schedule": "約30分",
+      "note": "格安シャトルバス運行（詳細は官網）；駐車場情報あり"
+     }
+    ],
+    "source": [
+     "https://winghills.net/snow/../access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15987,6 +17425,20 @@
     "zh": "古川",
     "dist": 17.3,
     "ele": 28
+   },
+   "access": {
+    "items": [
+     {
+      "from": "仙台方面",
+      "name": "自用車",
+      "schedule": "大和IC～車40分",
+      "note": "東北道大和IC→県道3号→国道4号→国道457号→加美広域農道→県道104号→国道347号"
+     }
+    ],
+    "source": [
+     "https://yakurai-garden.com/#access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16198,6 +17650,26 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "戸河内IC（中国自動車道）",
+      "name": "自用車",
+      "schedule": "約29km・約38分",
+      "note": "国道191号線利用"
+     },
+     {
+      "from": "益田",
+      "name": "自用車",
+      "schedule": "約46km・約56分",
+      "note": "国道191号線利用"
+     }
+    ],
+    "source": [
+     "https://yawata191.com/access2/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16230,6 +17702,20 @@
    },
    "links": {
     "ticket": "http://yogo45.co.jp/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "大阪・名古屋",
+      "name": "自用車",
+      "schedule": "約1.5～2時間",
+      "note": "北陸自動車道木之本ICから一直線約25分；シャトルバス運行"
+     }
+    ],
+    "source": [
+     "http://yogo45.co.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16279,6 +17765,19 @@
     "zh": "小國",
     "dist": 1.1,
     "ele": 140
+   },
+   "access": {
+    "items": [
+     {
+      "from": "小国町",
+      "name": "路線バス",
+      "note": "小国町公式HPアクセス紹介：梅花皮荘方面→南部線、りふれ方面→北部線；坂町駅～今泉駅区間"
+     }
+    ],
+    "source": [
+     "https://www.siroimori.co.jp/access/index.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16340,6 +17839,20 @@
    },
    "links": {
     "ticket": "https://www.yonezawa-ski.co.jp/price.html"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "国道13號線",
+      "name": "自用車",
+      "schedule": "ゲレンデまで0分",
+      "note": "米沢市民バス利用可；各地からの交通案内は官網"
+     }
+    ],
+    "source": [
+     "https://www.yonezawa-ski.co.jp/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16612,6 +18125,20 @@
     "source": "https://zaomountainresort.com/chrage/",
     "as_of": "2026-11-10",
     "note": "レギュラー 8,000（12/19–25、1/4–29、3/1–14）；スプリング 7,000；オープン／ファイナル 4,800；高校生・シニアピーク 8,100；小人ピーク 4,500。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "蔵王温泉スキー場",
+      "name": "駐車場",
+      "fare": "土日祝・年末年始（12/28～1/3）1台1,000円、平日無料",
+      "note": "2026-12-26～2027-03-14；官網掲載の駐車場利用必須、路上駐車固避"
+     }
+    ],
+    "source": [
+     "https://zaomountainresort.com/parking/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16641,6 +18168,20 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 6,
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "上山市",
+      "name": "自用車",
+      "schedule": "約20分",
+      "note": "完全除雪道路、免費駐車場ゲレンデ目前；無料シャトルバス運行（時刻表は官網）"
+     }
+    ],
+    "source": [
+     "https://www.zao-sarukura.co.jp/access/index.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
