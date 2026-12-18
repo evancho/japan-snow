@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # 每 3 小時更新一次，避開整點，減少和其他排程擠在一起。
-    - cron: "20 */3 * * *"
+    # 日本時間 07:20／10:20／13:20／16:20／19:20／22:20（UTC 22,1,4,7,10,13 的 :20）。
+    # 避開 JST 23:20–06:20 深夜：雪場全關、官網顯示運休，抓回來全是 0 會覆蓋白天真實資料。
+    - cron: "20 22,1,4,7,10,13 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     permissions:
       contents: write
       pages: write
