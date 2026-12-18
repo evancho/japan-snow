@@ -1,4 +1,4 @@
-const APP_VERSION = "1.7.0";
+const APP_VERSION = "1.8.0";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -577,6 +577,50 @@ function factsBox(resort) {
       sp.className = "extra";
       sp.append(document.createTextNode(`營業時間查閱日 ${hrs.as_of || "？"}。來源：`));
       sp.append(extLink(hrs.source, "官網頁面"));
+      box.append(sp);
+    }
+  }
+  const acc = resort.access;
+  if (acc && Array.isArray(acc.items) && acc.items.length) {
+    const ah = document.createElement("p");
+    const ab = document.createElement("b");
+    ab.textContent = "交通接駁";
+    ah.append(ab);
+    box.append(ah);
+    for (const it of acc.items) {
+      const p = document.createElement("p");
+      const bits = [];
+      if (it.from) bits.push(it.from);
+      if (it.name) bits.push(it.name);
+      p.textContent = bits.join("｜");
+      box.append(p);
+      if (it.schedule) {
+        const sp2 = document.createElement("p");
+        sp2.className = "extra";
+        sp2.textContent = `時刻：${it.schedule}`;
+        box.append(sp2);
+      }
+      if (it.fare) {
+        const fp = document.createElement("p");
+        fp.textContent = `收費：${it.fare}`;
+        box.append(fp);
+      }
+      if (it.note) {
+        const np = document.createElement("p");
+        np.className = "extra";
+        np.textContent = it.note;
+        box.append(np);
+      }
+    }
+    if (acc.source) {
+      const sp = document.createElement("p");
+      sp.className = "extra";
+      const srcs = Array.isArray(acc.source) ? acc.source : [acc.source];
+      sp.append(document.createTextNode(`接駁資訊查閱日 ${acc.as_of || "？"}。來源：`));
+      srcs.forEach((u, i) => {
+        if (i) sp.append(document.createTextNode("、"));
+        sp.append(extLink(u, srcs.length > 1 ? `來源${i + 1}` : "官網頁面"));
+      });
       box.append(sp);
     }
   }

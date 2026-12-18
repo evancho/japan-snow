@@ -694,6 +694,43 @@
     "ticket": "https://www.appi.co.jp/snow-mountain-resort/ticket/",
     "status": "https://www.appi.co.jp/snow-mountain-resort/info/",
     "webcam": "https://www.appi.co.jp/live-camera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "盛岡駅西口（26番）",
+      "name": "安比高原直達路線巴士（岩手県北部巴士）",
+      "schedule": "2026/12/5～2027/3/28運行（依日期分四種班表）；去程盛岡駅西口發9:00／10:05→安比高原スキー場約9:56／11:01抵；返程17:15抵盛岡駅（詳細班表見官網）",
+      "fare": "單程 大人1,650日圓／小孩830日圓；◎八幡平溫泉鄉班（含21:50夜間班，車票2027/1/1起開賣）大人1,850／小孩930日圓"
+     },
+     {
+      "from": "JR花輪線「安比高原駅」",
+      "name": "鐵道抵達",
+      "schedule": "盛岡駅→安比高原駅約1小時，每日多班（盛岡發車5:00～21:02）"
+     },
+     {
+      "from": "花卷機場",
+      "name": "直達巴士（接駁航班）",
+      "schedule": "2026-12-19～2027-3-22每日行駛、共94天；接駁名古屋便／大阪便8:50航班",
+      "fare": "單程 大人3,000日圓／小孩1,500日圓"
+     },
+     {
+      "from": "仙台機場",
+      "name": "直達巴士",
+      "schedule": "2026-12-05～2027-02-28行駛（行駛日見官網）",
+      "fare": "單程 大人7,500日圓／小孩3,750日圓"
+     },
+     {
+      "from": "度假村內",
+      "name": "區域接駁巴士（飯店loop）",
+      "schedule": "約每小時1班、10:00～21:00（各飯店站牌整點＋2/4/6分，詳見官網PDF時刻表）"
+     }
+    ],
+    "source": [
+     "https://www.appi.co.jp/snow-mountain-resort/access/",
+     "http://www.iwate-kenpokubus.co.jp/archives/13117/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3473,6 +3510,26 @@
    "links": {
     "ticket": "https://www.happo-one.jp/ticket/",
     "status": "https://www.happo-one.jp/en/gelande/lift-report/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "白馬八方巴士總站",
+      "name": "八方・岩岳・栂池免費接駁巴士（H-1：八方BT→岩岳→gondola→咲花方向）",
+      "schedule": "2026-12-19～2027-3-28運行；每小時1班（8:00～16:30，滿車加密、臨時便約15～30分鐘1班）；站牌：八方第3停車場→八方尾根雪場→gondola→國際雪場→白馬檜木酒店→白馬東急酒店等",
+      "fare": "免費（僅限雪場使用者搭乘）"
+     },
+     {
+      "from": "JR大糸線「白馬駅」",
+      "name": "白馬駅～白馬八方 路線巴士（アルピコ交通）",
+      "schedule": "運行期間4/1～11/30（雪季停駛）"
+     }
+    ],
+    "source": [
+     "https://www.happo-one.jp/access/shuttle-bus/",
+     "https://www.happo-one.jp/info/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8726,6 +8783,28 @@
    "links": {
     "ticket": "https://nozawaski.com/winter/lift_price/",
     "status": "https://nozawaski.com/winter/course/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "野澤溫泉村內",
+      "name": "免費接駁巴士（長坂接駁巴士總站⇔野澤溫泉Sparina⇔第2駐車場(柄沢)⇔第3駐車場(南原)⇔前坂入口⇔肉のわし⇔新田ターミナル⇔中央ターミナル⇔横落民宿街⇔学園上）",
+      "schedule": "2026-12-12～2027-3-28運行；首班8:10（肉のわし發）；平日／假日／年末年始各有時刻表（詳見官網）；有巴士即時位置查詢",
+      "fare": "免費"
+     },
+     {
+      "from": "JR飯山線／北陸新幹線「飯山駅」",
+      "name": "野澤溫泉Liner（直達，新幹線轉乘）＆路線巴士（長電巴士、NOTOMA BUS）",
+      "schedule": "飯山駅發車約7:10／8:15／8:50／10:50／13:30／15:20／16:35／17:3x（完整時刻見長電巴士官網IYM01路線）",
+      "fare": "見長電巴士運賃表（飯山・木島平・野澤溫泉區域）"
+     }
+    ],
+    "source": [
+     "https://nozawaski.com/winter/access/bus/",
+     "https://nozawaski.com/winter/access/train-bus/",
+     "https://www.nagadenbus.co.jp/local/diagram/route.php?route=IYM01"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9893,6 +9972,34 @@
     "ticket": "https://rusutsu.com/winter-lift-tickets/",
     "status": "https://rusutsu.com/lift-and-trail-status/",
     "webcam": "https://rusutsu.com/live-mountain-cams/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新千歲機場",
+      "name": "接駁巴士「ビッグランズ號」（須預約）",
+      "schedule": "車程約120分鐘；機場發車約10:15～19:00、度假村發車自8:40起，每日多班（完整時刻見官網）",
+      "fare": "線上預約 5,000日圓／單程／1席（信用卡預付，使用日前7天24:00截止）；非線上預約 5,500日圓／單程"
+     },
+     {
+      "from": "札幌（加森ビル③周辺）",
+      "name": "接駁巴士",
+      "schedule": "3101班：8:00發→9:45～10:05抵各飯店；3102班回札幌：16:40～17:00發→18:45抵",
+      "fare": "線上預約 3,000日圓／單程／1席（預付，使用前1日15:00截止；大小童同價）"
+     },
+     {
+      "from": "二世古（ひらふウェルカムセンター）",
+      "name": "一日往返接駁「Powder Day Trip」",
+      "schedule": "8:30發→9:15抵ルスツ東Mt.；返程16:30發→17:15抵",
+      "fare": "來回 9,900日圓（僅車資）"
+     }
+    ],
+    "source": [
+     "https://rusutsu.com/access-shuttle-bus-new-chitose-airport/",
+     "https://rusutsu.com/access-shuttle-bus-sapporo/",
+     "https://rusutsu.com/access-shuttle-bus-niseko/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13315,6 +13422,20 @@
    "links": {
     "ticket": "https://www.snowtomamu.jp/winter/ski/ticket/",
     "status": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR根室本線「トマム駅」",
+      "name": "度假村接駁巴士",
+      "schedule": "配合抵達列車；站前無接駁車時，用月台2內專用電話呼叫",
+      "note": "到 TOMAMU THE TOWER 約5分鐘、到 RISONARE トマム 約10分鐘。列車全席指定；トマム駅無售票窗口，先以えきねっと或有人車站購票。根室本線富良野～新得段2024/4/1起廢線，富良野方向改搭替代巴士。"
+     }
+    ],
+    "source": [
+     "https://www.snowtomamu.jp/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
