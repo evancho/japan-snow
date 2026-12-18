@@ -617,6 +617,25 @@
     "source": "https://www.town.abira.lg.jp/midokoro/shisetsu/sport/149",
     "as_of": "2026-12-18",
     "note": "高校生 1,500、子ども（幼・小・中）900。町内在住者：子ども無料・町外在住半額。ぬくもりセット（日中券＋入浴）大人 1,700。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR（安平町內4駅）",
+      "name": "JR 2路線",
+      "note": "苫小牧駅～岩見沢駅間、南千歲駅～新得駅間；JR追分駅共通回数乘車券自2026年9月起改自助式售票（先購票後退費制）。町層級交通資料"
+     },
+     {
+      "from": "安平町內",
+      "name": "Atsuma巴士",
+      "schedule": "苫小牧線・沼ノ端線（厚真～苫小牧駅間）、千歲線（厚真～千歲・南千歲駅間）",
+      "note": "町內循環巴士：追分～安平～早来～遠浅"
+     }
+    ],
+    "source": [
+     "https://www.town.abira.lg.jp/chiikishinko/kokyo-kotsu"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -918,6 +937,25 @@
     "ticket": "https://asahidake.hokkaido.jp/ja/#SCHEDULE",
     "status": "https://asahidake.hokkaido.jp/ja/",
     "webcam": "https://asahidake.hokkaido.jp/ja/live_camera"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR旭川駅",
+      "name": "自用車",
+      "schedule": "約1時間10分",
+      "note": "旭川高砂IC約1時間30分、旭川北IC約1時間20分、旭川空港約60分；停車：普通車¥500／日、大型車¥2,000（150＋10格）；不可夜泊、不可車中泊、營運結束後大門封閉"
+     },
+     {
+      "from": "札幌駅",
+      "name": "自用車",
+      "schedule": "約3小時"
+     }
+    ],
+    "source": [
+     "https://asahidake.hokkaido.jp/en/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -984,6 +1022,25 @@
     "source": "https://asari-ski.com/",
     "as_of": "2026-12-18",
     "note": "Web 販売 6,300。道民割 5,500（Web 5,300）。中高生 4,500、小学生 4,000。アフター14（14時以降）4,000。1回券 1,000、シーズン券 90,000。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌",
+      "name": "自用車",
+      "schedule": "約40分鐘"
+     },
+     {
+      "from": "小樽",
+      "name": "巴士／自用車",
+      "schedule": "約20分鐘",
+      "note": "朝里川溫泉滑雪場緊鄰小樽；滑雪場周邊飯店（朝里川溫泉飯店、Winkel Village）距滑雪場徒歩10分"
+     }
+    ],
+    "source": [
+     "https://asari-ski.com/#access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -1687,6 +1744,36 @@
     "source": "https://nikipark.jp/",
     "as_of": "2026-12-18",
     "note": "小人（小学生以下）1,380。4時間券 1,280、11回券 1,580。営業 9:00～16:00。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR然別駅",
+      "name": "步行",
+      "schedule": "徒歩約20分",
+      "note": "雪場官網資訊（2025-26季頁面）"
+     },
+     {
+      "from": "仁木町",
+      "name": "町內社区巴士「仁木巴士」",
+      "note": "於「仁木滑雪場」站牌下車徒歩約7分"
+     },
+     {
+      "from": "然別",
+      "name": "中央巴士・銀山線",
+      "note": "於「然別」站牌下車徒歩約10分"
+     },
+     {
+      "from": "札幌駅",
+      "name": "自用車",
+      "schedule": "約1小時",
+      "note": "利用高速道路至仁木IC"
+     }
+    ],
+    "source": [
+     "https://nikipark.jp/#access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -1921,6 +2008,41 @@
    },
    "links": {
     "ticket": "https://www.dynasty-resort.jp/lift/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR札幌駅",
+      "name": "自用車",
+      "schedule": "23km、約40分"
+     },
+     {
+      "from": "新千歲空港",
+      "name": "自用車",
+      "schedule": "30km、約35分",
+      "note": "利用高速道路"
+     },
+     {
+      "from": "道央道北廣島IC",
+      "name": "自用車",
+      "schedule": "國道36號往恵庭市方向→道道790號往仁別方向右轉6km、約10分"
+     },
+     {
+      "from": "JR千歲線北廣島駅",
+      "name": "出租車",
+      "schedule": "12km、約20分"
+     },
+     {
+      "from": "JR千歲線上野幌駅",
+      "name": "出租車",
+      "schedule": "11km、約16分",
+      "note": "停車場1,000格免費"
+     }
+    ],
+    "source": [
+     "https://www.dynasty-resort.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2421,6 +2543,55 @@
    "links": {
     "ticket": "https://www.princehotels.co.jp/ski/furano/winter/lift/",
     "status": "https://www.princehotels.co.jp/ski/furano/informations/?tab=operation"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR富良野駅",
+      "name": "「ラベンダー」巴士／出租車",
+      "schedule": "「ラベンダー」每日7班",
+      "note": "巴士約6km／17分（至飯店）；出租車約6km／12分"
+     },
+     {
+      "from": "JR旭川駅／旭川空港",
+      "name": "「ラベンダー」直達巴士",
+      "schedule": "各每日7班",
+      "note": "旭川駅～新富良野王子飯店；旭川空港～新富良野王子飯店"
+     },
+     {
+      "from": "札幌",
+      "name": "「高速ふらの」直達巴士",
+      "schedule": "每日7班",
+      "note": "JR札幌駅近郊～JR富良野駅"
+     },
+     {
+      "from": "JR（旭川／札幌）",
+      "name": "JR富良野線",
+      "note": "旭川→富良野約70分；札幌→瀨田轉乘→富良野約183分"
+     },
+     {
+      "from": "札幌",
+      "name": "自用車",
+      "schedule": "約2小時（114km）",
+      "note": "道央自動車道（札幌IC～三笠IC）→道道美唄富良野線；滑雪場停車場2,430格免費、不可車中泊"
+     },
+     {
+      "from": "旭川",
+      "name": "自用車",
+      "schedule": "約1時間25分（60km）",
+      "note": "國道237號"
+     },
+     {
+      "from": "帶廣",
+      "name": "自用車",
+      "schedule": "約2時間25分（116km）",
+      "note": "國道38號"
+     }
+    ],
+    "source": [
+     "https://www.princehotels.co.jp/ski/furano/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2935,6 +3106,42 @@
     "source": "https://www.gp-onuma.com/ski/ski_lift/",
     "as_of": "2026-12-18",
     "note": "ナイター利用可 大人 4,700、宿泊 4,950。小学生 2,500、学生・シニア 4,500。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新函館北斗駅／大沼公園駅",
+      "name": "免費接駁巴士（限住宿房客）",
+      "schedule": "接駁（12/1～3/31）：新函館北斗駅發11:00／12:25／14:05／15:30、大沼公園駅發11:20／12:45／14:25／15:50；送：往新函館北斗駅／大沼公園駅10:00／13:20／16:30",
+      "fare": "免費",
+      "booking": "https://www.gp-onuma.com/courtesybus/",
+      "note": "前日18:00前預約（email／電話）；接駁處：新函館北斗駅北口1F正面出入口停車場、大沼公園駅車站右側飯店接駁月台；新函館北斗駅（經大沼公園）～雪場約50分；4/1～11/30時刻見官網"
+     },
+     {
+      "from": "JR函館駅",
+      "name": "JR＋出租車",
+      "schedule": "JR至大沼公園駅約40分＋出租車約15分"
+     },
+     {
+      "from": "JR札幌駅",
+      "name": "特急＋出租車",
+      "schedule": "特急北斗至大沼公園駅約3時間20分＋出租車約15分"
+     },
+     {
+      "from": "函館空港",
+      "name": "airport接駁＋出租車",
+      "schedule": "接駁至大沼公園駅前約1時間10分＋出租車約15分"
+     },
+     {
+      "from": "函館方向",
+      "name": "自用車",
+      "schedule": "約50分"
+     }
+    ],
+    "source": [
+     "https://www.gp-onuma.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5465,6 +5672,45 @@
    "links": {
     "ticket": "https://www.kamui-skilinks.com/guide/",
     "status": "https://www.kamui-skilinks.com/today/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "旭川市中心／旭川駅前",
+      "name": "道北巴士455號快速サンタ・リンクス線",
+      "schedule": "2026-12-19～2027-03-31（滑雪場休場日不行駛）；去程OMO7旭川7:20、旭川駅前（22番巴士站）7:30起每30分鐘→Kamui 8:10～11:40；返程Kamui 13:20～16:50→旭川駅前13:57～17:27",
+      "fare": "單程大人（中学生以上）¥1,000／小孩¥500（含稅）",
+      "note": "全16班；OMO7旭川～高砂台入口間為乘車のみ（僅上車）"
+     },
+     {
+      "from": "旭川空港",
+      "name": "空港接駁（須預約）",
+      "schedule": "2026-12-19～2027-03-31；去程空港9:00／10:00→Kamui 10:00／11:00；返程Kamui 14:00／16:30→空港15:00／17:30",
+      "fare": "單程大人／小孩同價¥3,500",
+      "booking": "https://kamui-skilinks-shuttle.com/",
+      "note": "預約截止前日17:00；信用卡預付"
+     },
+     {
+      "from": "札幌（Hotel Mystays Sapporo Aspen）",
+      "name": "札幌直達接駁（須預約）",
+      "schedule": "2027-01-02～2027-03-07；去程8:00→Kamui 10:00；返程Kamui 16:00→札幌18:00",
+      "fare": "大人¥2,000／小孩¥1,500",
+      "booking": "https://kamui-skilinks-shuttle.com/",
+      "note": "預約截止當日6:00；預付"
+     },
+     {
+      "from": "富良野（Naturax／新富良野王子／Natürwald／蘆別溫泉Starlight）",
+      "name": "富良野直達接駁（須預約）",
+      "schedule": "2026-12-26～2027-03-07；去程Naturax 7:15／新富良野王子7:30／Natürwald 7:40／蘆別溫泉Starlight 8:20→Kamui 9:00；返程Kamui 16:00→各站16:40～17:40",
+      "fare": "大人¥1,500／小孩¥1,000",
+      "booking": "https://kamui-skilinks-shuttle.com/",
+      "note": "預約截止前日17:00；預付"
+     }
+    ],
+    "source": [
+     "https://www.kamui-skilinks.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5890,6 +6136,44 @@
     "source": "https://www.kiroro.co.jp/ja/operating_hours/",
     "as_of": "2026-12-18",
     "note": "各纜車終了時刻依官網運行表；Gateway Express 8:30 開始。初滑季（11/28～12/11）無夜滑。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌（市中心）",
+      "name": "Kiroro Ski Bus／Powder Express",
+      "schedule": "2026-12-10～2027-04-11；Powder Express 2026-12-19～2027-02-28",
+      "booking": "https://www.access-n.jp/winter2026/skibus/detail/_2025-2026.html",
+      "note": "北海道Access Network執行；携行雪板需專用箱（JR北海道規定）"
+     },
+     {
+      "from": "小樽",
+      "name": "小樽～Kiroro度假村直達巴士（滑雪季）",
+      "schedule": "First season 2026-12-01～12-18／TOP season 12-19～2027-03-14／Spring 03-15～04-25；另有季前 11-28～11-30 與黃金週 2027-04-26～05-05",
+      "note": "票價與預約見官網交通頁「詳細・預約」；携行雪板需專用箱（道北巴士規定）"
+     },
+     {
+      "from": "Niseko Grand Hirafu",
+      "name": "Hirafu～Kiroro直達巴士",
+      "schedule": "2026-12-21～2027-02-26（2027-01-01、02-05～02-10 停開）",
+      "note": "6小時纜車票券僅週一／三／五供應"
+     },
+     {
+      "from": "新千歲空港／札幌駅",
+      "name": "JR＋出租車／租車",
+      "note": "札幌駅（JR快速Airport）→小樽駅→出租車或租車；新千歲空港駅（JR快速Airport）→小樽築港駅→出租車或租車；度假村內無租車預約櫃台，請於空港或車站安排"
+     },
+     {
+      "from": "小樽市中心",
+      "name": "出租車",
+      "fare": "單程約¥12,000起",
+      "note": "約40分鐘；Kiroro無候客出租車，Kiroro→小樽方向須事先預約（小樽つばめタクシー 0134-27-2111）"
+     }
+    ],
+    "source": [
+     "https://www.kiroro.co.jp/ja/access-winter/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7809,6 +8093,30 @@
     "source": "https://mountracey-resort.com/skiarea/skiprice/",
     "as_of": "2026-12-18",
     "note": "シニア・中高生 4,100、小学生 3,100。ナイター券（17:00～20:00）1,600、サンセット券（15:00～20:00）2,600。初滑り・春スキー期間（12/2～12/15・3/19～4/8）大人 4,200。温泉パック1日券 5,500。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新千歲空港",
+      "name": "JR",
+      "schedule": "Rapid Airport→南千歲→新夕張",
+      "note": "新夕張駅轉乘市內路線巴士至「Racey Resort前」（免預約、各站皆停）；詳細時刻表見夕鐵巴士官方頁（雪場官網亦有指引）；諮詢：JR新夕張駅0123-58-2014"
+     },
+     {
+      "from": "札幌駅",
+      "name": "JR",
+      "note": "札幌～新夕張直達；再轉市內路線巴士至「Racey Resort前」"
+     },
+     {
+      "from": "夕張IC",
+      "name": "自用車",
+      "schedule": "約20分鐘"
+     }
+    ],
+    "source": [
+     "https://mountracey-resort.com/en/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8567,6 +8875,25 @@
     "source": "https://niseko-moiwa.jp/ja/lift-pass/",
     "as_of": "2026-12-18",
     "note": "オンライン購入 11,700。シニア 12,000、高校生 11,000。シーズン早期・春は割引あり（早期 10,400 等）。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新千歲空港／札幌",
+      "name": "開往Niseko的巴士＋出租車",
+      "schedule": "約3小時",
+      "note": "巴士於Niseko主要地標停靠，再轉出租車"
+     },
+     {
+      "from": "小樽駅",
+      "name": "Niseko Bus（小樽～Niseko方面）",
+      "note": "詳見官網"
+     }
+    ],
+    "source": [
+     "https://niseko-moiwa.jp/about-moiwa/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8622,6 +8949,19 @@
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
     "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
     "webcam": "https://www.niseko.ne.jp/ja/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "Niseko United 4個滑雪區（Hirafu／Annupuri／Hanazono／Village）",
+      "name": "NISEKO UNITED Shuttle Bus",
+      "note": "Day Pass 上車刷卡啟用1日、Hourly Pass（10／50小時）扣1小時；未持票者付一般車資（見車內票價表）；路線與時刻見官網；諮詢：NISEKO UNITED Shuttle Bus"
+     }
+    ],
+    "source": [
+     "https://www.niseko.ne.jp/en/getting-to-niseko3/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9444,6 +9784,44 @@
     "source": "https://orofure.web.fc2.com/info.html",
     "as_of": "2026-12-18",
     "note": "半日 600。別に手数料 10％。スキーインストラクター 1日（4H）28,000。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌",
+      "name": "自用車",
+      "schedule": "約100km、約2時間20分",
+      "note": "經喜茂別／中山峠"
+     },
+     {
+      "from": "千歲空港",
+      "name": "自用車",
+      "schedule": "約78km、約1時間20分",
+      "note": "經支笏湖"
+     },
+     {
+      "from": "苫小牧",
+      "name": "自用車",
+      "schedule": "約78km、約1時間20分",
+      "note": "經支笏湖"
+     },
+     {
+      "from": "室蘭",
+      "name": "自用車",
+      "schedule": "約55km、約1小時",
+      "note": "經壯瞥"
+     },
+     {
+      "from": "伊達紋別／洞爺",
+      "name": "自用車",
+      "schedule": "約78km、約30分",
+      "note": "免費停車場2處：第1處130格、第2處120格"
+     }
+    ],
+    "source": [
+     "https://orofure.web.fc2.com/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9593,6 +9971,25 @@
     "source": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
     "as_of": "2026-12-18",
     "note": "12/19～31 每日 9:00～15:00；1/1～2/28 每日 9:00～16:00；3/1～22 僅週末假日 9:00～16:00。僅二人吊椅、無夜滑。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR小樽駅",
+      "name": "路線巴士（北海道中央巴士）",
+      "schedule": "約17分鐘、每小時2～3班",
+      "note": "小樽駅前巴士總站發車"
+     },
+     {
+      "from": "札幌／小樽",
+      "name": "自用車",
+      "schedule": "小樽IC約15分；札幌南IC約55分"
+     }
+    ],
+    "source": [
+     "https://tenguyama.ckk.chuo-bus.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9622,6 +10019,42 @@
     "source": "https://www.vill.otoineppu.hokkaido.jp/kakuka/sangyoushinkou/syoukougyou/skizyou.html",
     "as_of": "2026-12-18",
     "note": "ナイター券 700、午前・午後券 1,300、団体券 1,300、1回券 160。上級コースはナイター滑走可。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌駅",
+      "name": "JR",
+      "schedule": "札幌駅～音威子府駅約3時間10分",
+      "note": "村層級交通資料"
+     },
+     {
+      "from": "旭川駅",
+      "name": "JR",
+      "schedule": "旭川駅～音威子府駅約1時間41分"
+     },
+     {
+      "from": "稚内駅",
+      "name": "JR",
+      "schedule": "稚内駅～音威子府駅約2時間01分"
+     },
+     {
+      "from": "札幌市",
+      "name": "自用車",
+      "schedule": "約3時間30分（部分高速道路）",
+      "note": "旭川市約2時間10分、稚内市約2時間00分"
+     },
+     {
+      "from": "札幌市",
+      "name": "都市間巴士",
+      "schedule": "札幌～音威子府村約3時間50分",
+      "note": "旭川約2時間40分、稚内約3時間12分（經オホーツク海側）"
+     }
+    ],
+    "source": [
+     "https://www.vill.otoineppu.hokkaido.jp/about/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10262,6 +10695,32 @@
     "source": "https://sanlaiva.com/price",
     "as_of": "2026-12-18",
     "note": "子供（4～18歳）1,500、シニア65歳以上 2,800、75歳以上 2,200。1回券 300、シーズン券 30,000。リフト券ICカード保証金 500（返却時返金）。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "登別駅",
+      "name": "自用車／巴士",
+      "schedule": "自用車約20分",
+      "note": "巴士須於登別溫泉轉乘"
+     },
+     {
+      "from": "千歲空港",
+      "name": "自用車",
+      "schedule": "約60分",
+      "note": "利用高速道路"
+     },
+     {
+      "from": "札幌駅",
+      "name": "自用車",
+      "schedule": "約90分",
+      "note": "利用高速道路；停車場600格免費"
+     }
+    ],
+    "source": [
+     "https://sanlaiva.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10327,6 +10786,25 @@
     "source": "https://www.asahikawasantapresentpark.com/cont1/8.html",
     "as_of": "2026-12-18",
     "note": "小人 3,300。ナイター券（16:00～閉場）1,800／1,100。5回券 2,500、12回券 3,800、2時間券 3,000、5時間券 3,600。親子セット日中券 6,000。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR旭川駅",
+      "name": "自用車／出租車",
+      "schedule": "約15分鐘"
+     },
+     {
+      "from": "旭川市中心",
+      "name": "道北巴士路線班車（冬季期間行駛）",
+      "timetable": "https://www.asahikawasantapresentpark.com/cont9/43.html",
+      "note": "詳細洽道北巴士0166-23-4161"
+     }
+    ],
+    "source": [
+     "https://www.asahikawasantapresentpark.com/map.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10364,6 +10842,27 @@
     "source": "https://www.bankei.co.jp/liftprice",
     "as_of": "2026-12-18",
     "note": "道民 6,300。中学生以下 6,000（道民 4,800）。ナイター券（16:00～）一般 2,500・道民 2,000。65歳以上の一日券は設定なし。12回券 5,700（道民 5,300）。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌（圓山公園駅／札幌駅周邊）",
+      "name": "路線巴士／ばんけいバス",
+      "timetable": "https://www.bankei.co.jp/wp1512/wp-content/themes/biz-vektor/assets/img/access/timetable_winter2026.pdf",
+      "note": "巴士即時動態「バスキタ！ばんけい」bankei.buskita.com"
+     },
+     {
+      "from": "札幌駅",
+      "name": "出租車",
+      "schedule": "約8.5km、約20分",
+      "fare": "約¥3,000",
+      "note": "円山公園駅出發約4km、約10分、約¥2,000；天候／塞車時異動"
+     }
+    ],
+    "source": [
+     "https://www.bankei.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10413,6 +10912,47 @@
     "source": "https://www.sapporo-kokusai.jp/",
     "as_of": "2026-12-18",
     "note": "12/18 官網首頁顯示今日營業 9:00～17:00；每日工時以官網首頁即時顯示為準，未見夜滑資訊。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌市中心／定山溪溫泉",
+      "name": "國際滑雪場線（預約制）",
+      "booking": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/",
+      "note": "北海道中央巴士集團・定鐵巴士執行；Web預約前日17:00截止、電話前日18:00（0570-200-600／011-572-3131）；有含纜車券方案；回程亦須預約"
+     },
+     {
+      "from": "札幌駅周辺",
+      "name": "JTB直達（含纜車券／雪玩方案）",
+      "schedule": "2026-12-24～2027-03-03；約80分鐘",
+      "booking": "https://widgets.bokun.io/online-sales/8f738521-8438-49bb-895b-93e86c4869bf/product-list/99412?page=1",
+      "note": "預約當日7:00截止；JTB執行"
+     },
+     {
+      "from": "小樽市中心／小樽築港／朝里川溫泉",
+      "name": "小樽線（含纜車券／雪玩）",
+      "schedule": "2026-12-18～2027-03-14",
+      "note": "海成國際服務・三輪交通執行；電話011-598-4511；申請截止待定"
+     },
+     {
+      "from": "札幌市中心6間飯店",
+      "name": "北海道Resort Liner（含午餐卷／纜車券）",
+      "schedule": "2026-12-02～2027-03-31",
+      "booking": "https://www.access-n.jp/winter2026/skibus/sapporokokusai/",
+      "note": "預約前日18:00截止；北海道Access Network執行；電話011-219-4411"
+     },
+     {
+      "from": "札幌市中心（大通Park／狸小路／薄野／中島Park）",
+      "name": "Sapporo Ski Shuttle（僅Web預約）",
+      "schedule": "2026-12-19～2027-02-28",
+      "booking": "https://widgets.bokun.io/online-sales/8f738521-8438-49bb-895b-93e86c4869bf/product-list/114184?page=1",
+      "note": "預約當日5:30截止；JTB執行；含纜車券／雪玩方案"
+     }
+    ],
+    "source": [
+     "https://www.sapporo-kokusai.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10508,6 +11048,41 @@
     "source": "https://sapporo-teine.com/snow/lang/en/",
     "as_of": "2026-12-18",
     "note": "12/18 官網公告 Highland 與 Olympia 兩區 9:00 發車；Olympia Zone 12/10 起夜滑，官網未標註僅假日。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR札幌駅",
+      "name": "JR＋市巴士（定額票價）",
+      "schedule": "札幌→Teine駅11–18分；新千歲→Teine最少51分（Rapid Airport）；小樽→Teine 21分",
+      "fare": "JR：札幌→Teine ¥360、新千歲→Teine ¥1,400、小樽→Teine ¥580；市巴士定額大人¥1,000／小孩¥500（至Teine Highland）",
+      "timetable": "https://sapporo-teine.com/snow/lang/en/wp-content/uploads/2026/11/JrBusTimeTable_en.pdf",
+      "note": "Teine駅南出口3號月台搭JR北海道巴士：Olympia約15分、Highland約27分；時刻表適用2026-12-05～2027-03-28"
+     },
+     {
+      "from": "札幌市中心指定飯店",
+      "name": "Big Runs巴士（Kamori Group）直達",
+      "schedule": "2026-12-05～2027-03-28；去程飯店發車7:55–8:35→Olympia 9:25／Highland 9:35；返程16:00／16:10發車→飯店17:10–18:10",
+      "fare": "來回＋纜車券大人¥11,000／小孩（4–12歲）¥7,500；來回¥8,800／¥6,000；單程¥4,000／¥3,000",
+      "booking": "https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d?lang=en",
+      "note": "線上定價；電話／email預約加¥500；預約截止18:00、10天前；硬雪靴不可"
+     },
+     {
+      "from": "札幌市中心／Teine駅",
+      "name": "Taxi Pack（來回出租車＋纜車券）",
+      "timetable": "https://sapporo-teine.com/snow/lang/en/wp-content/themes/teine-snow/assets/pdf/taxipack.pdf",
+      "note": "Teine駅南出口→滑雪場約20分、札幌駅約45分；含rental equipment版見 taxipack_with_rental.pdf"
+     },
+     {
+      "from": "札幌／新千歲空港／小樽",
+      "name": "自用車",
+      "note": "新千歲空港約60分（走高速道路）；札幌市中心約40分；小樽約40分；Teine IC約10分"
+     }
+    ],
+    "source": [
+     "https://sapporo-teine.com/snow/lang/en/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -10537,6 +11112,32 @@
     "source": "https://www.town.saroma.hokkaido.jp/shisetsu/sports_bunka/ski.html",
     "as_of": "2026-12-18",
     "note": "幼児・小・中学生 800。ナイター券 500（16:00～21:00 有効）。一日券は購入日 10:00～16:00 有効。シーズン券 10,000（今年度は2／3）。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "女滿別空港",
+      "name": "航空",
+      "schedule": "千歲約45分、東京約1時間40分",
+      "note": "部分時期無航班，詳見航空／旅行公司"
+     },
+     {
+      "from": "JR遠輕駅",
+      "name": "JR（最寄駅）",
+      "schedule": "札幌駅～遠輕駅約3時間50分（特急オホーツク）",
+      "note": "電話：遠輕0158-42-5370、留邊蘂0157-42-2384、網走0152-43-2362、北見0157-23-4350"
+     },
+     {
+      "from": "網走／札幌",
+      "name": "巴士",
+      "schedule": "女滿別～網走約40分、網走～佐呂間約1時間30分",
+      "note": "都市間巴士：ドリーミントオホーツク號（札幌-北見-網走）、高速えんがる號（札幌-遠輕）、イーグルライナー（札幌-若佐-知床，須預約）；町內：佐呂間町Fureai巴士"
+     }
+    ],
+    "source": [
+     "https://www.town.saroma.hokkaido.jp/shoukai/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -12209,6 +12810,26 @@
     "night_detail": "アフターナイン券 20:30 開賣～最終乘車",
     "source": "https://onze.jp/",
     "as_of": "2026-12-18"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR錢函駅",
+      "name": "免費接駁巴士（ONZE～錢函）",
+      "schedule": "首班JR錢函駅前9:00發；最後接駁20:30錢函駅發；15～20分鐘一班巡回",
+      "note": "於JR錢函駅前桂岡巴士站旁上車；滿員時改搭大眾運輸或錢函駅出租車；運行状況見 onze.jp/bus/"
+     },
+     {
+      "from": "新千歲空港",
+      "name": "自用車",
+      "schedule": "約1小時",
+      "note": "利用道央自動車道；錢函IC約10分；札幌／小樽市中心約40分"
+     }
+    ],
+    "source": [
+     "https://onze.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -12579,6 +13200,29 @@
     "source": "http://www.town.suttu.lg.jp/reiki_int/reiki_honbun/a067RG00000150.html",
     "as_of": "2026-12-18",
     "note": "高校生 750、小中学生 580。5時間券 580、3時間券 470、ロープトウ11回券 470、シーズン券 5,800。町条例料金表。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "札幌",
+      "name": "自用車",
+      "schedule": "約150km、約3小時"
+     },
+     {
+      "from": "小樽",
+      "name": "自用車",
+      "schedule": "約100km、約2小時"
+     },
+     {
+      "from": "函館",
+      "name": "自用車",
+      "schedule": "約140km、約2時間50分"
+     }
+    ],
+    "source": [
+     "https://suttufan.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13890,6 +14534,19 @@
     "source": "https://w-shinko.co.jp/komadori-ski/",
     "as_of": "2026-12-18",
     "note": "小・中学生 500。発券日の17時まで有効。ナイター券 600（小・中 300）。1回券 100（小・中 50）、シーズン券 12,000（高校生 8,000／小・中 6,000）。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "稚内市中心",
+      "name": "自用車",
+      "note": "至山腹停車場：過稚内大橋後第一個紅綠燈右轉；至山麓停車場：第一個紅綠燈右轉入巴士通（バス通り）"
+     }
+    ],
+    "source": [
+     "https://w-shinko.co.jp/komadori-ski/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14324,6 +14981,35 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 1
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR八雲駅（函館本線）",
+      "name": "JR",
+      "schedule": "函館駅約1小時、札幌駅約2時間40分",
+      "note": "町層級交通資料；車站至滑雪場之接駁詳見町官網"
+     },
+     {
+      "from": "函館／札幌",
+      "name": "高速巴士",
+      "note": "北都交通・道南巴士・中央巴士共同行駛函館～札幌"
+     },
+     {
+      "from": "町內",
+      "name": "函館巴士路線／町預約巴士",
+      "note": "函館巴士3路線（例：瀬棚～八雲731）；町預約巴士2路線；時刻表見函館巴士官網"
+     },
+     {
+      "from": "自用車",
+      "name": "高速道路",
+      "note": "八雲IC、落部IC（町內另有八雲PA）"
+     }
+    ],
+    "source": [
+     "https://www.town.yakumo.lg.jp/soshiki/seisaku/content0311.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -14966,6 +15652,35 @@
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
     "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
     "webcam": "https://www.grand-hirafu.jp/livecam/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新千歲空港／札幌",
+      "name": "北海道中央巴士「スキーバス」",
+      "booking": "https://teikan.chuo-bus.co.jp/course/18958",
+      "note": "須事前預約（12月底～1月上旬旺季額滿早）；在距離住宿最近的站牌下車；中央巴士航班由Niseko巴士／札幌觀光巴士車輛行駛；時刻表見北海道中央巴士官網"
+     },
+     {
+      "from": "新千歲空港／札幌",
+      "name": "Rakuraku Bus Pack（巴士＋纜車券）",
+      "note": "詳見官方アクセス頁"
+     },
+     {
+      "from": "Niseko United 4個滑雪區",
+      "name": "Niseko United Shuttle",
+      "note": "路線與票價見NISEKO UNITED Shuttle"
+     },
+     {
+      "from": "東京",
+      "name": "White Liner 夜行直達巴士",
+      "note": "詳見 niseko.ne.jp/en/niseko-access/"
+     }
+    ],
+    "source": [
+     "https://www.niseko.ne.jp/ja/getting-to-niseko/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15005,6 +15720,25 @@
     "ticket": "https://www.niseko.ne.jp/ja/lift/",
     "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
     "webcam": "https://hanazononiseko.com/ja/winter/resort/live-camera"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "Hirafu中心",
+      "name": "HANAZONO免費接駁巴士",
+      "schedule": "每20分鐘一班、雪季每日行駛",
+      "note": "Welcome Center發車每小時:20（不停Veil Niseko）；HANAZONO發車每小時:48（暫不停Midtown）；HANAZONO使用者免費"
+     },
+     {
+      "from": "Niseko地域各飯店／空港",
+      "name": "Park Hyatt接駁／NISEKO UNITED接駁／空港接駁",
+      "note": "各路線與時刻見官方access頁"
+     }
+    ],
+    "source": [
+     "https://hanazononiseko.com/ja/winter/resort/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -15083,6 +15817,29 @@
     "ticket": "https://annupuri.info/lift-tickets/",
     "status": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
     "webcam": "https://www.niseko.ne.jp/ja/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "JR Niseko駅",
+      "name": "路線巴士／出租車",
+      "schedule": "約10分鐘"
+     },
+     {
+      "from": "札幌",
+      "name": "北海道中央巴士 Express Niseko",
+      "schedule": "約3小時"
+     },
+     {
+      "from": "小樽",
+      "name": "北海道中央巴士 Express Niseko",
+      "schedule": "約2小時"
+     }
+    ],
+    "source": [
+     "https://annupuri.info/#access"
+    ],
+    "as_of": "2026-12-18"
    }
   }
  ]
