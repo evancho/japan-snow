@@ -1,4 +1,4 @@
-const APP_VERSION = "1.7.0";
+const APP_VERSION = "1.8.0";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -467,6 +467,8 @@ function renderDetail() {
   );
 
   wrap.append(back, h1, names, hero, grid, factsBox(resort));
+  const accBox = accessBox(resort);
+  if (accBox) wrap.append(accBox);
   if (resort.note) {
     const note = document.createElement("p");
     note.className = "note";
@@ -581,6 +583,72 @@ function factsBox(resort) {
     }
   }
   return box;
+}
+function accessBox(resort) {
+  const acc = resort.access;
+  if (!acc || !Array.isArray(acc.items) || !acc.items.length) return null;
+  const det = document.createElement("details");
+  det.className = "access-box";
+  const sum = document.createElement("summary");
+  sum.textContent = `交通接駁・${acc.items.length} 條路線`;
+  det.append(sum);
+  for (const it of acc.items) {
+    const card = document.createElement("div");
+    card.className = "shuttle-card";
+    const title = document.createElement("div");
+    title.className = "st-title";
+    const from = document.createElement("span");
+    from.className = "st-from";
+    from.textContent = it.from || "接駁";
+    title.append(from);
+    if (it.name) {
+      const chip = document.createElement("span");
+      chip.className = "st-name";
+      chip.textContent = it.name;
+      title.append(chip);
+    }
+    card.append(title);
+    const row = (label, node) => {
+      const r = document.createElement("div");
+      r.className = "st-row";
+      const l = document.createElement("span");
+      l.className = "st-label";
+      l.textContent = label;
+      r.append(l);
+      if (typeof node === "string") r.append(document.createTextNode(node));
+      else r.append(node);
+      card.append(r);
+    };
+    if (it.schedule) row("運行", it.schedule);
+    if (it.fare) row("收費", it.fare);
+    if (it.timetable) row("時刻表", linkGroup(it.timetable, "時刻表"));
+    if (it.booking) row("預約", linkGroup(it.booking, "預約"));
+    if (it.note) row("備註", it.note);
+    det.append(card);
+  }
+  if (acc.source) {
+    const sp = document.createElement("p");
+    sp.className = "extra";
+    const srcs = Array.isArray(acc.source) ? acc.source : [acc.source];
+    sp.append(document.createTextNode(`接駁資訊查閱日 ${acc.as_of || "？"}。來源：`));
+    srcs.forEach((u, i) => {
+      if (i) sp.append(document.createTextNode("、"));
+      sp.append(extLink(u, srcs.length > 1 ? `來源${i + 1}` : "官網頁面"));
+    });
+    det.append(sp);
+  }
+  return det;
+}
+function linkGroup(val, label) {
+  const wrap = document.createElement("span");
+  wrap.className = "st-links";
+  const arr = Array.isArray(val) ? val : [val];
+  arr.forEach((u, i) => {
+    const a = extLink(u, arr.length > 1 ? `${label}${i + 1} ↗` : `${label} ↗`);
+    a.className = "st-pill";
+    wrap.append(a);
+  });
+  return wrap;
 }
 function extLink(href, text) {
   const a = document.createElement("a");
