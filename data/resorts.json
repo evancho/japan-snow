@@ -593,6 +593,14 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 1
+   },
+   "ticket": {
+    "jpy": 1700,
+    "season": "窓口價",
+    "label": "大人日中券（9:00～16:00）",
+    "source": "https://www.town.abira.lg.jp/midokoro/shisetsu/sport/149",
+    "as_of": "2026-12-18",
+    "note": "高校生 1,500、子ども（幼・小・中）900。町内在住者：子ども無料・町外在住半額。ぬくもりセット（日中券＋入浴）大人 1,700。"
    }
   },
   {
@@ -870,6 +878,14 @@
     "zh": "俱知安",
     "dist": 1.9,
     "ele": 176
+   },
+   "ticket": {
+    "jpy": 1500,
+    "season": "窓口價",
+    "label": "大人一日券",
+    "source": "https://www.town.kutchan.hokkaido.jp/culture-sports/sports-shisetsu/asahigaoka-ski/",
+    "as_of": "2026-12-18",
+    "note": "子供（中学生以下）800。1回券 100、11回券 1,000。ナイター券あり（17:00～）。町内在住の中学生以下は無料。"
    }
   },
   {
@@ -899,6 +915,14 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 7,
     "lifts": 4
+   },
+   "ticket": {
+    "jpy": 6500,
+    "season": "窓口價",
+    "label": "大人（19～59歳）一日券",
+    "source": "https://asari-ski.com/",
+    "as_of": "2026-12-18",
+    "note": "Web 販売 6,300。道民割 5,500（Web 5,300）。中高生 4,500、小学生 4,000。アフター14（14時以降）4,000。1回券 1,000、シーズン券 90,000。"
    }
   },
   {
@@ -1586,6 +1610,14 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 1
+   },
+   "ticket": {
+    "jpy": 2140,
+    "season": "窓口價",
+    "label": "大人一日券",
+    "source": "https://nikipark.jp/",
+    "as_of": "2026-12-18",
+    "note": "小人（小学生以下）1,380。4時間券 1,280、11回券 1,580。営業 9:00～16:00。"
    }
   },
   {
@@ -1904,6 +1936,14 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 1
+   },
+   "ticket": {
+    "jpy": 3900,
+    "season": "窓口價",
+    "label": "大人一日券（ペアリフト）",
+    "source": "https://engaru.jp/tourism/page.php?id=446",
+    "as_of": "2026-12-18",
+    "note": "高校生以下 2,400。4時間券 3,000。営業 9:00～21:00（ゲレンデ状況により変動）。"
    }
   },
   {
@@ -3805,6 +3845,14 @@
     "zh": "豐富",
     "dist": 10.8,
     "ele": 14
+   },
+   "ticket": {
+    "jpy": 520,
+    "season": "窓口價",
+    "label": "大人一日券",
+    "source": "https://www.town.horonobe.lg.jp/www4/section/edu/le009f0000001go7.html",
+    "as_of": "2026-12-18",
+    "note": "小人 250。1回券 60、11回券 600、シーズン券 4,790。スキー場使用料は無料。"
    }
   },
   {
@@ -6770,6 +6818,14 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 2
+   },
+   "ticket": {
+    "jpy": 2500,
+    "season": "窓口價",
+    "label": "大人一日券",
+    "source": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html",
+    "as_of": "2026-12-18",
+    "note": "こども・シニア 1,500。ナイター券 1,000。1回券 240、シーズン券 24,000、30日券 10,000。"
    }
   },
   {
@@ -8506,6 +8562,14 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 4,
     "lifts": 2
+   },
+   "ticket": {
+    "jpy": 4000,
+    "season": "窓口價",
+    "label": "大人（中学生以上）一日券",
+    "source": "http://www.northernarcresort.co.jp/contents/golfski/ski.html",
+    "as_of": "2026-12-18",
+    "note": "小人（小学生）3,000。4時間券 3,400、10回券 3,000、1回券 400。"
    }
   },
   {
@@ -9155,6 +9219,14 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 4,
     "lifts": 1
+   },
+   "ticket": {
+    "jpy": 1100,
+    "season": "窓口價",
+    "label": "施設利用料（リフト利用代込み）1日",
+    "source": "https://orofure.web.fc2.com/info.html",
+    "as_of": "2026-12-18",
+    "note": "半日 600。別に手数料 10％。スキーインストラクター 1日（4H）28,000。"
    }
   },
   {
@@ -9325,6 +9397,14 @@
     "zh": "音威子府",
     "dist": 1.2,
     "ele": 40
+   },
+   "ticket": {
+    "jpy": 2500,
+    "season": "窓口價",
+    "label": "大人一日券",
+    "source": "https://www.vill.otoineppu.hokkaido.jp/kakuka/sangyoushinkou/syoukougyou/skizyou.html",
+    "as_of": "2026-12-18",
+    "note": "ナイター券 700、午前・午後券 1,300、団体券 1,300、1回券 160。上級コースはナイター滑走可。"
    }
   },
   {
@@ -9632,13 +9712,21 @@
    "aliases": [],
    "roma": "suki",
    "osm": "way/1408481267",
-   "web": "https://www.town.saroma.hokkaido.jp/shisetsu/sports_bunka/ski.html",
+   "web": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=12858",
    "amedas": {
     "id": "17596",
     "ja": "留辺蘂",
     "zh": "留邊蘂",
     "dist": 13.3,
     "ele": 325
+   },
+   "ticket": {
+    "jpy": 4200,
+    "season": "窓口價",
+    "label": "大人（高校生以上）一日券",
+    "source": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=12858",
+    "as_of": "2026-12-18",
+    "note": "小人（中学生以下）2,400。一日券は発売当日 9:00～16:00 有効。1回券 310、シーズン券 43,800、4時間券 2,400。教育券（高校生 1,000／中学生 640／小学生 420）。"
    }
   },
   {
@@ -9915,6 +10003,14 @@
    "links": {
     "ticket": "https://sanlaiva.com/price",
     "webcam": "https://sanlaiva.com/live-camera"
+   },
+   "ticket": {
+    "jpy": 3800,
+    "season": "窓口價",
+    "label": "一日券（大人19歳以上）",
+    "source": "https://sanlaiva.com/price",
+    "as_of": "2026-12-18",
+    "note": "子供（4～18歳）1,500、シニア65歳以上 2,800、75歳以上 2,200。1回券 300、シーズン券 30,000。リフト券ICカード保証金 500（返却時返金）。"
    }
   },
   {
@@ -10001,6 +10097,14 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 16,
     "lifts": 6
+   },
+   "ticket": {
+    "jpy": 7500,
+    "season": "窓口價",
+    "label": "大人一日券（一般）",
+    "source": "https://www.bankei.co.jp/liftprice",
+    "as_of": "2026-12-18",
+    "note": "道民 6,300。中学生以下 6,000（道民 4,800）。ナイター券（16:00～）一般 2,500・道民 2,000。65歳以上の一日券は設定なし。12回券 5,700（道民 5,300）。"
    }
   },
   {
@@ -10158,6 +10262,14 @@
     "zh": "佐呂間",
     "dist": 1.3,
     "ele": 54
+   },
+   "ticket": {
+    "jpy": 1500,
+    "season": "窓口價",
+    "label": "一日券（高校生・一般）",
+    "source": "https://www.town.saroma.hokkaido.jp/shisetsu/sports_bunka/ski.html",
+    "as_of": "2026-12-18",
+    "note": "幼児・小・中学生 800。ナイター券 500（16:00～21:00 有効）。一日券は購入日 10:00～16:00 有効。シーズン券 10,000（今年度は2／3）。"
    }
   },
   {
@@ -11219,6 +11331,14 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 3,
     "lifts": 1
+   },
+   "ticket": {
+    "jpy": 2000,
+    "season": "窓口價",
+    "label": "大人一日券",
+    "source": "https://www.shintoku-town.jp/bunka-sports/sports/sports_shisetsu/shintokuyama/",
+    "as_of": "2026-12-18",
+    "note": "小人（中学生以下）900。1回券 260、3時間券 1,200、シーズン券 20,000（小人 5,500）。"
    }
   },
   {
@@ -13464,6 +13584,14 @@
     "zh": "稚內",
     "dist": 3.1,
     "ele": 3
+   },
+   "ticket": {
+    "jpy": 1000,
+    "season": "窓口價",
+    "label": "一日券（一般・高校生）",
+    "source": "https://w-shinko.co.jp/komadori-ski/",
+    "as_of": "2026-12-18",
+    "note": "小・中学生 500。発券日の17時まで有効。ナイター券 600（小・中 300）。1回券 100（小・中 50）、シーズン券 12,000（高校生 8,000／小・中 6,000）。"
    }
   },
   {
