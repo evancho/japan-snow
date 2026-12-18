@@ -3523,7 +3523,7 @@
     "items": [
      {
       "from": "白馬八方巴士總站",
-      "name": "八方・岩岳・栂池免費接駁巴士（H-1：八方BT→岩岳→gondola→咲花方向）",
+      "name": "八方・岩岳・栂池免費接駁（H-1）",
       "schedule": "2026-12-19～2027-3-28運行；每小時1班（8:00～16:30，滿車加密、臨時便約15～30分鐘1班）；站牌：八方第3停車場→八方尾根雪場→gondola→國際雪場→白馬檜木酒店→白馬東急酒店等",
       "fare": "免費（僅限雪場使用者搭乘）",
       "timetable": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/access/shuttle-bus/2026-2027/timetable.pdf"
@@ -8798,17 +8798,18 @@
     "items": [
      {
       "from": "野澤溫泉村內",
-      "name": "免費接駁巴士（長坂接駁巴士總站⇔野澤溫泉Sparina⇔第2駐車場(柄沢)⇔第3駐車場(南原)⇔前坂入口⇔肉のわし⇔新田ターミナル⇔中央ターミナル⇔横落民宿街⇔学園上）",
+      "name": "免費接駁巴士（村內LOOP）",
       "schedule": "2026-12-12～2027-3-28運行；首班8:10（肉のわし發）；平日／假日／年末年始各有時刻表（詳見官網）；有巴士即時位置查詢",
       "fare": "免費",
-      "timetable": "https://nozawaski.com/winter/access/bus/"
+      "timetable": "https://nozawaski.com/winter/access/bus/",
+      "note": "路線：長坂接駁巴士總站⇔野澤溫泉Sparina⇔第2駐車場(柄沢)⇔第3駐車場(南原)⇔前坂入口⇔肉のわし⇔新田ターミナル⇔中央ターミナル⇔横落民宿街⇔学園上。"
      },
      {
       "from": "JR飯山線／北陸新幹線「飯山駅」",
-      "name": "野澤溫泉Liner（直達，新幹線轉乘）＆路線巴士（長電巴士、NOTOMA BUS）",
+      "name": "野澤溫泉Liner＆路線巴士",
       "schedule": "飯山駅發車約7:10／8:15／8:50／10:50／13:30／15:20／16:35／17:3x（完整時刻見長電巴士官網IYM01路線）",
       "fare": "Liner 大人600日圓／小孩300日圓（單程；Suica或券売機；2名以上購票乘車）；長電巴士與NOTOMA BUS運賃見各該公司運賃表",
-      "note": "Liner通年運行、不需預約；20人以上團體需事前聯繫。",
+      "note": "Liner直達、新幹線轉乘；路線巴士＝長電巴士、NOTOMA BUS。Liner通年運行、不需預約；20人以上團體需事前聯繫。",
       "timetable": [
        "https://nozawaonsen.info/nozawa-onsen-liner/#time-tablespj",
        "https://www.nagadenbus.co.jp/local/diagram/diagram.php?route=IYM01",
