@@ -11734,6 +11734,7 @@
    ],
    "roma": "onzuonzesnowcruise sunokuruzuonzu",
    "osm": "way/341164658",
+   "web": "https://onze.jp/",
    "amedas": {
     "id": "16091",
     "ja": "小樽",
@@ -11747,6 +11748,18 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 2
+   },
+   "links": {
+    "ticket": "https://onze.jp/ticket/",
+    "status": "https://onze.jp/"
+   },
+   "ticket": {
+    "jpy": 5600,
+    "season": "2026-12中旬～2027/3/7 正規季",
+    "label": "成人一日券（全日、含夜間）",
+    "source": "https://onze.jp/ticket/",
+    "as_of": "2026-12-18",
+    "note": "小人（小学生）3,700、中高生 4,700。4時間券 4,500、6時間券 5,000、1回券 800、アフターナイン券（20:30から販売～最終乗車）3,000。2027/3/8～28 スプリング料金約9折。営業期間 12/18～3/28、9:00～23:00。"
    }
   },
   {
