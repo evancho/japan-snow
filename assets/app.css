@@ -256,6 +256,26 @@ a { color: var(--teal); }
   cursor: pointer;
 }
 
+.access-box {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 4px 14px 10px;
+}
+.access-box > summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--teal-deep);
+  padding: 8px 0;
+}
+.access-box > summary::-webkit-details-marker { display: none; }
+.access-box > summary::before { content: "▸ "; color: var(--teal); }
+.access-box[open] > summary::before { content: "▾ "; }
+.access-box p { margin: 6px 0; }
+.access-box a { color: var(--teal); }
 .colophon {
   padding: 8px 16px 28px;
   color: var(--muted);
