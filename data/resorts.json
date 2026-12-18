@@ -356,6 +356,20 @@
    "links": {
     "ticket": "https://akr-ski.com/slope/",
     "status": "https://akr-ski.com/slope/#liftOperationStatus"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京",
+      "name": "自用車",
+      "schedule": "約3時間30分",
+      "note": "大阪方面約5時間30分（名神→米原JCT→北陸道→上越JCT→上信越道→妙高高原IC）；名古屋方面約3時間30分"
+     }
+    ],
+    "source": [
+     "https://akr-ski.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -385,6 +399,19 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 13,
     "lifts": 15
+   },
+   "access": {
+    "items": [
+     {
+      "from": "妙高高原IC",
+      "name": "自用車",
+      "note": "周邊道路状況見官網"
+     }
+    ],
+    "source": [
+     "https://akakura-ski.com/#access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -1513,6 +1540,29 @@
    },
    "links": {
     "ticket": "https://charmant-hiuchi.jp/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "北陸自動車道 能生IC",
+      "name": "自用車",
+      "schedule": "約30分"
+     },
+     {
+      "from": "高崎",
+      "name": "自用車",
+      "schedule": "約2時間30分"
+     },
+     {
+      "from": "松本",
+      "name": "自用車",
+      "schedule": "約1時間40分"
+     }
+    ],
+    "source": [
+     "https://charmant-hiuchi.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -1544,6 +1594,29 @@
    },
    "links": {
     "ticket": "https://chateau-shiozawa.jp/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "越後湯沢駅（上越新幹線）",
+      "name": "シャトルバス",
+      "note": "冬期運行；住宿客限定"
+     },
+     {
+      "from": "塩沢駅（JR上越線）",
+      "name": "シャトルバス送迎",
+      "note": "住宿客限定・要連絡"
+     },
+     {
+      "from": "塩沢石打IC",
+      "name": "自用車",
+      "note": "右轉紅綠燈1km→國道17號右轉約6.5km→塩沢小学校入口紅綠燈左轉→縣道約3km"
+     }
+    ],
+    "source": [
+     "https://chateau-shiozawa.jp/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -2811,6 +2884,20 @@
     "ticket": "https://gala.co.jp/winter/hours-pricing/",
     "status": "https://gala.co.jp/winter/gelande/",
     "webcam": "https://gala.co.jp/livecam/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京駅",
+      "name": "上越新幹線",
+      "schedule": "最速約71分",
+      "note": "「ガーラ湯沢駅」或「越後湯沢駅」下車；越後湯沢駅東口有シャトルバス；ガーラ湯沢駅下車則直達"
+     }
+    ],
+    "source": [
+     "https://gala.co.jp/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -3563,6 +3650,24 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 2
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京",
+      "name": "上越新幹線",
+      "schedule": "東京⇔浦佐 約95分"
+     },
+     {
+      "from": "新潟",
+      "name": "上越新幹線",
+      "schedule": "新潟⇔浦佐 約40分"
+     }
+    ],
+    "source": [
+     "https://hakkai36.com/access_map/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -4995,6 +5100,24 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 1,
     "lifts": 6
+   },
+   "access": {
+    "items": [
+     {
+      "from": "高速バス",
+      "name": "高速巴士",
+      "note": "官網有高速バス利用專區"
+     },
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "ホテル前アルペン第1駐車場24時間利用可；カヤバ第1・第2、アルペン第2駐車場 7:00～17:00"
+     }
+    ],
+    "source": [
+     "https://alpenblick-resort.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5256,6 +5379,34 @@
     "ticket": "https://ishiuchi.or.jp/winter/price/",
     "status": "https://www.ishiuchi.or.jp/winter/ski/lift-course/",
     "webcam": "https://ishiuchi.or.jp/livecamera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "越後湯沢駅",
+      "name": "シャトルバス",
+      "note": "直達便行駛予定"
+     },
+     {
+      "from": "関越自動車道 塩沢石打IC",
+      "name": "自用車",
+      "schedule": "國道17號越後湯沢方面約5分"
+     },
+     {
+      "from": "湯沢IC",
+      "name": "自用車",
+      "schedule": "國道17號長岡方面約12分"
+     },
+     {
+      "from": "駐車場",
+      "name": "自用車",
+      "note": "中央第1駐車場免費"
+     }
+    ],
+    "source": [
+     "https://ishiuchi.or.jp/winter/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5313,6 +5464,25 @@
    },
    "links": {
     "ticket": "https://seasidevalley.com/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "糸魚川IC",
+      "name": "自用車",
+      "schedule": "約15分",
+      "note": "免費停車場1,000台"
+     },
+     {
+      "from": "糸魚川駅",
+      "name": "糸魚川バス",
+      "note": "糸魚川駅北口（日本海）發車；通常路線バス"
+     }
+    ],
+    "source": [
+     "https://seasidevalley.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5431,6 +5601,19 @@
    },
    "links": {
     "ticket": "https://iwa-ppara.com/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "越後湯沢駅（上越新幹線）",
+      "name": "駅内導引＋接駁",
+      "note": "送迎・定期運行バス自開園日起行駛；新幹線越後湯沢駅構內移動導引見官網"
+     }
+    ],
+    "source": [
+     "https://iwa-ppara.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -5631,6 +5814,25 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 4,
     "lifts": 10
+   },
+   "access": {
+    "items": [
+     {
+      "from": "関越自動車道 塩沢石打IC",
+      "name": "自用車",
+      "schedule": "約10分",
+      "note": "第二個紅綠燈處國道17號右轉往新潟方向"
+     },
+     {
+      "from": "宿泊者停車場",
+      "name": "接駁巴士",
+      "note": "住宿者專用停車場滿時、自共同停車場バス送迎（事先公告）"
+     }
+    ],
+    "source": [
+     "https://jkokusai.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -6035,6 +6237,20 @@
     "source": "https://www.kandatsu.com/price/",
     "as_of": "2026-11-10",
     "note": "平日・日曜・祝日・正月 5,800；子ども 4,000；プレシーズン 12/11–12/18。"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "関越自動車道 湯沢IC",
+      "name": "自用車",
+      "schedule": "約1km、車程3分",
+      "note": "滑雪場停車場約2,000台、全日免費"
+     }
+    ],
+    "source": [
+     "https://www.kandatsu.com/access"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7371,6 +7587,19 @@
    "links": {
     "ticket": "https://www.maiko-resort.com/winter/lift.html",
     "status": "https://www.maiko-resort.com/winter/gelande.html"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "最寄駅",
+      "name": "無料シャトルバス",
+      "note": "站內免費接駁（時刻表見官網）；高速道路下来約1分鐘到雪場（官網文案）"
+     }
+    ],
+    "source": [
+     "https://www.maiko-resort.com/corporate/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -7904,6 +8133,30 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "新潟",
+      "name": "自用車",
+      "schedule": "磐越道 新潟中央IC→三川IC 37km約30分",
+      "note": "三川IC→三川線（縣道587號）～國道49號～新發田津川線（縣道14號）約10分"
+     },
+     {
+      "from": "福島",
+      "name": "自用車",
+      "schedule": "磐越道 會津若松IC→三川IC 57km約45分"
+     },
+     {
+      "from": "JR",
+      "name": "電車",
+      "note": "JR利用見官網"
+     }
+    ],
+    "source": [
+     "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/469.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -8715,6 +8968,35 @@
     "zh": "長岡",
     "dist": 7.6,
     "ele": 23
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京",
+      "name": "上越新幹線",
+      "schedule": "約90分"
+     },
+     {
+      "from": "新潟",
+      "name": "上越新幹線",
+      "schedule": "約25分"
+     },
+     {
+      "from": "長岡駅東口",
+      "name": "タクシー",
+      "schedule": "約20分"
+     },
+     {
+      "from": "北陸道 新潟西IC",
+      "name": "自用車",
+      "schedule": "約45分",
+      "note": "上越IC約50分；長岡IC下約30分"
+     }
+    ],
+    "source": [
+     "https://www.shiei-ski.com/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -9112,6 +9394,25 @@
    },
    "links": {
     "ticket": "https://www.ninox.co.jp/lift/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "日本海東北自動車道 聖籠新発田IC",
+      "name": "自用車",
+      "schedule": "約40分",
+      "note": "新発田市内約30分；國道7號新新バイパス可達、不依賴高速公路"
+     },
+     {
+      "from": "無料送迎バス",
+      "name": "接駁",
+      "note": "免費送迎巴士（詳見官網）"
+     }
+    ],
+    "source": [
+     "https://www.ninox.co.jp/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -11550,6 +11851,19 @@
    },
    "links": {
     "ticket": "http://sekionsen.jp/price.html"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "鉄道＋市営バス",
+      "name": "電車／巴士",
+      "note": "えちごトキめき鐵道時刻表（關山駅方面乘換・運行情報）與妙高市市營巴士時刻表見官網"
+     }
+    ],
+    "source": [
+     "https://www.sekionsen.jp/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -13579,6 +13893,29 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 4
+   },
+   "access": {
+    "items": [
+     {
+      "from": "東京",
+      "name": "自用車",
+      "schedule": "約3時間30分"
+     },
+     {
+      "from": "新潟",
+      "name": "自用車",
+      "schedule": "約1時間30分"
+     },
+     {
+      "from": "関越自動車道 魚沼IC／堀之内IC",
+      "name": "自用車",
+      "schedule": "約30分"
+     }
+    ],
+    "source": [
+     "https://www.suhara-ski.com/access.html"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16079,6 +16416,19 @@
     "ticket": "https://www.yuzawakogen.com/winter/tickets/",
     "status": "https://www.yuzawakogen.com/operation/",
     "webcam": "https://www.yuzawakogen.com/live_camera/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "越後湯沢駅西口",
+      "name": "シャトルバス",
+      "note": "シャトルバス時刻表見官網；西口設旅遊資訊與湯沢溫泉住宿預約櫃台"
+     }
+    ],
+    "source": [
+     "https://www.yuzawakogen.com/winter/area_guide/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16121,6 +16471,24 @@
    },
    "links": {
     "ticket": "https://www.yuzawa-nakazato.com/winter/fee/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "練馬IC",
+      "name": "自用車",
+      "schedule": "關越道約110分（166km）"
+     },
+     {
+      "from": "新潟中央IC",
+      "name": "自用車",
+      "note": "見官網"
+     }
+    ],
+    "source": [
+     "https://www.yuzawa-nakazato.com/winter/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
@@ -16152,6 +16520,24 @@
    },
    "links": {
     "ticket": "https://www.park-resort.com/ski/price/"
+   },
+   "access": {
+    "items": [
+     {
+      "from": "都心",
+      "name": "自用車",
+      "schedule": "約70分"
+     },
+     {
+      "from": "最寄駅",
+      "name": "無料送迎バス",
+      "note": "免費接駁；停車場全日免費；電車・巴士利用詳見官網"
+     }
+    ],
+    "source": [
+     "https://www.park-resort.com/access/"
+    ],
+    "as_of": "2026-12-18"
    }
   },
   {
