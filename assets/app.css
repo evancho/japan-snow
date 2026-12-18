@@ -276,6 +276,59 @@ a { color: var(--teal); }
 .access-box[open] > summary::before { content: "▾ "; }
 .access-box p { margin: 6px 0; }
 .access-box a { color: var(--teal); }
+.shuttle-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+.shuttle-card .st-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+.shuttle-card .st-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--teal-deep);
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.shuttle-card .st-row {
+  display: grid;
+  grid-template-columns: 3.6em 1fr;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.shuttle-card .st-label {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+.shuttle-card .st-links { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.shuttle-card .st-pill {
+  display: inline-block;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 11.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.shuttle-card .st-pill:hover { border-color: var(--teal-deep); color: var(--teal-deep); }
+@media (max-width: 560px) {
+  .shuttle-card .st-row { grid-template-columns: 1fr; gap: 2px; }
+}
 .colophon {
   padding: 8px 16px 28px;
   color: var(--muted);
