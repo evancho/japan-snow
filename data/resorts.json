@@ -5701,6 +5701,16 @@
     "ticket": "https://www.kiroro.co.jp/ja/lift_price/",
     "status": "https://www.kiroro.co.jp/ja/dashboard/",
     "webcam": "https://www.kiroro.co.jp/ja/livecamera/"
+   },
+   "hours": {
+    "period": "2026-12-12～2027-04-11（旺季）",
+    "open": "9:00～15:30（2/13 起 16:00）",
+    "night": "daily",
+    "night_until": "19:00",
+    "night_detail": "Center Express；3/31 為止，4 月起 16:00",
+    "source": "https://www.kiroro.co.jp/ja/operating_hours/",
+    "as_of": "2026-12-18",
+    "note": "各纜車終了時刻依官網運行表；Gateway Express 8:30 開始。初滑季（11/28～12/11）無夜滑。"
    }
   },
   {
@@ -9286,6 +9296,14 @@
     "source": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
     "as_of": "2026-12-18",
     "note": "小人 3,000、1回券 500/300、季券 30,000（高年 23,000／小人 20,000）。無夜滑。營業時間：12/19～31 9:00～15:00 每日；1/1～2/28 9:00～16:00 每日；3/1～22 僅週末假日 9:00～16:00。加盟北海道スキーシーズンネット（26 場共通優待）。"
+   },
+   "hours": {
+    "period": "2026-12-19～2027-03-22",
+    "open": "9:00～15:00（12/31 为止）；9:00～16:00（1/1 起）",
+    "night": "none",
+    "source": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
+    "as_of": "2026-12-18",
+    "note": "12/19～31 每日 9:00～15:00；1/1～2/28 每日 9:00～16:00；3/1～22 僅週末假日 9:00～16:00。僅二人吊椅、無夜滑。"
    }
   },
   {
@@ -10025,6 +10043,13 @@
     "ticket": "https://www.sapporo-kokusai.jp/price/",
     "status": "https://www.sapporo-kokusai.jp/slopes/",
     "webcam": "https://www.sapporo-kokusai.jp/live.php"
+   },
+   "hours": {
+    "open": "9:00～17:00",
+    "night": "none",
+    "source": "https://www.sapporo-kokusai.jp/",
+    "as_of": "2026-12-18",
+    "note": "12/18 官網首頁顯示今日營業 9:00～17:00；每日工時以官網首頁即時顯示為準，未見夜滑資訊。"
    }
   },
   {
@@ -10103,6 +10128,15 @@
     "source": "https://sapporo-teine.com/snow/lang/en/tickets/",
     "as_of": "2026-11-25",
     "note": "26-27 四季區間（窓口/線上）：初すべり（開季–12/18）9,400/8,400；High Season（12/19–3/7）9,800/8,800；Spring（3/8–3/28）7,600/6,600；Late Spring（3/29–5/5，僅 Highland）7,000/6,000。纜車票皆 IC 卡制，線上事前購便宜 1,000。"
+   },
+   "hours": {
+    "open": "9:00～20:00",
+    "night": "daily",
+    "night_until": "20:00",
+    "night_detail": "16:00～20:00（最後纜車 19:40、Olympia Zone）",
+    "source": "https://sapporo-teine.com/snow/lang/en/",
+    "as_of": "2026-12-18",
+    "note": "12/18 官網公告 Highland 與 Olympia 兩區 9:00 發車；Olympia Zone 12/10 起夜滑，官網未標註僅假日。"
    }
   },
   {
@@ -11771,6 +11805,15 @@
     "source": "https://onze.jp/ticket/",
     "as_of": "2026-12-18",
     "note": "小人（小学生）3,700、中高生 4,700。4時間券 4,500、6時間券 5,000、1回券 800、アフターナイン券（20:30から販売～最終乗車）3,000。2027/3/8～28 スプリング料金約9折。営業期間 12/18～3/28、9:00～23:00。"
+   },
+   "hours": {
+    "period": "2026-12-18～2027-03-28",
+    "open": "9:00～23:00",
+    "night": "daily",
+    "night_until": "23:00",
+    "night_detail": "アフターナイン券 20:30 開賣～最終乘車",
+    "source": "https://onze.jp/",
+    "as_of": "2026-12-18"
    }
   },
   {
