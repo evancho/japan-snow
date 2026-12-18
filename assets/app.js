@@ -1,4 +1,4 @@
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.6.0";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -11,6 +11,7 @@ const FIELD_DEFS = [
   ["forecast", "未來 3 日預報"],
   ["size", "雪道規模"],
   ["price", "一日券價格"],
+  ["night", "夜滑"],
 ];
 const SORTS = new Set(["depth", "d24", "d48", "fc3", "name", "size", "price_asc", "price_desc"]);
 const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
@@ -314,8 +315,20 @@ function card(resort) {
   }
   if (showField("size")) link.append(metaLine("雪道", sizeLine(resort, row)));
   if (showField("price")) link.append(metaLine("一日券", priceLine(resort)));
+  if (showField("night")) {
+    const nl = nightLine(resort);
+    if (nl) link.append(metaLine("夜滑", nl));
+  }
   article.append(link, fav);
   return article;
+}
+function nightLine(resort) {
+  const h = resort.hours;
+  if (!h || !h.night) return null;
+  if (h.night === "daily") return h.night_until ? `每日至 ${h.night_until}` : "每日";
+  if (h.night === "weekends") return "週末限定";
+  if (h.night === "none") return "無";
+  return null;
 }
 function metaLine(label, value) {
   const p = document.createElement("p");
@@ -513,7 +526,7 @@ function factsBox(resort) {
   box.className = "obs-box";
   const row = cond[resort.id] || {};
   const h2 = document.createElement("h2");
-  h2.textContent = "雪道與一日券";
+  h2.textContent = "雪道、票價與營業時間";
   const size = document.createElement("p");
   size.textContent = `雪道規模：${sizeLine(resort, row)}`;
   const sizeNote = document.createElement("p");
@@ -534,6 +547,38 @@ function factsBox(resort) {
     note.append(document.createTextNode(bits.join("。") + "。來源："));
     note.append(extLink(resort.ticket.source, "官網頁面"));
     box.append(note);
+  }
+  const hrs = resort.hours;
+  if (hrs) {
+    if (hrs.open || hrs.period) {
+      const hp = document.createElement("p");
+      const bits = [];
+      if (hrs.open) bits.push(`營業時間：${hrs.open}`);
+      if (hrs.period) bits.push(`期間：${hrs.period}`);
+      hp.textContent = bits.join("｜");
+      box.append(hp);
+    }
+    if (hrs.night) {
+      const nightMap = { daily: "每日", weekends: "週末限定", none: "無" };
+      let nt = nightMap[hrs.night] || hrs.night;
+      if (hrs.night === "daily" && hrs.night_until) nt += `至 ${hrs.night_until}`;
+      const np = document.createElement("p");
+      np.textContent = `夜滑：${nt}${hrs.night_detail ? `（${hrs.night_detail}）` : ""}`;
+      box.append(np);
+    }
+    if (hrs.note) {
+      const ep = document.createElement("p");
+      ep.className = "extra";
+      ep.textContent = hrs.note;
+      box.append(ep);
+    }
+    if (hrs.source) {
+      const sp = document.createElement("p");
+      sp.className = "extra";
+      sp.append(document.createTextNode(`營業時間查閱日 ${hrs.as_of || "？"}。來源：`));
+      sp.append(extLink(hrs.source, "官網頁面"));
+      box.append(sp);
+    }
   }
   return box;
 }
