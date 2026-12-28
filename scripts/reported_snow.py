@@ -74,7 +74,7 @@ STATUS_PAGES = {
     "snow-park-oze-tokura": "https://ozetokura.co.jp/snowpark/",
     "aizu-kogen-takahata": "https://www.takahata-ski.net/",
     "fujiten-snow-resort": "https://www.fujiten.net/slopeguide/condition",
-    "madarao-kogen-mountain-resort": "https://www.madarao.jp/ski/course/",
+    "madarao-kogen-mountain-resort": "https://www.madarao.jp/ski/conditions",
     "shirakaba-resort-ikenotaira-snow-park": "https://www.shirakabaresort.jp/snowpark/",
     "kuju-forest-park": "https://www.kujyuski.co.jp/",
     "kisofukushima-ski-resort": "https://kisofukushima-ski.com/",
@@ -367,6 +367,23 @@ def _parse_snow_label(html: str):
     return (int(m.group(1)), None)
 
 
+def _parse_madarao_details(html: str):
+    """斑尾詳細狀況頁：積雪、24H 新雪與氣溫都是官網公布值。"""
+    text = _text_layer(html)
+    depth = re.search(r"積雪\s+(\d{1,4})\s*cm", text)
+    snow24 = re.search(r"降雪\(24H\)\s+(\d{1,4}(?:\.\d+)?)\s*cm", text)
+    temp = re.search(r"気温\s+(-?\d+(?:\.\d+)?)\s*(?:°C|℃)", text)
+    if not depth and not snow24 and not temp:
+        return None
+    return {
+        "label": "積雪",
+        "summit": int(depth.group(1)) if depth else None,
+        "base": None,
+        "d24": float(snow24.group(1)) if snow24 else None,
+        "temp": float(temp.group(1)) if temp else None,
+    }
+
+
 def _parse_nekoma(html: str):
     # 星野貓魔新版：「積雪（山頂） 積雪（山麓） 58cm」數字在兩標籤之後。
     text = _text_layer(html)
@@ -607,12 +624,33 @@ def parse_shiga_multi(html: str) -> dict[str, tuple]:
     return out
 
 
+DETAIL_PARSERS = {
+    "madarao-kogen-mountain-resort": _parse_madarao_details,
+}
+
+
 def fetch_reported(html_by_id: dict[str, str]) -> dict[str, tuple]:
     out = {}
     for rid, html in html_by_id.items():
         parser = PARSERS.get(rid, _parse_generic_snowfall)
         try:
             value = _zero_none(parser(html))
+        except Exception:
+            value = None
+        if value:
+            out[rid] = value
+    return out
+
+
+def fetch_reported_details(html_by_id: dict[str, str]) -> dict[str, dict]:
+    """取得官網詳細狀況頁的額外實測欄位；解析失敗不寫值。"""
+    out = {}
+    for rid, parser in DETAIL_PARSERS.items():
+        html = html_by_id.get(rid)
+        if not html:
+            continue
+        try:
+            value = parser(html)
         except Exception:
             value = None
         if value:
