@@ -122,6 +122,9 @@
      "http://www.adatara-resort.com/green/access/index.html"
     ],
     "as_of": "2026-12-18"
+   },
+   "links": {
+    "status": "https://www.adatara-resort.com/ski/"
    }
   },
   {
@@ -176,7 +179,8 @@
     "lifts": 5
    },
    "links": {
-    "ticket": "https://daikura.net/price/"
+    "ticket": "https://daikura.net/price/",
+    "status": "https://daikura.net/"
    },
    "access": {
     "items": [
@@ -995,6 +999,9 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 2,
     "lifts": 2
+   },
+   "links": {
+    "status": "https://asahivalley.jp/winter/"
    }
   },
   {
@@ -1027,6 +1034,9 @@
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "courses": 5,
     "lifts": 5
+   },
+   "links": {
+    "status": "https://www.shizenkan.jp/"
    }
   },
   {
@@ -1640,6 +1650,9 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 2
+   },
+   "links": {
+    "status": "https://snow.budoh-resorts.jp/"
    }
   },
   {
@@ -1702,7 +1715,8 @@
     "lifts": 3
    },
    "links": {
-    "ticket": "https://charmant-hiuchi.jp/price/"
+    "ticket": "https://charmant-hiuchi.jp/price/",
+    "status": "https://charmant-hiuchi.jp/"
    },
    "access": {
     "items": [
@@ -2615,6 +2629,9 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
+   },
+   "links": {
+    "status": "https://www.fujino-yagai-sports.jp/winter"
    }
   },
   {
@@ -8733,7 +8750,8 @@
     "lifts": 5
    },
    "links": {
-    "ticket": "https://www.meihoski.co.jp/price/"
+    "ticket": "https://www.meihoski.co.jp/price/",
+    "status": "https://www.meihoski.co.jp/"
    },
    "access": {
     "items": [
@@ -12579,6 +12597,9 @@
      "https://www.bankei.co.jp/access/"
     ],
     "as_of": "2026-12-18"
+   },
+   "links": {
+    "status": "https://www.bankei.co.jp/"
    }
   },
   {
@@ -14621,6 +14642,9 @@
     "zh": "長瀧",
     "dist": 4.4,
     "ele": 430
+   },
+   "links": {
+    "status": "https://siratori-k.jp/swp/"
    }
   },
   {
@@ -17893,6 +17917,9 @@
     "zh": "輕井澤",
     "dist": 14.3,
     "ele": 999
+   },
+   "links": {
+    "status": "https://yunomaru.co.jp/"
    }
   },
   {
