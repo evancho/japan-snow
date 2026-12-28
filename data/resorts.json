@@ -3150,7 +3150,8 @@
      "https://gala.co.jp/winter/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.28 積雪 45cm；中央區 3 條雪道及雪遊樂園區營業，其餘依當日雪況調整。"
   },
   {
    "id": "geihoku-kokusai",
@@ -9847,8 +9848,9 @@
    },
    "links": {
     "ticket": "https://www.princehotels.co.jp/ski/myoko/winter/lift/",
-    "status": "https://www.princehotels.co.jp/ski/myoko/informations/?tab=operation"
-   }
+    "status": "https://www.princehotels.co.jp/ski/myoko/winter/"
+   },
+   "note": "壓雪；滑道區域受限營業，不壓成全場單一深度。"
   },
   {
    "id": "naeba-ski-resort",
@@ -9890,8 +9892,9 @@
    },
    "links": {
     "ticket": "https://www.princehotels.co.jp/ski/naeba/winter/lift/",
-    "status": "https://www.princehotels.co.jp/ski/naeba/informations/?tab=operation"
-   }
+    "status": "https://www.princehotels.co.jp/ski/naeba/winter/"
+   },
+   "note": "壓雪、路面結冰；僅部分區域營業，不壓成全場單一深度。"
   },
   {
    "id": "nagaoka-city-ski-area",
