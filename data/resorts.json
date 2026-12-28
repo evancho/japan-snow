@@ -925,7 +925,8 @@
      "http://www.iwate-kenpokubus.co.jp/archives/13117/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.29 00:00 更新：積雪80cm、新雪5cm、累積降雪140cm。"
   },
   {
    "id": "arai-snow-resort",
@@ -2979,7 +2980,7 @@
    },
    "links": {
     "ticket": "https://www.princehotels.co.jp/ski/furano/winter/lift/",
-    "status": "https://www.princehotels.co.jp/ski/furano/informations/?tab=operation"
+    "status": "https://www.princehotels.co.jp/ski/furano/winter/"
    },
    "access": {
     "items": [
@@ -3029,7 +3030,8 @@
      "https://www.princehotels.co.jp/ski/furano/winter/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.28 7:00：山頂110cm、山麓70cm；不壓成全場單一深度。"
   },
   {
    "id": "furen-ski-area",
@@ -6564,8 +6566,9 @@
    },
    "links": {
     "ticket": "https://www.princehotels.co.jp/ski/kagura/winter/lift/",
-    "status": "https://www.princehotels.co.jp/ski/kagura/informations/?tab=operation"
-   }
+    "status": "https://www.princehotels.co.jp/ski/kagura/winter/"
+   },
+   "note": "官網 2026.12.28 7:00：山頂80cm、山麓40cm；不壓成全場單一深度。"
   },
   {
    "id": "kamifuranocho-hinode-ski-area",
@@ -6810,7 +6813,8 @@
      "https://www.kamui-skilinks.com/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網本日頁 2026.12.28 07:26 更新：積雪134cm。"
   },
   {
    "id": "kanayasan-ski-area",
@@ -9347,7 +9351,8 @@
     "lifts": 5
    },
    "links": {
-    "ticket": "https://www.mizuhohighland.com/price/"
+    "ticket": "https://www.mizuhohighland.com/price/",
+    "status": "https://www.mizuhohighland.com/weather?id=1739"
    },
    "access": {
     "items": [
@@ -9362,7 +9367,8 @@
      "https://www.mizuhohighland.com/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.28 8:30～OPEN!：トップ山頂70cm、ビーチコースベース50cm、新雪10cm；不壓成全場單一深度。"
   },
   {
    "id": "monbetsu-city-oyama-monbetsu-city-oyama",
@@ -12135,7 +12141,7 @@
    },
    "links": {
     "ticket": "https://rusutsu.com/winter-lift-tickets/",
-    "status": "https://rusutsu.com/lift-and-trail-status/",
+    "status": "https://rusutsu.com/snow-and-weather-report/",
     "webcam": "https://rusutsu.com/live-mountain-cams/"
    },
    "access": {
@@ -12171,7 +12177,8 @@
      "https://rusutsu.com/access-shuttle-bus-niseko/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.28 7:41：ウエストMt.40cm、イーストMt.45cm、Mt.イゾラ50cm；三山值不壓成全場單一深度。"
   },
   {
    "id": "ryuoo-ski-park",
@@ -14357,8 +14364,9 @@
    },
    "links": {
     "ticket": "https://www.princehotels.co.jp/ski/shizukuishi/winter/lift/",
-    "status": "https://www.princehotels.co.jp/ski/shizukuishi/informations/?tab=operation"
-   }
+    "status": "https://www.princehotels.co.jp/ski/shizukuishi/winter/"
+   },
+   "note": "官網 2026.12.28 7:00：山頂40cm；山麓未公布。"
   },
   {
    "id": "shosanbetsu-mura-ski-area",
