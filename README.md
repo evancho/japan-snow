@@ -1,5 +1,7 @@
 # 日本雪場
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=japan-ski-snow)
+
 用繁體中文看日本滑雪場的積雪、新雪和未來幾天的降雪。給手機用，打開就能搜。
 
 公開網址（合併到 `main` 並打開 GitHub Pages 之後）：
