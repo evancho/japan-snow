@@ -2703,7 +2703,8 @@
    "osm": "way/953872291",
    "web": "https://www.fujimipanorama.com/",
    "links": {
-    "webcam": "https://www.fujimipanorama.com/snow/livecamera/"
+    "webcam": "https://www.fujimipanorama.com/snow/livecamera/",
+    "status": "https://www.fujimipanorama.com/snow/"
    },
    "amedas": {
     "id": "48491",
@@ -8242,7 +8243,7 @@
    ],
    "roma": "risuterusukifantajia risuterulistelfantasia",
    "osm": "way/322328447",
-   "web": "https://www.listel-inawashiro.jp/ski/top/",
+   "web": "https://www.listel-inawashiro.jp/snow_season/",
    "amedas": {
     "id": "36276",
     "ja": "猪苗代",
@@ -8270,7 +8271,11 @@
      "https://www.listel-inawashiro.jp/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "links": {
+    "status": "https://www.listel-inawashiro.jp/snow_season/"
+   },
+   "note": "官網 2026-12-28 的 15cm 人工降雪僅限雪上活動區；雪遊樂園區 12/29 先行開放、纜車休，不作全場深度。"
   },
   {
    "id": "madarao-kogen-mountain-resort",
@@ -9056,7 +9061,11 @@
     "as_of": "2026-11-10",
     "note": "OpenStreetMap 已繪製的 downhill 雪道長度，不是雪場公布的數字，沒畫到的不算。",
     "lifts": 3
-   }
+   },
+   "links": {
+    "status": "https://minenoharakogen.com/"
+   },
+   "web": "https://minenoharakogen.com/"
   },
   {
    "id": "mineyama-kogen-resort-white-peak-ski-area",
@@ -9952,7 +9961,12 @@
     "zh": "大正寺",
     "dist": 9.3,
     "ele": 20
-   }
+   },
+   "web": "https://www.city.yurihonjo.lg.jp/shisetsu/1002011/1002033/1006379.html",
+   "links": {
+    "status": "https://www.city.yurihonjo.lg.jp/shisetsu/1002011/1002033/1006379.html"
+   },
+   "note": "由利本荘市官網標示今季營業結束；因設備故障，恢復見通不明。官網沒有 2026-12-28 積雪值。"
   },
   {
    "id": "nakafurano-hokusei-ski-area",
@@ -15142,7 +15156,8 @@
    },
    "links": {
     "ticket": "https://www.sunmeadows.co.jp/winter/ticket/lift/",
-    "webcam": "https://www.sunmeadows.co.jp/livecamera/"
+    "webcam": "https://www.sunmeadows.co.jp/livecamera/",
+    "status": "https://www.sunmeadows.co.jp/winter/"
    },
    "access": {
     "items": [
@@ -16768,7 +16783,7 @@
    ],
    "roma": "nohyonosen wakasanosuki",
    "osm": "way/673656706",
-   "web": "http://www.hyounosen.co.jp/",
+   "web": "https://www.hyounosen.co.jp/",
    "amedas": {
     "id": "63071",
     "ja": "兎和野高原",
@@ -16814,6 +16829,9 @@
      "http://www.hyounosen.co.jp/contents/access.html"
     ],
     "as_of": "2026-12-18"
+   },
+   "links": {
+    "status": "https://www.hyounosen.co.jp/info/weather.html"
    }
   },
   {
