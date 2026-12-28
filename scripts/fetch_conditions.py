@@ -333,7 +333,7 @@ def main() -> None:
     # publishes its own slope measurement it beats valley AMeDAS/model values.
     reported_ok = 0
     try:
-        from reported_snow import API_PAGES, LIFT_SOURCES, MULTI_PAGES, STATUS_PAGES, fetch_lifts, fetch_multi, fetch_reported
+        from reported_snow import API_PAGES, LIFT_SOURCES, MULTI_API_PAGES, STATUS_PAGES, fetch_lifts, fetch_multi, fetch_multi_details, fetch_reported, fetch_reported_details
         prev_by_id: dict = {}
         prev_updated = None
         try:
@@ -350,7 +350,7 @@ def main() -> None:
             except Exception as exc:  # noqa: BLE001
                 print(f"reported fetch failed {rid}: {exc}", flush=True)
         raw_multi = {}
-        for page_url in MULTI_PAGES:
+        for page_url in MULTI_API_PAGES:
             try:
                 raw_multi[page_url] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
             except Exception as exc:  # noqa: BLE001
@@ -374,9 +374,31 @@ def main() -> None:
                 item["depth"] = best
                 item["depth_kind"] = "resort"
                 reported_ok += 1
+        details = fetch_reported_details(raw_pages)
+        details.update(fetch_multi_details(raw_multi))
+        for rid, detail in details.items():
+            item = by_id.get(rid)
+            if not item:
+                continue
+            rep = item.setdefault("rep", {})
+            rep["source"] = detail.get("source") or STATUS_PAGES.get(rid) or API_PAGES.get(rid)
+            if detail.get("label"):
+                rep["label"] = detail["label"]
+            best = max(detail.get("summit") or 0, detail.get("base") or 0)
+            if best > 0:
+                item["depth"] = best
+                item["depth_kind"] = "resort"
+                rep["summit"] = detail.get("summit")
+                rep["base"] = detail.get("base")
+                if detail.get("d24") is not None:
+                    item["d24"] = detail["d24"]
+                    item["d24_kind"] = "resort"
+                if detail.get("temp") is not None:
+                    item["temp"] = detail["temp"]
+                    item["temp_kind"] = "resort"
         # Evan 規則（2026-12-11）：官網擷取失敗時維持上次官網值，不降級成推估
         failed_ids = (set(STATUS_PAGES) | set(API_PAGES)) - set(raw_pages)
-        for page_url, area in MULTI_PAGES.items():
+        for page_url, area in MULTI_API_PAGES.items():
             if page_url not in raw_multi:
                 failed_ids.update(area.values())
         carried = carry_over_reported(by_id, prev_by_id, prev_updated, failed_ids)

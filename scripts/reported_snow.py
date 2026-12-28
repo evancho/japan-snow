@@ -74,7 +74,7 @@ STATUS_PAGES = {
     "snow-park-oze-tokura": "https://ozetokura.co.jp/snowpark/",
     "aizu-kogen-takahata": "https://www.takahata-ski.net/",
     "fujiten-snow-resort": "https://www.fujiten.net/slopeguide/condition",
-    "madarao-kogen-mountain-resort": "https://www.madarao.jp/ski/course/",
+    "madarao-kogen-mountain-resort": "https://www.madarao.jp/ski/conditions",
     "shirakaba-resort-ikenotaira-snow-park": "https://www.shirakabaresort.jp/snowpark/",
     "kuju-forest-park": "https://www.kujyuski.co.jp/",
     "kisofukushima-ski-resort": "https://kisofukushima-ski.com/",
@@ -112,6 +112,11 @@ MULTI_PAGES = {
         "横手山スキー場": "shiga-kogen-yokoteyama-ski-area",
         "渋峠スキー場": "shiga-kogen-shibutoge-ski-area",
     },
+}
+
+SHIGA_PAGE_URL = "https://www.shigakogen.gr.jp/lift_information/"
+MULTI_API_PAGES = {
+    "https://system.shigakogen.gr.jp/api/lift": MULTI_PAGES[SHIGA_PAGE_URL],
 }
 
 
@@ -299,16 +304,27 @@ def _parse_hakubavalley(html: str):
     return (max(vals), None)
 
 
-def _parse_tsugaike(html: str):
+def _parse_tsugaike_details(html: str):
+    """栂池官網：相容舊版與新增 Top/Base 英文字樣，並讀取山頂氣溫。"""
     text = _text_layer(html)
-    summit = re.search(r"山頂駅\s*(\d{1,4})\s*cm", text)
-    base = re.search(r"山麓駅\s*(\d{1,4})\s*cm", text)
-    if not summit and not base:
+    summit = re.search(r"山頂駅(?:\s+Top)?\s*(\d{1,4})\s*cm", text)
+    base = re.search(r"山麓駅(?:\s+Base)?\s*(\d{1,4})\s*cm", text)
+    temp = re.search(r"山頂駅(?:\s+Top)?\s*(-?\d+(?:\.\d+)?)\s*(?:°C|℃)", text)
+    if not summit and not base and not temp:
         return None
-    return (
-        int(summit.group(1)) if summit else None,
-        int(base.group(1)) if base else None,
-    )
+    return {
+        "label": "積雪",
+        "summit": int(summit.group(1)) if summit else None,
+        "base": int(base.group(1)) if base else None,
+        "temp": float(temp.group(1)) if temp else None,
+    }
+
+
+def _parse_tsugaike(html: str):
+    details = _parse_tsugaike_details(html)
+    if not details:
+        return None
+    return (details["summit"], details["base"])
 
 
 def _parse_nozawa(html: str):
@@ -365,6 +381,23 @@ def _parse_snow_label(html: str):
     if not m:
         return None
     return (int(m.group(1)), None)
+
+
+def _parse_madarao_details(html: str):
+    """斑尾詳細狀況頁：積雪、24H 新雪與氣溫都是官網公布值。"""
+    text = _text_layer(html)
+    depth = re.search(r"積雪\s+(\d{1,4})\s*cm", text)
+    snow24 = re.search(r"降雪\(24H\)\s+(\d{1,4}(?:\.\d+)?)\s*cm", text)
+    temp = re.search(r"気温\s+(-?\d+(?:\.\d+)?)\s*(?:°C|℃)", text)
+    if not depth and not snow24 and not temp:
+        return None
+    return {
+        "label": "積雪",
+        "summit": int(depth.group(1)) if depth else None,
+        "base": None,
+        "d24": float(snow24.group(1)) if snow24 else None,
+        "temp": float(temp.group(1)) if temp else None,
+    }
 
 
 def _parse_nekoma(html: str):
@@ -607,6 +640,44 @@ def parse_shiga_multi(html: str) -> dict[str, tuple]:
     return out
 
 
+def parse_shiga_api(html: str) -> dict[str, dict]:
+    """志賀高原官方 API：condition.snow 與 condition.temperature。"""
+    data = json.loads(html)
+    area_map = MULTI_PAGES[SHIGA_PAGE_URL]
+    out: dict[str, dict] = {}
+    for item in data:
+        rid = area_map.get((item.get("name") or {}).get("ja"))
+        if not rid:
+            continue
+        condition = item.get("condition") or {}
+        snow = condition.get("snow")
+        temp = condition.get("temperature")
+        try:
+            summit = int(snow) if snow not in (None, "") else None
+        except (TypeError, ValueError):
+            summit = None
+        try:
+            temperature = float(temp) if temp not in (None, "") else None
+        except (TypeError, ValueError):
+            temperature = None
+        if summit is None and temperature is None:
+            continue
+        out[rid] = {
+            "label": "積雪",
+            "summit": summit,
+            "base": None,
+            "temp": temperature,
+            "source": SHIGA_PAGE_URL,
+        }
+    return out
+
+
+DETAIL_PARSERS = {
+    "madarao-kogen-mountain-resort": _parse_madarao_details,
+    "tsugaike-kogen": _parse_tsugaike_details,
+}
+
+
 def fetch_reported(html_by_id: dict[str, str]) -> dict[str, tuple]:
     out = {}
     for rid, html in html_by_id.items():
@@ -620,10 +691,35 @@ def fetch_reported(html_by_id: dict[str, str]) -> dict[str, tuple]:
     return out
 
 
+def fetch_reported_details(html_by_id: dict[str, str]) -> dict[str, dict]:
+    """取得官網詳細狀況頁的額外實測欄位；解析失敗不寫值。"""
+    out = {}
+    for rid, parser in DETAIL_PARSERS.items():
+        html = html_by_id.get(rid)
+        if not html:
+            continue
+        try:
+            value = parser(html)
+        except Exception:
+            value = None
+        if value:
+            out[rid] = value
+    return out
+
+
 def fetch_multi(html_by_url: dict[str, str]) -> dict[str, tuple]:
     out: dict[str, tuple] = {}
     for page_url, html in html_by_url.items():
-        if "shigakogen.gr.jp" in page_url:
+        if page_url in MULTI_API_PAGES:
+            try:
+                details = parse_shiga_api(html)
+            except Exception:
+                details = {}
+            for rid, detail in details.items():
+                value = _zero_none((detail["summit"], detail["base"]))
+                if value:
+                    out[rid] = value
+        elif "shigakogen.gr.jp" in page_url:
             try:
                 parsed = parse_shiga_multi(html)
             except Exception:
@@ -632,6 +728,19 @@ def fetch_multi(html_by_url: dict[str, str]) -> dict[str, tuple]:
                 value = _zero_none(value)
                 if value:
                     out[rid] = value
+    return out
+
+
+def fetch_multi_details(html_by_url: dict[str, str]) -> dict[str, dict]:
+    """取得多雪場官方 API 的氣溫與來源，供詳細資料層套用。"""
+    out: dict[str, dict] = {}
+    for page_url, html in html_by_url.items():
+        if page_url not in MULTI_API_PAGES:
+            continue
+        try:
+            out.update(parse_shiga_api(html))
+        except Exception:
+            continue
     return out
 
 

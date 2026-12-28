@@ -1,4 +1,4 @@
-const APP_VERSION = "1.8.1";
+const APP_VERSION = "1.8.4";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
@@ -455,6 +455,10 @@ function renderDetail() {
   const explain = document.createElement("p");
   explain.className = "explain";
   explain.textContent = depthExplain(row);
+  if (row.depth_kind === "resort" && row.rep?.source) {
+    explain.append(document.createTextNode(" 來源："));
+    explain.append(extLink(row.rep.source, "官網詳細雪況"));
+  }
   hero.append(depth, badge, explain);
 
   const grid = document.createElement("div");
@@ -672,7 +676,7 @@ function depthExplain(row) {
   const ele = row.ele != null ? `格點標高約 ${row.ele} 公尺。` : "";
   if (row.depth_kind === "resort" && row.rep) {
     const parts = [];
-    if (row.rep.summit != null) parts.push(`山頂 ${cm(row.rep.summit)} cm`);
+    if (row.rep.summit != null) parts.push(`${row.rep.label || "山頂"} ${cm(row.rep.summit)} cm`);
     if (row.rep.base != null) parts.push(`山麓 ${cm(row.rep.base)} cm`);
     return `雪場官方自報的雪況（${parts.join("／") || "數值見官網"}），以雪場官網更新時間為準。`;
   }
@@ -694,7 +698,9 @@ function obsBox(row) {
   const p = document.createElement("p");
   const bits = [`${obs.zh}（${obs.ja}）`, `直線 ${obs.dist} 公里`, `標高 ${obs.ele} 公尺`];
   let body = bits.join("，") + "。";
-  if (obs.depth == null) {
+  if (row.depth_kind === "resort" && row.rep?.source) {
+    body += "列表上的積雪採雪場官網自報，不採用此測站值。";
+  } else if (obs.depth == null) {
     body += "這個時段沒有積雪實測。積雪觀測通常要到雪季才會恢復，所以現在的積雪用模式估計。";
   } else if (row.depth_kind !== "obs") {
     body += `測站積雪 ${obs.depth} cm。距離或標高差比較大，列表上的數字仍用模式估計。`;
