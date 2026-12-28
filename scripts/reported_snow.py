@@ -50,6 +50,18 @@ STATUS_PAGES = {
     "kandatsu-kogen-ski-resort": "https://www.kandatsu.com/",
     "mt-t": "https://tanigawadake-joch.com/mt-t/conditions/",
     "ishiuchi-maruyama-ski-resort": "https://ishiuchi.or.jp/winter/ski/lift-course/",
+    # 2026-12-28 第一批官方雪深來源
+    "adatara-kogen-ski-resort": "https://www.adatara-resort.com/ski/",
+    "aizu-kogen-daikura-ski-resort": "https://daikura.net/",
+    "appi-kogen-ski-resort": "https://www.appi.co.jp/",
+    "asahi-prime-ski-area": "https://asahivalley.jp/winter/",
+    "asahi-shizenkan-snow-park": "https://www.shizenkan.jp/",
+    "budoh-snow-resort": "https://snow.budoh-resorts.jp/",
+    "charmant-hiuchi-snow-resort": "https://charmant-hiuchi.jp/",
+    "fu-s-snow-area": "https://www.fujino-yagai-sports.jp/winter",
+    "sapporo-bankei-ski-area": "https://www.bankei.co.jp/",
+    "snow-wave-park-shiratori-kogen": "https://siratori-k.jp/swp/",
+    "yunomaru-ski-area": "https://yunomaru.co.jp/",
     # 2026-12-03 全站掃描第二批（官網有即時雪深欄位；內容停在舊季的站不加；
     # appi/marunuma/tangram 數值靠 JS 注入、靜態抓不稳，暫不加）
     "sapporo-kokusai-skiing-resort": "https://sapporo-kokusai.jp/",
@@ -246,9 +258,14 @@ def _parse_asahidake(html: str):
 
 def _parse_kamui(html: str):
     m = re.search(r"山頂[\s\-]*(\d{1,4})\s*cm[\s\S]{0,30}?山麓[\s\-]*(\d{1,4})\s*cm", html)
+    if m:
+        return (int(m.group(1)), int(m.group(2)))
+    # 新版只公布單一「積雪」值，舊版山頂／山麓欄位可能不存在。
+    text = _text_layer(html)
+    m = re.search(r"積雪\s*(\d{1,4})\s*cm", text)
     if not m:
         return None
-    return (int(m.group(1)), int(m.group(2)))
+    return (int(m.group(1)), None)
 
 
 def _parse_generic_snowfall(html: str):
@@ -378,6 +395,15 @@ def _parse_snow_label(html: str):
     # 可能誤抓，上線時逐場人工對過輸出與頁面（2026-12-03）。
     text = _text_layer(html)
     m = re.search(r"積雪[^0-9<]{0,14}(\d{1,4})\s*cm", text)
+    if not m:
+        return None
+    return (int(m.group(1)), None)
+
+
+def _parse_charmant(html: str):
+    # 夏爾曼火打的「積雪」與數值之間還有天氣、氣溫欄位。
+    text = _text_layer(html)
+    m = re.search(r"積雪(?:(?!積雪).){0,160}?(\d{1,4})\s*cm", text)
     if not m:
         return None
     return (int(m.group(1)), None)
@@ -622,6 +648,18 @@ PARSERS = {
     "niseko-annupuri": _parse_yukiyama,
     "niseko-village": _parse_yukiyama,
     "niseko-hanazono": _parse_yukiyama,
+    "adatara-kogen-ski-resort": _parse_snow_label,
+    "aizu-kogen-daikura-ski-resort": _parse_snow_label,
+    "appi-kogen-ski-resort": _parse_snow_label,
+    "asahi-prime-ski-area": _parse_snow_label,
+    "asahi-shizenkan-snow-park": _parse_snow_label,
+    "budoh-snow-resort": _parse_snow_label,
+    "charmant-hiuchi-snow-resort": _parse_charmant,
+    "fu-s-snow-area": _parse_snow_label,
+    "sapporo-bankei-ski-area": _parse_snow_label,
+    "snow-wave-park-shiratori-kogen": _parse_snow_label,
+    "snowcruse-onze": _parse_snow_label,
+    "yunomaru-ski-area": _parse_snow_label,
 }
 
 
