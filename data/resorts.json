@@ -6407,7 +6407,7 @@
     "lifts": 4
    },
    "links": {
-    "ticket": "https://jiigatake.com/price/"
+    "ticket": "https://jiigatake.com/beginner/#lift"
    }
   },
   {
@@ -15651,12 +15651,12 @@
     "jpy": 7000,
     "season": "官網專用一日券（2026-11-10 查看）",
     "label": "成人一日券",
-    "source": "https://www.tangram.jp/ski/ticket/ticket.php",
+    "source": "https://www.tangram.jp/ski/ski/ticket.php",
     "as_of": "2026-11-10",
     "note": "坦格拉姆專用。與斑尾共通的マウンテンパス是 9,000 円。"
    },
    "links": {
-    "ticket": "https://www.tangram.jp/ski/ticket/ticket.php",
+    "ticket": "https://www.tangram.jp/ski/ski/ticket.php",
     "status": "https://www.tangram.jp/ski/ski/lift.php"
    },
    "access": {
@@ -16405,14 +16405,14 @@
     "jpy": 9800,
     "season": "2026/12/1 起通常",
     "label": "成人一日券",
-    "source": "https://www.tsugaike.gr.jp/snow/price",
+    "source": "https://www.tsugaike.gr.jp/snow/price/",
     "as_of": "2026-11-10",
     "note": "對照早割的通常售價。早割一日券是 6,500 円。"
    },
    "links": {
-    "ticket": "https://www.tsugaike.gr.jp/snow/price",
-    "status": "https://www.tsugaike.gr.jp/snow/gelande",
-    "webcam": "https://www.tsugaike.gr.jp/livecamera"
+    "ticket": "https://www.tsugaike.gr.jp/snow/price/",
+    "status": "https://www.tsugaike.gr.jp/snow/",
+    "webcam": "https://www.tsugaike.gr.jp/snow/livecamera/"
    },
    "access": {
     "items": [

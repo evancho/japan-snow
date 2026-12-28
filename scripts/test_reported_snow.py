@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from reported_snow import (  # noqa: E402
     API_PAGES,
+    MULTI_API_PAGES,
     MULTI_PAGES,
     STATUS_PAGES,
     _parse_hakubavalley,
@@ -32,11 +33,14 @@ from reported_snow import (  # noqa: E402
     _parse_teine,
     _parse_togakushi,
     _parse_tsugaike,
+    _parse_tsugaike_details,
     _parse_yukiyama,
     _parse_zao,
     _zero_none,
     fetch_multi,
+    fetch_multi_details,
     fetch_reported,
+    parse_shiga_api,
     parse_shiga_multi,
 )
 
@@ -132,6 +136,21 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             check(f"live {rid}", False, f"FETCH/PARSE FAIL {exc}")
 
+    # 志賀高原官方 JSON API：動態頁不能只靠靜態 HTML 驗證
+    try:
+        api_url = next(iter(MULTI_API_PAGES))
+        api_html = get(api_url)
+        api_details = parse_shiga_api(api_html)
+        check(
+            "shiga api live",
+            bool(api_details) and any((v["summit"] or 0) > 0 for v in api_details.values()),
+            f"{len(api_details)} areas",
+        )
+        check("shiga api multi live", bool(fetch_multi({api_url: api_html})), "positive depths")
+        check("shiga api details live", bool(fetch_multi_details({api_url: api_html})), "temperature/source")
+    except Exception as exc:  # noqa: BLE001
+        check("shiga api live", False, f"FETCH/PARSE FAIL {exc}")
+
     # hakubavalley 有值的場：live 就該抓到
     for rid in [
         "hakuba-goryu", "hakuba-47",
@@ -213,6 +232,30 @@ def main() -> int:
           str(_zero_none(_parse_teine(t_label_first))))
     t_jp = "<div>山頂積雪 88cm 山麓積雪 40cm</div>"
     check("teine jp-labels", _parse_teine(t_jp) == (88, 40), str(_parse_teine(t_jp)))
+
+    # 栂池新舊版式與志賀 API 離線 fixtures
+    ts_old = "<div>山頂駅 96cm 山麓駅 40cm</div>"
+    ts_new = "<div>気温 * 山頂駅 Top -4.5 °C * 山麓駅 Base 1.4 °C 積雪 * 山頂駅 Top 150 cm 山麓駅 Base 110 cm</div>"
+    check("tsugaike old labels", _parse_tsugaike(ts_old) == (96, 40))
+    check("tsugaike Top Base labels", _parse_tsugaike(ts_new) == (150, 110))
+    check("tsugaike temperature", _parse_tsugaike_details(ts_new)["temp"] == -4.5)
+    check("tsugaike empty", _parse_tsugaike("<p>no data</p>") is None)
+    shiga_fixture = json.dumps([
+        {"name": {"ja": "丸池スキー場"}, "condition": {"snow": "20", "temperature": "-10"}},
+        {"name": {"ja": "サンバレースキー場"}, "condition": {"snow": "", "temperature": ""}},
+    ], ensure_ascii=False)
+    shiga_parsed = parse_shiga_api(shiga_fixture)
+    check(
+        "shiga api fixture",
+        shiga_parsed.get("shiga-kogen-maruike-ski-area", {}).get("summit") == 20
+        and shiga_parsed.get("shiga-kogen-maruike-ski-area", {}).get("temp") == -10.0
+        and shiga_parsed.get("shiga-kogen-maruike-ski-area", {}).get("source") == "https://www.shigakogen.gr.jp/lift_information/",
+    )
+    check("shiga api empty", parse_shiga_api("[]") == {})
+    shiga_zero = json.dumps([
+        {"name": {"ja": "丸池スキー場"}, "condition": {"snow": "0", "temperature": "0"}},
+    ], ensure_ascii=False)
+    check("shiga api zero filtered", fetch_multi({next(iter(MULTI_API_PAGES)): shiga_zero}) == {})
 
     # --- 4) 開季前空白/全 0 → _zero_none 後 None（走回退層）---
     zeroish = {
