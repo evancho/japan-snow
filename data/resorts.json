@@ -1450,6 +1450,7 @@
   },
   {
    "id": "biwako-valley",
+   "note": "官網 2026.12.30：積雪 30cm。",
    "zh": "琵琶湖谷",
    "ja": "びわ湖バレイ スキー場",
    "en": "Biwako Valley",
@@ -2260,6 +2261,7 @@
   },
   {
    "id": "dynaland-ski-area",
+   "note": "官網 2026.12.30 5:00：積雪 100cm。",
    "zh": "戴納樂園",
    "ja": "ダイナランドスキー場",
    "en": "Dynaland Ski Area",
@@ -2689,6 +2691,7 @@
   },
   {
    "id": "fujimi-panorama-resort",
+   "note": "官網 2026.12.30 7:19：山頂積雪 30cm。",
    "zh": "富士見全景",
    "ja": "富士見パノラマリゾート",
    "en": "Fujimi Panorama Resort",
@@ -8330,6 +8333,7 @@
   },
   {
    "id": "maiko-kogen-ski-resort",
+   "note": "官網 2026.12.30：山頂積雪 65cm；前一日降雪 40cm。",
    "zh": "舞子高原",
    "ja": "舞子スノーリゾート",
    "en": "Maiko Kogen Ski Resort",
@@ -9370,7 +9374,7 @@
     ],
     "as_of": "2026-12-18"
    },
-   "note": "官網 2026.12.28 8:30～OPEN!：トップ山頂70cm、ビーチコースベース50cm、新雪10cm；不壓成全場單一深度。"
+   "note": "官網 2026.12.30：トップ山頂 75cm、ビーチコースベース 55cm；主顯示取山頂，兩區值保留。"
   },
   {
    "id": "monbetsu-city-oyama-monbetsu-city-oyama",
@@ -9858,7 +9862,7 @@
     "ticket": "https://www.princehotels.co.jp/ski/myoko/winter/lift/",
     "status": "https://www.princehotels.co.jp/ski/myoko/winter/"
    },
-   "note": "壓雪；滑道區域受限營業，不壓成全場單一深度。"
+   "note": "官網 2026.12.30：ゴンドラ山頂 85cm；12/29 山頂 65cm／山麓 30cm；多區域值不壓成全場單一深度。"
   },
   {
    "id": "naeba-ski-resort",
@@ -12184,6 +12188,7 @@
   },
   {
    "id": "ryuoo-ski-park",
+   "note": "官網 2026.12.30：積雪 70cm。",
    "zh": "龍王",
    "ja": "竜王スキーパーク",
    "en": "Ryuoo Ski Park",
@@ -15139,6 +15144,7 @@
   },
   {
    "id": "sun-meadows-kiyosato-ski-area",
+   "note": "官網 2026.12.30 12:00：積雪 40cm。",
    "zh": "清里太陽草原",
    "ja": "サンメドウズ清里スキー場",
    "en": "Sun Meadows Kiyosato Ski Area",
@@ -15479,6 +15485,7 @@
   },
   {
    "id": "takasu-snow-park",
+   "note": "官網 2026.12.30：山頂 80cm、中腹 60cm；主顯示取山頂，中腹值保留。",
    "zh": "高鷲",
    "ja": "高鷲スノーパーク",
    "en": "Takasu Snow Park",

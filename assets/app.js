@@ -1,4 +1,4 @@
-const APP_VERSION = "1.8.9";
+const APP_VERSION = "1.8.10";
 const FKEY = "jp-snow-favs";
 const SKIP_KEY = "jp-snow-skip-version";
 const CHECK_MS = 15 * 60 * 1000;
