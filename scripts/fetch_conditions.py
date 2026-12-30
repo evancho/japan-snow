@@ -28,8 +28,17 @@ BATCH = 25
 METEO = "https://api.open-meteo.com/v1/forecast"
 
 
+def _looks_like_block_page(body: bytes) -> bool:
+    # 部分官網對自動化 UA 會回約 900 位元組的 NOINDEX/NOFOLLOW 空殼；
+    # HTTP 200 仍要視為擷取失敗，讓 get_bytes 進入重試，不能當成「官網無值」。
+    head = body[:4096].decode("ascii", "ignore").lower()
+    if "just a moment" in head:
+        return True
+    return len(body) < 4096 and ("noindex, nofollow" in head or "noindex,nofollow" in head)
+
+
 def get_bytes(url: str, timeout: int = 90) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, text/plain"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     last = None
     for attempt in range(4):
         try:
@@ -37,6 +46,8 @@ def get_bytes(url: str, timeout: int = 90) -> bytes:
                 body = res.read()
                 if body[:2] == b"\x1f\x8b":  # 某些日本站不分 Accept-Encoding 直接 gzip
                     body = gzip.decompress(body)
+                if _looks_like_block_page(body):
+                    raise RuntimeError(f"block page {url[:80]}")
                 return body
         except Exception as exc:  # noqa: BLE001
             last = exc
@@ -72,20 +83,35 @@ def parse_local(stamp: str) -> datetime:
     return datetime.fromisoformat(stamp).replace(tzinfo=JST)
 
 
+def _has_snow_report(payload: dict) -> bool:
+    return isinstance(payload, dict) and any(
+        valid_pair(row.get("snow")) is not None
+        for row in payload.values()
+        if isinstance(row, dict)
+    )
+
+
 def load_amedas_map() -> tuple[str, dict]:
     latest = get_bytes("https://www.jma.go.jp/bosai/amedas/data/latest_time.txt", timeout=30).decode().strip()
-    stamp = datetime.fromisoformat(latest).strftime("%Y%m%d%H%M%S")
-    url = f"https://www.jma.go.jp/bosai/amedas/data/map/{stamp}.json"
-    try:
-        payload = json.loads(get_bytes(url, timeout=60))
-    except Exception:
-        # The map file can lag the timestamp by a minute.
-        previous = datetime.fromisoformat(latest) - timedelta(minutes=10)
-        stamp = previous.strftime("%Y%m%d%H%M%S")
+    base = datetime.fromisoformat(latest)
+    latest_payload = None
+    # JMA 只在整點發布 snow 深度；:10／:50 等最新 map 可能只有氣溫。
+    # 向前找最近一小時內有 snow 的 map，避免整批雪深直接降級模型。
+    for minutes in range(0, 61, 10):
+        candidate = base - timedelta(minutes=minutes)
+        stamp = candidate.strftime("%Y%m%d%H%M%S")
         url = f"https://www.jma.go.jp/bosai/amedas/data/map/{stamp}.json"
-        payload = json.loads(get_bytes(url, timeout=60))
-        latest = previous.isoformat()
-    return latest, payload
+        try:
+            payload = json.loads(get_bytes(url, timeout=60))
+        except Exception:
+            continue
+        if minutes == 0:
+            latest_payload = payload
+        if _has_snow_report(payload):
+            return candidate.isoformat(), payload
+    if latest_payload is not None:
+        return latest, latest_payload
+    raise RuntimeError("no usable AMeDAS map")
 
 
 def fetch_batch(rows: list[dict]) -> list[dict]:
@@ -333,7 +359,7 @@ def main() -> None:
     # publishes its own slope measurement it beats valley AMeDAS/model values.
     reported_ok = 0
     try:
-        from reported_snow import API_PAGES, LIFT_SOURCES, MULTI_API_PAGES, STATUS_PAGES, fetch_lifts, fetch_multi, fetch_multi_details, fetch_reported, fetch_reported_details
+        from reported_snow import API_PAGES, LIFT_SOURCES, MULTI_API_PAGES, STATUS_PAGES, decode_page, fetch_lifts, fetch_multi, fetch_multi_details, fetch_reported, fetch_reported_details
         prev_by_id: dict = {}
         prev_updated = None
         try:
@@ -346,19 +372,19 @@ def main() -> None:
         raw_pages = {}
         for rid, page_url in list(STATUS_PAGES.items()) + list(API_PAGES.items()):
             try:
-                raw_pages[rid] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
+                raw_pages[rid] = decode_page(get_bytes(page_url, timeout=60))
             except Exception as exc:  # noqa: BLE001
                 print(f"reported fetch failed {rid}: {exc}", flush=True)
         raw_multi = {}
         for page_url in MULTI_API_PAGES:
             try:
-                raw_multi[page_url] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
+                raw_multi[page_url] = decode_page(get_bytes(page_url, timeout=60))
             except Exception as exc:  # noqa: BLE001
                 print(f"reported multi fetch failed {page_url}: {exc}", flush=True)
         lift_pages = {}
         for rid, page_url in LIFT_SOURCES.items():
             try:
-                lift_pages[rid] = get_bytes(page_url, timeout=60).decode("utf-8", "ignore")
+                lift_pages[rid] = decode_page(get_bytes(page_url, timeout=60))
             except Exception as exc:  # noqa: BLE001
                 print(f"lift fetch failed {rid}: {exc}", flush=True)
         merged = dict(fetch_reported(raw_pages))

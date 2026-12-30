@@ -19,7 +19,7 @@ from html import unescape
 
 STATUS_PAGES = {
     "tomamu-ski-resort": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/",
-    "furano-ski-resort": "https://www.princehotels.co.jp/ski/furano/informations/?tab=operation",
+    "furano-ski-resort": "https://www.princehotels.co.jp/ski/furano/winter/",
     "naeba-ski-resort": "https://www.princehotels.co.jp/ski/naeba/winter/",
     "kagura-ski-resort": "https://www.princehotels.co.jp/ski/kagura/winter/",
     "shizukuishi-ski-resort": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
@@ -29,10 +29,8 @@ STATUS_PAGES = {
     "snowcruse-onze": "https://onze.jp/",
     "otaru-tenguyama-ski-area": "https://tenguyama.ckk.chuo-bus.co.jp/",
     "sapporo-kokusai-skiing-resort": "https://sapporo-kokusai.jp/",
-    "rusutsu-resort-ski-area": "https://rusutsu.com/lift-and-trail-status/",
     "asahidake": "https://asahidake.hokkaido.jp/ja/",
     "kamui-ski-links": "https://www.kamui-skilinks.com/today/",
-    "sahoro": "https://sahoro-resort.com/winter/ski/course-info",
     # 2026-12：各場官網實況頁（Evan：官網優先，AMeDAS 谷站太遠太低會失真）
     "hakuba-happo-one": "https://www.hakubavalley.com/weather/detail_happo/",
     "hakuba-goryu": "https://www.hakubavalley.com/weather/detail_goryu/",
@@ -78,12 +76,11 @@ STATUS_PAGES = {
     "tambara-ski-park": "https://www.tambara.co.jp/winter/",
     "the-cupid-of-romance": "https://kijimadaira-ski.com/",
     "washigatake-ski-area": "https://ski.washigatake.jp/condition/",
-    "white-world-oze-iwakura": "https://www.oze-iwakura.co.jp/ski/slopeguide",
+    "white-world-oze-iwakura": "https://www.oze-iwakura.co.jp/ski/slopeguide/today/",
     "sky-valley-ski-area": "https://skyvalley.jp/",
     "winghills-shiratori-resort": "https://winghills.net/",
     "kusatsu-onsen-ski-resort": "https://www.932-onsen.com/winter/index",
     "hyper-bowl-tohachi": "https://tohachi.jp/",
-    "snow-park-oze-tokura": "https://ozetokura.co.jp/snowpark/",
     "aizu-kogen-takahata": "https://www.takahata-ski.net/",
     "fujiten-snow-resort": "https://www.fujiten.net/slopeguide/condition",
     "madarao-kogen-mountain-resort": "https://www.madarao.jp/ski/conditions",
@@ -100,6 +97,8 @@ API_PAGES = {
     "niseko-annupuri": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=393",
     "niseko-village": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=394",
     "niseko-hanazono": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=379",
+    # サホロ官方 course-info 的天気區由同一 yukiyama API 渲染（skiareaId=381）。
+    "sahoro": "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=ja&skiareaId=381",
 }
 
 # 一張官網頁涵蓋多個雪場（志賀高原協會：18 個スキー場同頁）
@@ -242,13 +241,6 @@ def _parse_teine(html: str):
     return (peak, base)
 
 
-def _parse_rusutsu(html: str):
-    m = re.search(r"積雪量</dt><dd>\+?(\d{1,4})\s*cm", html)
-    if not m:
-        return None
-    return (None, int(m.group(1)))  # single reported number (mountain)
-
-
 def _parse_asahidake(html: str):
     m = re.search(r"積雪</th>\s*<td>\s*(\d{1,4})\s*cm", html)
     if not m:
@@ -283,6 +275,25 @@ def _parse_generic_snowfall(html: str):
     return None
 
 
+def decode_page(body: bytes) -> str:
+    """Decode Japanese HTML/JSON without silently mangling Shift_JIS pages.
+
+    fetch_conditions.py 以前一律 utf-8/ignore，石打丸山、小樽天狗山、
+    白馬等 Shift_JIS 官網會變成亂碼而 parser 回 None。先看 meta charset，
+    再依 utf-8／shift_jis／cp932／euc-jp 嘗試。
+    """
+    head = body[:4096].decode("ascii", "ignore")
+    meta = re.search(r"charset=[\"']?([\w-]+)", head, re.I)
+    encodings = [meta.group(1)] if meta else []
+    encodings += ["utf-8", "shift_jis", "cp932", "euc-jp"]
+    for encoding in encodings:
+        try:
+            return body.decode(encoding)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return body.decode("utf-8", "ignore")
+
+
 def _text_layer(html: str) -> str:
     text = re.sub(r"<!--[\s\S]*?-->", " ", html)
     text = unescape(text)
@@ -302,6 +313,20 @@ def _parse_prince(html: str):
         return None
     return (
         int(summit.group(1)) if summit else None,
+        int(base.group(1)) if base else None,
+    )
+
+
+def _parse_white_world(html: str):
+    # 四季の森ホワイトワールド尾瀬岩鞍「本日のゲレンデ情報」：
+    # 上部／中間／ベース三個高度；schema 只能保留上部與ベース，中間值留在 note。
+    text = _text_layer(html)
+    upper = re.search(r"積雪[：:]\s*上部\s*(\d{1,4})\s*(?:cm|センチ)", text)
+    base = re.search(r"積雪[：:]\s*ベース\s*(\d{1,4})\s*(?:cm|センチ)", text)
+    if not upper and not base:
+        return None
+    return (
+        int(upper.group(1)) if upper else None,
         int(base.group(1)) if base else None,
     )
 
@@ -589,19 +614,22 @@ def fetch_lifts(html_by_id: dict, json_by_id: dict | None = None) -> dict:
     return out
 
 
+# ルスツ三山與尾瀬tokura的 AMeDAS 藤原值不進 top-level depth：
+# 前者 schema 無法保留三區域，後者不是雪場實測；只保留 resorts.json 的 status/note。
 PARSERS = {
     "tomamu-ski-resort": _parse_tomamu,
     "kiroro-resort": _parse_kiroro,
     "sapporo-teine": _parse_teine,
     "sapporo-kokusai-skiing-resort": _parse_kokusai,
-    "rusutsu-resort-ski-area": _parse_rusutsu,
     "asahidake": _parse_asahidake,
     "kamui-ski-links": _parse_kamui,
     "furano-ski-resort": _parse_prince,
     "naeba-ski-resort": _parse_prince,
     "kagura-ski-resort": _parse_prince,
     "shizukuishi-ski-resort": _parse_prince,
-    "sahoro": _parse_generic_snowfall,
+    # 小樽天狗山首頁同樣以「山頂／山麓」標籤列積雪。
+    "otaru-tenguyama-ski-area": _parse_prince,
+    "sahoro": _parse_yukiyama,
     "hakuba-happo-one": _parse_hakubavalley,
     "hakuba-goryu": _parse_hakubavalley,
     "hakuba-47": _parse_hakubavalley,
@@ -631,12 +659,11 @@ PARSERS = {
     "tambara-ski-park": _parse_snow_label,
     "the-cupid-of-romance": _parse_snow_label,
     "washigatake-ski-area": _parse_snow_label,
-    "white-world-oze-iwakura": _parse_snow_label,
+    "white-world-oze-iwakura": _parse_white_world,
     "sky-valley-ski-area": _parse_snow_label,
     "winghills-shiratori-resort": _parse_snow_label,
     "kusatsu-onsen-ski-resort": _parse_snow_label,
     "hyper-bowl-tohachi": _parse_snow_label,
-    "snow-park-oze-tokura": _parse_snow_label,
     "aizu-kogen-takahata": _parse_snow_label,
     "fujiten-snow-resort": _parse_snow_label,
     "madarao-kogen-mountain-resort": _parse_snow_label,
@@ -797,7 +824,7 @@ if __name__ == "__main__":
             body = urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=60).read()
             if body[:2] == b"\x1f\x8b":
                 body = gzip.decompress(body)
-            raw[rid] = body.decode("utf-8", "ignore")
+            raw[rid] = decode_page(body)
         except Exception as exc:
             print(f"{rid}: FETCH FAIL {exc}")
     for rid, (summit, base) in sorted(fetch_reported(raw).items()):

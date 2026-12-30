@@ -3031,7 +3031,7 @@
     ],
     "as_of": "2026-12-18"
    },
-   "note": "官網 2026.12.28 7:00：山頂110cm、山麓70cm；不壓成全場單一深度。"
+   "note": "官網 2026.12.30 7:00：山頂120cm、山麓80cm；不壓成全場單一深度。"
   },
   {
    "id": "furen-ski-area",
@@ -5982,7 +5982,8 @@
      "https://ishiuchi.or.jp/winter/access"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.30：中腹積雪約80cm、24小時新雪40cm（中腹值，不列為山頂／山麓）。"
   },
   {
    "id": "ishizuchi-ski-snowbaord-resort",
@@ -6568,7 +6569,7 @@
     "ticket": "https://www.princehotels.co.jp/ski/kagura/winter/lift/",
     "status": "https://www.princehotels.co.jp/ski/kagura/winter/"
    },
-   "note": "官網 2026.12.28 7:00：山頂80cm、山麓40cm；不壓成全場單一深度。"
+   "note": "官網 2026.12.30 7:00：山頂90cm、山麓50cm；不壓成全場單一深度。"
   },
   {
    "id": "kamifuranocho-hinode-ski-area",
@@ -8776,7 +8777,8 @@
      "https://www.meihoski.co.jp/winter/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.30 6:09：積雪80cm。"
   },
   {
    "id": "memuro",
@@ -9900,7 +9902,7 @@
     "ticket": "https://www.princehotels.co.jp/ski/naeba/winter/lift/",
     "status": "https://www.princehotels.co.jp/ski/naeba/winter/"
    },
-   "note": "壓雪、路面結冰；僅部分區域營業，不壓成全場單一深度。"
+   "note": "官網 2026.12.30 11:55：山頂60cm、山麓30cm；壓雪、路面結冰，僅部分區域營業，不壓成全場單一深度。"
   },
   {
    "id": "nagaoka-city-ski-area",
@@ -12178,7 +12180,7 @@
     ],
     "as_of": "2026-12-18"
    },
-   "note": "官網 2026.12.28 7:41：ウエストMt.40cm、イーストMt.45cm、Mt.イゾラ50cm；三山值不壓成全場單一深度。"
+   "note": "官網 2026.12.30 7:35：ウエストMt. 50cm、イーストMt. 55cm、Mt.イゾラ 60cm；三山值不壓成全場單一深度。"
   },
   {
    "id": "ryuoo-ski-park",
@@ -14366,7 +14368,7 @@
     "ticket": "https://www.princehotels.co.jp/ski/shizukuishi/winter/lift/",
     "status": "https://www.princehotels.co.jp/ski/shizukuishi/winter/"
    },
-   "note": "官網 2026.12.28 7:00：山頂40cm；山麓未公布。"
+   "note": "官網 2026.12.30 7:30：山頂65cm；山麓未公布。"
   },
   {
    "id": "shosanbetsu-mura-ski-area",
@@ -14565,7 +14567,8 @@
      "https://ozetokura.co.jp/snowpark/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網頁面的積雪數值標示為 AMeDAS 藤原測站，不視為雪場實測。"
   },
   {
    "id": "snow-park-yeti",
@@ -16133,7 +16136,8 @@
      "https://kijimadaira-ski.com/access"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.30 7:44：積雪70cm。"
   },
   {
    "id": "tochio-family-ski-area",
@@ -17169,7 +17173,8 @@
      "https://www.oze-iwakura.co.jp/ski/access/"
     ],
     "as_of": "2026-12-18"
-   }
+   },
+   "note": "官網 2026.12.30 10:09：上部35cm、中間30cm、ベース25cm。"
   },
   {
    "id": "whitepia-takasu",
