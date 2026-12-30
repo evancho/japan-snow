@@ -89,6 +89,15 @@ STATUS_PAGES = {
     "kisofukushima-ski-resort": "https://kisofukushima-ski.com/",
     "niseko-hirafu": "https://www.grand-hirafu.jp/snow/",
     "hakkoda-kokusai-ski-area": "https://www.hakkouda-p.com/cn21/pg110.html",
+    # 2026-12-30 第六批官方雪深來源
+    "mizuho-highland": "https://www.mizuhohighland.com/weather?id=1739",
+    "takasu-snow-park": "https://www.takasu.gr.jp/condition/",
+    "sun-meadows-kiyosato-ski-area": "https://www.sunmeadows.co.jp/winter/",
+    "fujimi-panorama-resort": "https://www.fujimipanorama.com/snow/",
+    "dynaland-ski-area": "https://www.dynaland.co.jp/condition/",
+    "ryuoo-ski-park": "https://ryuoo.com/winter/gelande/",
+    "biwako-valley": "https://www.biwako-valley.com/",
+    "maiko-kogen-ski-resort": "https://www.maiko-resort.com/winter/gelande.html",
 }
 
 # JSON API 來源（niseko.ne.jp 二世谷聯合官網背後的 yukiyama web-api；
@@ -614,6 +623,33 @@ def fetch_lifts(html_by_id: dict, json_by_id: dict | None = None) -> dict:
     return out
 
 
+def _parse_mizuho(html: str):
+    text = _text_layer(html)
+    if "トップ" not in text or "ビーチコース" not in text:
+        return None
+    values = re.findall(r"積雪\s*(\d{1,4})\s*cm", text)
+    if not values:
+        return None
+    return (int(values[0]), int(values[1]) if len(values) > 1 else None)
+
+
+def _parse_dynaland(html: str):
+    text = _text_layer(html)
+    m = re.search(r"滑走可\s*(\d{1,4})\s*cm", text)
+    return (int(m.group(1)), None) if m else None
+
+
+def _parse_ryuoo(html: str):
+    text = _text_layer(html)
+    m = re.search(
+        r"TODAY[’']S RYUOO[\s\S]{0,300}?雪\s*[-−]\s*\d+(?:\.\d+)?°C\s*(\d{1,4})\s*cm",
+        text,
+    )
+    if not m:
+        m = re.search(r"雪\s*[-−]\s*\d+(?:\.\d+)?°C\s*(\d{1,4})\s*cm", text)
+    return (int(m.group(1)), None) if m else None
+
+
 # ルスツ三山與尾瀬tokura的 AMeDAS 藤原值不進 top-level depth：
 # 前者 schema 無法保留三區域，後者不是雪場實測；只保留 resorts.json 的 status/note。
 PARSERS = {
@@ -687,6 +723,15 @@ PARSERS = {
     "snow-wave-park-shiratori-kogen": _parse_snow_label,
     "snowcruse-onze": _parse_snow_label,
     "yunomaru-ski-area": _parse_snow_label,
+    # 2026-12-30 第六批
+    "mizuho-highland": _parse_mizuho,
+    "takasu-snow-park": _parse_snow_label,
+    "sun-meadows-kiyosato-ski-area": _parse_snow_label,
+    "fujimi-panorama-resort": _parse_snow_label,
+    "dynaland-ski-area": _parse_dynaland,
+    "ryuoo-ski-park": _parse_ryuoo,
+    "biwako-valley": _parse_snow_label,
+    "maiko-kogen-ski-resort": _parse_snow_label,
 }
 
 
