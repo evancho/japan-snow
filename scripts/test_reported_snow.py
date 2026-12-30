@@ -37,6 +37,7 @@ from reported_snow import (  # noqa: E402
     _parse_yukiyama,
     _parse_zao,
     _zero_none,
+    decode_page,
     fetch_multi,
     fetch_multi_details,
     fetch_reported,
@@ -52,7 +53,7 @@ def get(url: str, timeout: int = 60) -> str:
     body = urllib.request.urlopen(req, timeout=timeout).read()
     if body[:2] == b"\x1f\x8b":  # yukiyama API 直接回 gzip
         body = gzip.decompress(body)
-    return body.decode("utf-8", "ignore")
+    return decode_page(body)
 
 
 def wayback(url: str, ts: str = "20260211") -> str | None:
